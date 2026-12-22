@@ -315,11 +315,11 @@
       <div class="card">
         <h2>Current As-Built Architecture (Single-Repo Static SPA)</h2>
         <p class="lead">
-          Today, the application is a client-side React 19 + Vite 7 SPA hosted statically on Netlify. There is <strong>no backend server, no database, and no live CMS</strong>—content is pre-compiled from scripts into JSON, state lives in browser <code>localStorage</code>, and AI connects optionally to local Ollama.
+          The React 19 and Vite 7 app builds to static files. The browser reads prebuilt JSON and stores progress in <code>localStorage</code>. AI replies optionally use local Ollama.
         </p>
         <div class="badge-row">
           <span class="badge badge--blue">React 19 + Vite 7 + React Router 7</span>
-          <span class="badge badge--green">Static Hosting (Netlify + PWA)</span>
+          <span class="badge badge--green">Static PWA</span>
           <span class="badge badge--amber">Local Ollama + Demo Mode Fallback</span>
           <span class="badge badge--purple">Offline JSON Content Pipeline</span>
         </div>
@@ -351,8 +351,8 @@
             <text x="55" y="259" class="node-sub">public/cheatsheets/*.html</text>
 
             <rect x="40" y="305" width="220" height="72" class="node-box" />
-            <text x="55" y="330" class="node-title">Netlify Static CDN</text>
-            <text x="55" y="348" class="node-sub">netlify.toml → npm run build</text>
+            <text x="55" y="330" class="node-title">Static build</text>
+            <text x="55" y="348" class="node-sub">npm run build → dist/</text>
             <text x="55" y="365" class="node-sub">dist/ + vite-plugin-pwa SW</text>
 
             <path d="M150 147 L150 180" class="arrow" />
@@ -471,7 +471,7 @@
             <rect x="38" y="352" width="214" height="75" class="node-box" />
             <text x="52" y="377" class="node-title">Static Media &amp; PWA CDN</text>
             <text x="52" y="395" class="node-sub">Bomma WebP / Rive / Cheatsheets</text>
-            <text x="52" y="412" class="node-sub">Netlify / Vercel / CloudFront</text>
+            <text x="52" y="412" class="node-sub">Static files on a CDN</text>
 
             <path d="M145 190 L145 235" class="arrow arrow--dashed" />
             <text x="152" y="216" class="arrow-label">Login / Token</text>
@@ -548,7 +548,7 @@
           <div class="subcard">
             <h3>Why Split Into 2 Repos + Headless CMS?</h3>
             <ul>
-              <li><strong>Frontend Repo</strong> deploys in seconds to CDN edge (Netlify/Vercel) with zero server secrets.</li>
+              <li><strong>Frontend Repo</strong> produces static files for a CDN. Keep server secrets out of the bundle.</li>
               <li><strong>Backend Repo</strong> scales independently, enforces JWT auth, rate-limits LLM calls, and protects API keys.</li>
               <li><strong>Headless CMS</strong> lets content editors add/verify AWS, Salesforce, and ServiceNow questions without code deploys.</li>
             </ul>
@@ -664,7 +664,7 @@
           <div class="subcard">
             <h3>Option A: Lean Managed Stack (Fastest MVP) <span class="badge badge--green">Recommended Start</span></h3>
             <ul>
-              <li><strong>Frontend Repo</strong>: <strong>Netlify</strong> (already configured via <code>netlify.toml</code>) or <strong>Vercel</strong> — global CDN, automatic PR previews.</li>
+              <li><strong>Frontend</strong> can run on a static host configured to serve <code>index.html</code> for client-side routes.</li>
               <li><strong>Backend Repo</strong>: <strong>Render</strong> / <strong>Railway</strong> / <strong>Fly.io</strong> — containerised Node/FastAPI with SSE streaming support &amp; auto-TLS.</li>
               <li><strong>Database &amp; Auth</strong>: <strong>Supabase</strong> (Managed Postgres + Auth + Row-Level Security) + Upstash Redis.</li>
               <li><strong>Headless CMS</strong>: <strong>Sanity</strong> (hosted studio, free tier) or self-hosted <strong>Strapi</strong> on Render + Cloudinary/R2 media.</li>

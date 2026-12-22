@@ -26,7 +26,6 @@ The app deploys as static files from `frontend/dist`. Progress stays in browser 
 | Motion | Framer Motion, `canvas-confetti` |
 | Tests | Vitest (node environment) |
 | Lint | ESLint 9 (`eslint-plugin-react-hooks`) |
-| Hosting | Netlify (build config in `netlify.toml`) |
 | AI | Local Ollama, streaming NDJSON |
 
 ## Project structure
@@ -44,8 +43,7 @@ certification-mentor/
 │       └── data/             Generated question + manifest data
 ├── docs/                     Architecture blueprint and BOMMA design
 ├── scripts/question-data/    Content pipeline (audit → enrich → verify → manifest)
-├── legacy-static-site/       Pre-React static site, kept for reference
-└── netlify.toml              Deploy configuration
+└── legacy-static-site/       Pre-React static site, kept for reference
 ```
 
 ## Getting started
