@@ -315,10 +315,10 @@
       <div class="card">
         <h2>Current As-Built Architecture (Single-Repo Static SPA)</h2>
         <p class="lead">
-          The React 19 and Vite 7 app builds to static files. The browser reads prebuilt JSON and stores progress in <code>localStorage</code>. AI replies optionally use local Ollama.
+          Next.js 16 serves the TypeScript study workspace. React Router handles in-app navigation. The browser reads prebuilt JSON and stores progress in <code>localStorage</code>. AI replies optionally use local Ollama.
         </p>
         <div class="badge-row">
-          <span class="badge badge--blue">React 19 + Vite 7 + React Router 7</span>
+          <span class="badge badge--blue">React 19 + Next.js 16 + React Router 7</span>
           <span class="badge badge--green">Static PWA</span>
           <span class="badge badge--amber">Local Ollama + Demo Mode Fallback</span>
           <span class="badge badge--purple">Offline JSON Content Pipeline</span>
@@ -348,12 +348,12 @@
             <text x="55" y="205" class="node-title">Bundled Static Datasets</text>
             <text x="55" y="225" class="node-sub">learning-manifest.json</text>
             <text x="55" y="242" class="node-sub">questions.normalized.json</text>
-            <text x="55" y="259" class="node-sub">public/cheatsheets/*.html</text>
+            <text x="55" y="259" class="node-sub">public/study-materials/*.html</text>
 
             <rect x="40" y="305" width="220" height="72" class="node-box" />
-            <text x="55" y="330" class="node-title">Static build</text>
-            <text x="55" y="348" class="node-sub">npm run build → dist/</text>
-            <text x="55" y="365" class="node-sub">dist/ + vite-plugin-pwa SW</text>
+            <text x="55" y="330" class="node-title">Next.js build</text>
+            <text x="55" y="348" class="node-sub">npm run build → .next/</text>
+            <text x="55" y="365" class="node-sub">npm start + Workbox</text>
 
             <path d="M150 147 L150 180" class="arrow" />
             <path d="M150 270 L150 305" class="arrow" />
@@ -363,7 +363,7 @@
             <text x="331" y="42" class="zone-label">User Browser (Client Runtime)</text>
 
             <rect x="335" y="65" width="365" height="92" class="node-box node-box--accent" />
-            <text x="352" y="90" class="node-title">React 19 SPA (App.jsx &amp; Lazy Routes)</text>
+            <text x="352" y="90" class="node-title">React 19 SPA (App.tsx &amp; Lazy Routes)</text>
             <text x="352" y="110" class="node-sub">Dashboard, Curriculum (/learn), TopicLesson,</text>
             <text x="352" y="127" class="node-sub">PracticeQuestions, Flashcards, CheatsheetViewer</text>
             <text x="352" y="144" class="node-sub">ThemeProvider, EconomyBadge, RewardModal</text>
@@ -410,9 +410,9 @@
           <div class="subcard">
             <h3>Frontend Layer</h3>
             <ul>
-              <li><code>frontend/src/App.jsx</code>: Shell, lazy route splitting, <code>BommaCompanion</code>.</li>
+              <li><code>frontend/src/App.tsx</code>: Shell, lazy route splitting, <code>BommaCompanion</code>.</li>
               <li><code>frontend/src/features/bomma/</code>: Modular emotion/behaviour engine, 5 WebP expressions, Web Audio chimes, pop-quiz.</li>
-              <li>PWA offline caching via <code>vite-plugin-pwa</code>.</li>
+              <li>PWA offline caching via <code>Workbox</code>.</li>
             </ul>
           </div>
           <div class="subcard">
@@ -456,7 +456,7 @@
             <text x="34" y="42" class="zone-label">Repo 1: Frontend (CDN)</text>
 
             <rect x="38" y="65" width="214" height="125" class="node-box node-box--accent" />
-            <text x="52" y="90" class="node-title">React 19 + Vite SPA</text>
+            <text x="52" y="90" class="node-title">Next.js 16 + React 19</text>
             <text x="52" y="108" class="node-sub">Dashboard, Curriculum, Exam Sim</text>
             <text x="52" y="125" class="node-sub">Bomma Companion + Emotion Engine</text>
             <text x="52" y="142" class="node-sub">Auth SDK (JWT / OAuth2 PKCE)</text>

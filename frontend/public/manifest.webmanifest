@@ -1,0 +1,17 @@
+{
+  "name": "AWS CLF-C02 Platinum Simulator",
+  "short_name": "AWS Simulator",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#12121e",
+  "theme_color": "#1e1e2f",
+  "icons": [
+    {
+      "src": "/aws-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

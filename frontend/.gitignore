@@ -23,3 +23,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.next/
+next-env.d.ts
+public/sw.js
+public/workbox-*.js
+*.tsbuildinfo

@@ -36,7 +36,7 @@ const paths = {
 
 const REPORT_STATUSES = new Set(['verified', 'needs-review', 'unsupported', 'blocked']);
 
-// Topic -> existing lesson material in frontend/public/cheatsheets plus the
+// Topic -> existing lesson material in frontend/public/study-materials plus the
 // interactive architecture diagram components already in the app. Reuse only;
 // nothing here invents new teaching content.
 const TOPIC_MATERIALS = {

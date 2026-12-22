@@ -10,7 +10,11 @@ export default defineConfig([
     files: ['src/**/*.{ts,tsx}'],
     extends: [tseslint.configs.recommended, reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
   },
-  globalIgnores(['dist', '.vite']),
+  {
+    files: ['src/app/layout.tsx'],
+    rules: { 'react-refresh/only-export-components': ['error', { allowExportNames: ['metadata', 'viewport'] }] },
+  },
+  globalIgnores(['dist', '.vite', '.next', 'public/sw.js', 'public/workbox-*.js']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [

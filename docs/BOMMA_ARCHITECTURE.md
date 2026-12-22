@@ -15,38 +15,38 @@ frontend/src/features/bomma/
   assets/
     originals/          # Canonical high-resolution JPG reference assets
     *.webp              # Optimized 512x512 transparent WebP runtime assets
-    index.js            # Asset map, fallback resolver, and preloader
+    index.ts            # Asset map, fallback resolver, and preloader
   config/
-    behaviour.js        # Inactivity, proactive cooldowns, and rate-limit constants
-    emotions.js         # Emotion priorities, durations, cooldowns, event mapping
-    personality.js      # Bomma system prompt and contextual quick actions
+    behaviour.ts        # Inactivity, proactive cooldowns, and rate-limit constants
+    emotions.ts         # Emotion priorities, durations, cooldowns, event mapping
+    personality.ts      # Bomma system prompt and contextual quick actions
   engine/
-    TransitionRules.js  # Pure validation, priority, and cooldown rules
-    EmotionEngine.js    # Authoritative finite state + timer engine
-    EventRegistry.js    # Internal pub/sub bus + window('bomma:event') bridge
-    BehaviourEngine.js  # Inactivity/wake-up + proactive speech bubble controller
+    TransitionRules.ts  # Pure validation, priority, and cooldown rules
+    EmotionEngine.ts    # Authoritative finite state + timer engine
+    EventRegistry.ts    # Internal pub/sub bus + window('bomma:event') bridge
+    BehaviourEngine.ts  # Inactivity/wake-up + proactive speech bubble controller
   services/
-    BommaContextService.js  # Route + manifest + progress -> BommaLearningContext
-    BommaAIService.js       # Ollama streaming client + explicit Demo Mode fallback
+    BommaContextService.ts  # Route + manifest + progress -> BommaLearningContext
+    BommaAIService.ts       # Ollama streaming client + explicit Demo Mode fallback
   state/
-    BommaStore.js       # LocalStorage persistence for preferences & conversation
+    BommaStore.ts       # LocalStorage persistence for preferences & conversation
   hooks/
-    useBomma.js
-    useBommaEmotion.js
-    useBommaConversation.js
-    useLearningContext.js
+    useBomma.ts
+    useBommaEmotion.ts
+    useBommaConversation.ts
+    useLearningContext.ts
   components/
-    BommaCompanion.jsx / .css
-    BommaCharacter.jsx / .css
-    BommaConversation.jsx
-    BommaSpeechBubble.jsx / .css
-    BommaQuickActions.jsx
-    BommaSettings.jsx
+    BommaCompanion.tsx / .css
+    BommaCharacter.tsx / .css
+    BommaConversation.tsx
+    BommaSpeechBubble.tsx / .css
+    BommaQuickActions.tsx
+    BommaSettings.tsx
   tests/
-    EmotionEngine.test.js
-    BehaviourEngine.test.js
-    BommaContextService.test.js
-    BommaAIService.test.js
+    EmotionEngine.test.ts
+    BehaviourEngine.test.ts
+    BommaContextService.test.ts
+    BommaAIService.test.ts
 ```
 
 ---
@@ -106,6 +106,6 @@ No API keys or paid external services are required.
 
 ## Extension Points for Future Roadmap
 
-- **Character Renderer (`BommaCharacter.jsx`)**: Static WebP rendering is isolated behind `emotion` and `activity` props; it can be swapped for a sprite sheet, Lottie/Rive rig, or Three.js 3D model without modifying `EmotionEngine`, `BehaviourEngine`, or conversation hooks.
-- **Audio / Voice (`BommaStore.js` & `BommaSettings.jsx`)**: `soundEnabled` preference is persisted (default `false`) ready for future TTS, lip-sync, and sound effects.
-- **AI Provider (`BommaAIService.js`)**: `sendBommaMessage` accepts an injectable `checkProvider` and `fetchImpl`, making it straightforward to swap Ollama for a backend proxy endpoint when authentication/cloud AI is added.
+- **Character Renderer (`BommaCharacter.tsx`)**: Static WebP rendering is isolated behind `emotion` and `activity` props; it can be swapped for a sprite sheet, Lottie/Rive rig, or Three.ts 3D model without modifying `EmotionEngine`, `BehaviourEngine`, or conversation hooks.
+- **Audio / Voice (`BommaStore.ts` & `BommaSettings.tsx`)**: `soundEnabled` preference is persisted (default `false`) ready for future TTS, lip-sync, and sound effects.
+- **AI Provider (`BommaAIService.ts`)**: `sendBommaMessage` accepts an injectable `checkProvider` and `fetchImpl`, making it straightforward to swap Ollama for a backend proxy endpoint when authentication/cloud AI is added.

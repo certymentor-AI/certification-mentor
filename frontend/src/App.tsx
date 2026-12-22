@@ -11,12 +11,12 @@ import { getDomains, getPracticeQuestions } from './lib/curriculum';
 import { loadBommaPreferences, saveBommaPreferences } from './features/bomma/state/BommaStore';
 import './App.css';
 
-const Dashboard = lazy(() => import('./pages/Dashboard'));
-const PracticeQuestions = lazy(() => import('./pages/PracticeQuestions'));
-const CheatsheetViewer = lazy(() => import('./pages/CheatsheetViewer'));
-const Flashcards = lazy(() => import('./pages/Flashcards'));
-const Learn = lazy(() => import('./pages/Learn'));
-const TopicLesson = lazy(() => import('./pages/TopicLesson'));
+const Dashboard = lazy(() => import('./views/Dashboard'));
+const PracticeQuestions = lazy(() => import('./views/PracticeQuestions'));
+const CheatsheetViewer = lazy(() => import('./views/CheatsheetViewer'));
+const Flashcards = lazy(() => import('./views/Flashcards'));
+const Learn = lazy(() => import('./views/Learn'));
+const TopicLesson = lazy(() => import('./views/TopicLesson'));
 const BommaCompanion = lazy(() => import('./features/bomma/components/BommaCompanion'));
 
 const cheatsheets = [

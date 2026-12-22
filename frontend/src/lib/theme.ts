@@ -7,7 +7,7 @@
  * `prefers-color-scheme`.
  *
  * The applied theme is written to `document.documentElement.dataset.theme`,
- * which is the only hook the stylesheets need. `index.html` runs an inline
+ * which is the only hook the stylesheets need. `The root layout` runs an inline
  * pre-paint script that performs the same resolution, so the first paint is
  * already correct and there is no flash of the wrong theme.
  *
@@ -25,7 +25,7 @@ export type AppliedTheme = Exclude<ThemePreference, 'system'>;
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 /** Read the stored preference, falling back to "system". */
-export function readStoredPreference(storage = defaultStorage()): ThemePreference {
+export function readStoredPreference(storage: Pick<Storage, "getItem"> | null = defaultStorage()): ThemePreference {
     if (!storage) return 'system';
     try {
         const value = storage.getItem(STORAGE_KEY);
@@ -35,12 +35,12 @@ export function readStoredPreference(storage = defaultStorage()): ThemePreferenc
     }
 }
 
-export function writeStoredPreference(preference: ThemePreference, storage = defaultStorage()) {
+export function writeStoredPreference(preference: string, storage: Pick<Storage, "setItem"> | null = defaultStorage()) {
     if (!storage) return false;
     try {
         // "system" is stored as such so an explicit choice is never implied
         // when the user just wants the OS to decide.
-        storage.setItem(STORAGE_KEY, THEME_OPTIONS.includes(preference) ? preference : 'system');
+        storage.setItem(STORAGE_KEY, THEME_OPTIONS.some(option => option === preference) ? preference : 'system');
         return true;
     } catch {
         return false;
@@ -58,7 +58,7 @@ export function systemPrefersDark() {
 }
 
 /** Collapse a preference plus the OS signal to an applied theme. */
-export function resolveTheme(preference: ThemePreference, prefersDark = systemPrefersDark()): AppliedTheme {
+export function resolveTheme(preference: unknown, prefersDark = systemPrefersDark()): AppliedTheme {
     if (preference === 'light' || preference === 'dark') return preference;
     return prefersDark ? 'dark' : 'light';
 }
