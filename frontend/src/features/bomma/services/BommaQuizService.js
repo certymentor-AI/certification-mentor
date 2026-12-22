@@ -1,4 +1,4 @@
-import { getTopic, getTopicQuestions, getPracticeQuestions } from '../../../lib/curriculum.js';
+import { getTopic, getTopicQuestions, getPracticeQuestions } from '../../../lib/curriculum';
 import { isMultiAnswer } from '../../../lib/answers.js';
 
 /**

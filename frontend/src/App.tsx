@@ -1,3 +1,4 @@
+import type { Domain, Topic, PracticeQuestion } from './lib/curriculum';
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -51,7 +52,8 @@ function BommaRestoreButton() {
     const [hidden, setHidden] = useState(() => loadBommaPreferences().hidden);
 
     useEffect(() => {
-        const onPref = (e) => {
+        const onPref = (e: Event) => {
+            if (!(e instanceof CustomEvent)) return;
             if (e?.detail && typeof e.detail.hidden === 'boolean') {
                 setHidden(e.detail.hidden);
             }
@@ -91,12 +93,12 @@ function BommaRestoreButton() {
     );
 }
 
-function Navbar({ onOpenRewards }) {
+function Navbar({ onOpenRewards }: { onOpenRewards: () => void }) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const [searchOpen, setSearchOpen] = useState(false);
     const location = useLocation();
-    const searchRef = useRef(null);
+    const searchRef = useRef<HTMLDivElement>(null);
 
     // Close menus on navigation so a tap on a link never leaves the panel
     // open. Done by adjusting state during render (React's recommended
@@ -113,12 +115,12 @@ function Navbar({ onOpenRewards }) {
     // Close the search dropdown on outside click / Escape.
     useEffect(() => {
         if (!searchOpen) return undefined;
-        const onPointer = (event) => {
-            if (searchRef.current && !searchRef.current.contains(event.target)) {
+        const onPointer = (event: MouseEvent) => {
+            if (searchRef.current && event.target instanceof Node && !searchRef.current.contains(event.target)) {
                 setSearchOpen(false);
             }
         };
-        const onKey = (event) => {
+        const onKey = (event: KeyboardEvent) => {
             if (event.key === 'Escape') setSearchOpen(false);
         };
         document.addEventListener('mousedown', onPointer);
@@ -131,7 +133,11 @@ function Navbar({ onOpenRewards }) {
 
     const query = searchQuery.trim().toLowerCase();
     const hasQuery = query.length >= 2;
-    const results = { topics: [], cheats: [], questions: [] };
+    const results: {
+        topics: { domain: Domain; topic: Topic }[];
+        cheats: typeof cheatsheets;
+        questions: PracticeQuestion[];
+    } = { topics: [], cheats: [], questions: [] };
 
     if (hasQuery) {
         // Verified curriculum topics first — that is the supported study path.

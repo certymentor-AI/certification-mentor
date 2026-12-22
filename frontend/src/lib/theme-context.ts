@@ -1,4 +1,11 @@
+import type { ThemePreference, AppliedTheme } from './theme';
 import { createContext } from 'react';
+
+export interface ThemeContextValue {
+    preference: ThemePreference;
+    applied: AppliedTheme;
+    setPreference: (next: ThemePreference) => void;
+}
 
 /**
  * Raw theme context, deliberately isolated in its own module.
@@ -7,4 +14,4 @@ import { createContext } from 'react';
  * so the provider (a component) and `useTheme` (a hook) each import this
  * context from here instead of co-exporting it.
  */
-export const ThemeContext = createContext(null);
+export const ThemeContext = createContext<ThemeContextValue | null>(null);

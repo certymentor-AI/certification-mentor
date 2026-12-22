@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { ThemeContext } from '../lib/theme-context';
+import { ThemeContext, type ThemeContextValue } from '../lib/theme-context';
 
 /**
  * Read the current theme preference, the applied theme, and the setter.
@@ -8,7 +8,7 @@ import { ThemeContext } from '../lib/theme-context';
  * example a page rendered on its own in a test — so callers never have to
  * null-check before using the values.
  */
-export function useTheme() {
+export function useTheme(): ThemeContextValue {
     const context = useContext(ThemeContext);
     if (!context) {
         return {

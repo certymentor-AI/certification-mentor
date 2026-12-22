@@ -1,11 +1,8 @@
 import { useState } from 'react';
-// ESLint no-unused-vars does not count JSX member expressions such as
-// <motion.div> as a usage of the motion import, so it reads as unused.
-// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function DiagramContainers() {
-    const [active, setActive] = useState(null);
+    const [active, setActive] = useState<keyof typeof info | null>(null);
 
     // Diagram accents are tokens, not literals, so the illustration follows the
     // active theme. Roles match the rest of the gallery:

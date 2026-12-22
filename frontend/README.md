@@ -18,7 +18,8 @@ BOMMA uses demo replies by default when it cannot reach a locally running [Ollam
 | Script | Purpose |
 | --- | --- |
 | `npm run dev` | Vite dev server with HMR |
-| `npm run build` | Production build to `dist/` |
+| `npm run typecheck` | Check TypeScript modules in strict mode |
+| `npm run build` | Type-check and build to `dist/` |
 | `npm run preview` | Preview the production build |
 | `npm run lint` | ESLint |
 | `npm run test` | Vitest suite |

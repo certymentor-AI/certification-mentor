@@ -12,16 +12,20 @@ import manifest from '../data/learning-manifest.json';
 export const CURRICULUM = manifest.taxonomy;
 export const TOTALS = manifest.totals;
 
+export type Domain = typeof CURRICULUM.domains[number];
+export type Topic = Domain['topics'][number];
+export type PracticeQuestion = typeof manifest.practiceQuestions[number];
+
 const questionsById = new Map(manifest.practiceQuestions.map((question) => [question.id, question]));
 const domainsByNumber = new Map(CURRICULUM.domains.map((domain) => [domain.number, domain]));
-const topicsBySlug = new Map();
+const topicsBySlug = new Map<string, Topic>();
 for (const domain of CURRICULUM.domains) {
     for (const topic of domain.topics) {
         topicsBySlug.set(topicKey(domain.number, topic.slug), topic);
     }
 }
 
-export function topicKey(domainNumber, topicSlug) {
+export function topicKey(domainNumber: number | string, topicSlug: string) {
     return `${domainNumber}:${topicSlug}`;
 }
 
@@ -29,26 +33,26 @@ export function getDomains() {
     return CURRICULUM.domains;
 }
 
-export function getDomain(domainNumber) {
+export function getDomain(domainNumber: number | string) {
     return domainsByNumber.get(Number(domainNumber)) ?? null;
 }
 
 /** Topics of a domain sorted for display: largest verified pool first. */
-export function getTopics(domainNumber) {
+export function getTopics(domainNumber: number | string) {
     return getDomain(domainNumber)?.topics ?? [];
 }
 
-export function getTopic(domainNumber, topicSlug) {
+export function getTopic(domainNumber: number | string, topicSlug: string) {
     return topicsBySlug.get(topicKey(Number(domainNumber), topicSlug)) ?? null;
 }
 
 /** Practice-eligible questions for a topic, in manifest (numeric id) order. */
-export function getTopicQuestions(topic) {
+export function getTopicQuestions(topic: Topic | null | undefined) {
     if (!topic) return [];
-    return topic.questionIds.map((id) => questionsById.get(id)).filter(Boolean);
+    return topic.questionIds.map((id) => questionsById.get(id)).filter(question => question !== undefined);
 }
 
-export function getQuestion(id) {
+export function getQuestion(id: string) {
     return questionsById.get(id) ?? null;
 }
 

@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { type PropsWithChildren, useCallback, useEffect, useMemo, useState } from 'react';
 import { ThemeContext } from '../lib/theme-context';
 import {
+    type ThemePreference,
     readStoredPreference,
     writeStoredPreference,
     resolveTheme,
@@ -20,7 +21,7 @@ import {
  * render already has the right value — no effect that synchronously sets
  * state, and therefore no flash or extra render pass.
  */
-export function ThemeProvider({ children }) {
+export function ThemeProvider({ children }: PropsWithChildren) {
     const [preference, setPreferenceState] = useState(readStoredPreference);
     const [prefersDark, setPrefersDark] = useState(systemPrefersDark);
 
@@ -35,7 +36,7 @@ export function ThemeProvider({ children }) {
         applyTheme(applied);
     }, [applied]);
 
-    const setPreference = useCallback((next) => {
+    const setPreference = useCallback((next: ThemePreference) => {
         setPreferenceState(next);
         writeStoredPreference(next);
     }, []);

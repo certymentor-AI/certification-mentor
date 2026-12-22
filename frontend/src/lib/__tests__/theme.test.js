@@ -11,7 +11,7 @@ import {
 
 /* ---------------------------------------------------------------------------
    The suite runs in a plain `node` environment (no jsdom) so that the project
-   does not need a DOM test dependency. `theme.js` only touches `window` and
+   does not need a DOM test dependency. `theme.ts` only touches `window` and
    `document` behind `typeof` guards, so the smallest honest stubs are enough
    to exercise every branch.
    --------------------------------------------------------------------------- */

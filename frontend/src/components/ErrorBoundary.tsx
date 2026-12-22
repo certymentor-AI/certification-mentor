@@ -1,21 +1,18 @@
-import { Component } from 'react';
+import { Component, type ErrorInfo, type PropsWithChildren } from 'react';
 
 /**
  * Catches render errors anywhere in the route tree so a single broken page
  * shows a recoverable message instead of a blank screen. Nothing in here
  * touches learning state — it only re-renders on a full reload.
  */
-export default class ErrorBoundary extends Component {
-    constructor(props) {
-        super(props);
-        this.state = { hasError: false };
-    }
+export default class ErrorBoundary extends Component<PropsWithChildren, { hasError: boolean }> {
+    state = { hasError: false };
 
     static getDerivedStateFromError() {
         return { hasError: true };
     }
 
-    componentDidCatch(error, info) {
+    componentDidCatch(error: Error, info: ErrorInfo) {
         // Surfaced for debugging only; no learner data is transmitted.
         console.error('Render error:', error, info);
     }

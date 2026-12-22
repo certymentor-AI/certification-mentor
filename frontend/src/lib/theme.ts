@@ -18,22 +18,24 @@
 
 export const STORAGE_KEY = 'aws_clf_theme_v1';
 
-export const THEME_OPTIONS = Object.freeze(['light', 'dark', 'system']);
+export const THEME_OPTIONS = Object.freeze(['light', 'dark', 'system'] as const);
+export type ThemePreference = typeof THEME_OPTIONS[number];
+export type AppliedTheme = Exclude<ThemePreference, 'system'>;
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 /** Read the stored preference, falling back to "system". */
-export function readStoredPreference(storage = defaultStorage()) {
+export function readStoredPreference(storage = defaultStorage()): ThemePreference {
     if (!storage) return 'system';
     try {
         const value = storage.getItem(STORAGE_KEY);
-        return THEME_OPTIONS.includes(value) ? value : 'system';
+        return THEME_OPTIONS.find(option => option === value) ?? 'system';
     } catch {
         return 'system';
     }
 }
 
-export function writeStoredPreference(preference, storage = defaultStorage()) {
+export function writeStoredPreference(preference: ThemePreference, storage = defaultStorage()) {
     if (!storage) return false;
     try {
         // "system" is stored as such so an explicit choice is never implied
@@ -56,13 +58,13 @@ export function systemPrefersDark() {
 }
 
 /** Collapse a preference plus the OS signal to an applied theme. */
-export function resolveTheme(preference, prefersDark = systemPrefersDark()) {
+export function resolveTheme(preference: ThemePreference, prefersDark = systemPrefersDark()): AppliedTheme {
     if (preference === 'light' || preference === 'dark') return preference;
     return prefersDark ? 'dark' : 'light';
 }
 
 /** Subscribe to OS colour-scheme changes. Returns an unsubscribe function. */
-export function subscribeToSystemTheme(onChange) {
+export function subscribeToSystemTheme(onChange: () => void) {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
         return () => {};
     }
@@ -85,7 +87,7 @@ export function subscribeToSystemTheme(onChange) {
 }
 
 /** Paint the applied theme onto the document root. */
-export function applyTheme(applied) {
+export function applyTheme(applied: AppliedTheme) {
     if (typeof document === 'undefined') return;
     document.documentElement.dataset.theme = applied;
     // Keep the browser UI (address bar, form controls) in step.

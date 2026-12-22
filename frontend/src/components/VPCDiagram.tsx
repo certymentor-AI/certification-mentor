@@ -1,7 +1,4 @@
 import { useState } from 'react';
-// ESLint no-unused-vars does not count JSX member expressions such as
-// <motion.div> as a usage of the motion import, so it reads as unused.
-// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import './VPCDiagram.css';
 
@@ -17,9 +14,9 @@ const vpcData = {
 };
 
 export default function VPCDiagram() {
-    const [hoveredNode, setHoveredNode] = useState(null);
+    const [hoveredNode, setHoveredNode] = useState<(typeof vpcData)[keyof typeof vpcData] | null>(null);
 
-    const handleHover = (id) => setHoveredNode(vpcData[id]);
+    const handleHover = (id: keyof typeof vpcData) => setHoveredNode(vpcData[id]);
     const handleLeave = () => setHoveredNode(null);
 
     return (

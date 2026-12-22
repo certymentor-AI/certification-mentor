@@ -1,7 +1,4 @@
 import { useState } from 'react';
-// ESLint no-unused-vars does not count JSX member expressions such as
-// <motion.div> as a usage of the motion import, so it reads as unused.
-// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import VPCDiagram from './VPCDiagram';
 import ServerlessDiagram from './ServerlessDiagram';

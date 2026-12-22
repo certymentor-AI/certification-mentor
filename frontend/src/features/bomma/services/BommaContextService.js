@@ -1,4 +1,4 @@
-import { getDomain, getTopic, TOTALS } from '../../../lib/curriculum.js';
+import { getDomain, getTopic, TOTALS } from '../../../lib/curriculum';
 import { loadProgress } from '../../../lib/progress.js';
 import { suggestNextStep, topicProgress } from '../../../lib/nextStep.js';
 
