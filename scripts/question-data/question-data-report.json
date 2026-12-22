@@ -1,7 +1,7 @@
 {
   "totalQuestions": 495,
-  "cleanQuestions": 480,
-  "needsReview": 15,
+  "cleanQuestions": 481,
+  "needsReview": 14,
   "questionsWithRecoveredOptions": 6,
   "questionsWithNormalizedAnswers": 491,
   "invalidAnswers": 4,
@@ -64,12 +64,6 @@
       "id": "q293",
       "reasons": [
         "duplicate_question_text"
-      ]
-    },
-    {
-      "id": "q339",
-      "reasons": [
-        "answer_references_missing_option"
       ]
     },
     {

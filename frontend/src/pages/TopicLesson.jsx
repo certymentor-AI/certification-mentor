@@ -8,6 +8,8 @@ import DiagramAnalytics from '../components/DiagramAnalytics';
 import DiagramContainers from '../components/DiagramContainers';
 import { getDomain, getTopic, getTopicQuestions } from '../lib/curriculum';
 import { evaluateAnswer, isMultiAnswer, formatAnswer } from '../lib/answers';
+import { emitBommaEvent } from '../features/bomma/engine/EventRegistry';
+import { BOMMA_EVENTS } from '../features/bomma/types';
 import { topicStats, recordAnswer, resetTopic, clearTopicRetries } from '../lib/progress';
 import { awardFirstTryCorrect, awardRetryCleared } from '../lib/economy';
 import { describeSource } from '../lib/sources';
@@ -63,6 +65,12 @@ export default function TopicLesson() {
     }, [questions, sessionKey]);
 
     const [index, setIndex] = useState(0);
+
+    useEffect(() => {
+        if (topic?.name) {
+            emitBommaEvent(BOMMA_EVENTS.LESSON_STARTED, { topicName: topic.name });
+        }
+    }, [topic?.name]);
     const [selected, setSelected] = useState([]);
     const [graded, setGraded] = useState(null); // null | { isCorrect }
     const [sessionSeen, setSessionSeen] = useState([]); // ids graded this session
@@ -114,8 +122,11 @@ export default function TopicLesson() {
             } else {
                 awardFirstTryCorrect(current.id);
             }
+            emitBommaEvent(BOMMA_EVENTS.QUIZ_CORRECT, { topicName: topic?.name });
+        } else {
+            emitBommaEvent(BOMMA_EVENTS.QUIZ_INCORRECT, { topicName: topic?.name });
         }
-    }, [current, selected, graded, domainNumber, topicSlug, stats.retryIds]);
+    }, [current, selected, graded, domainNumber, topicSlug, stats.retryIds, topic?.name]);
 
     const retryCurrent = useCallback(() => {
         setSelected([]);

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import confetti from 'canvas-confetti';
 import { getSimulatorQuestions } from '../lib/questionEligibility.js';
+import { emitBommaEvent } from '../features/bomma/engine/EventRegistry';
+import { BOMMA_EVENTS } from '../features/bomma/types';
 import { awardFirstTryCorrect, awardRetryCleared, awardSimulatorExamPass } from '../lib/economy.js';
 import './PracticeQuestions.css';
 
@@ -242,9 +244,11 @@ function PracticeSession({ mode, targetQuestionId }) {
             } else {
                 awardFirstTryCorrect(curQ.id);
             }
+            emitBommaEvent(BOMMA_EVENTS.QUIZ_CORRECT, { questionId: curQ.id });
         } else {
             playSound('wrong');
             if (!next.incorrectIds.includes(curQ.id)) next.incorrectIds.push(curQ.id);
+            emitBommaEvent(BOMMA_EVENTS.QUIZ_INCORRECT, { questionId: curQ.id });
         }
         setStats(next);
         localStorage.setItem('aws_exam_stats', JSON.stringify(next));

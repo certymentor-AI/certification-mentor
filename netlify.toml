@@ -5,3 +5,9 @@
 
 [build.environment]
   NPM_CONFIG_LEGACY_PEER_DEPS = "true"
+  NODE_VERSION = "24"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

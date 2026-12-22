@@ -1,0 +1,166 @@
+.bomma-char {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    flex-shrink: 0;
+    transform: translate3d(var(--bomma-look-x, 0px), var(--bomma-look-y, 0px), 0) rotate(var(--bomma-tilt, 0deg));
+    transition: transform 160ms ease-out;
+}
+
+.bomma-char.is-interactive {
+    cursor: pointer;
+}
+
+.bomma-char--sm {
+    width: 56px;
+    height: 56px;
+}
+
+.bomma-char--md {
+    width: 82px;
+    height: 82px;
+}
+
+.bomma-char--lg {
+    width: 108px;
+    height: 108px;
+}
+
+.bomma-char__img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 14px rgba(16, 16, 16, 0.18));
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    transform-origin: center bottom;
+}
+
+[data-theme='dark'] .bomma-char__img {
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
+}
+
+.bomma-char__shadow {
+    position: absolute;
+    bottom: 2px;
+    width: 58%;
+    height: 8px;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, rgba(16, 16, 16, 0.24) 0%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+    transition: transform 240ms ease, opacity 240ms ease;
+}
+
+[data-theme='dark'] .bomma-char__shadow {
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.52) 0%, transparent 72%);
+}
+
+.bomma-char.is-hovered .bomma-char__img {
+    transform: translateY(-6px) scale(1.06);
+}
+
+.bomma-char.is-hovered .bomma-char__shadow {
+    transform: scaleX(0.84);
+    opacity: 0.7;
+}
+
+.bomma-char__thinking-ring {
+    position: absolute;
+    inset: 4px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    opacity: 0.38;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Expressive, visible idle & emotional animations */
+.bomma-char--anim-on.bomma-char--emotion-neutral .bomma-char__img {
+    animation: bomma-breathe 3.2s ease-in-out infinite;
+}
+
+.bomma-char--anim-on.bomma-char--emotion-neutral .bomma-char__shadow {
+    animation: bomma-shadow-breathe 3.2s ease-in-out infinite;
+}
+
+.bomma-char--anim-on.bomma-char--emotion-active .bomma-char__img {
+    animation: bomma-alert-hop 1.9s ease-in-out infinite;
+}
+
+.bomma-char--anim-on.bomma-char--emotion-active .bomma-char__shadow {
+    animation: bomma-shadow-hop 1.9s ease-in-out infinite;
+}
+
+.bomma-char--anim-on.bomma-char--emotion-laughing .bomma-char__img,
+.bomma-char--anim-on.bomma-char--activity-celebrating .bomma-char__img {
+    animation: bomma-celebrate 1.25s ease-in-out infinite;
+}
+
+.bomma-char--anim-on.bomma-char--emotion-confused .bomma-char__img {
+    animation: bomma-curious-tilt 2.6s ease-in-out infinite;
+}
+
+.bomma-char--anim-on.bomma-char--emotion-sleepy .bomma-char__img {
+    animation: bomma-sleepy-sway 4.4s ease-in-out infinite;
+}
+
+.bomma-char--anim-on .bomma-char__thinking-ring {
+    animation: bomma-thinking-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes bomma-breathe {
+    0%, 100% { transform: translateY(0) scaleY(1) rotate(0deg); }
+    50% { transform: translateY(-5px) scaleY(1.02) rotate(1deg); }
+}
+
+@keyframes bomma-shadow-breathe {
+    0%, 100% { transform: scaleX(1); opacity: 0.9; }
+    50% { transform: scaleX(0.86); opacity: 0.6; }
+}
+
+@keyframes bomma-alert-hop {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    40% { transform: translateY(-8px) rotate(-2deg); }
+    70% { transform: translateY(-2px) rotate(1.5deg); }
+}
+
+@keyframes bomma-shadow-hop {
+    0%, 100% { transform: scaleX(1); opacity: 0.9; }
+    40% { transform: scaleX(0.76); opacity: 0.45; }
+}
+
+@keyframes bomma-celebrate {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    30% { transform: translateY(-9px) rotate(-3deg) scale(1.03); }
+    65% { transform: translateY(-4px) rotate(3deg) scale(1.02); }
+}
+
+@keyframes bomma-curious-tilt {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-5deg) translateY(-2px); }
+}
+
+@keyframes bomma-sleepy-sway {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(3px) rotate(2deg); }
+}
+
+@keyframes bomma-thinking-pulse {
+    0%, 100% { transform: scale(0.94); opacity: 0.25; }
+    50% { transform: scale(1.06); opacity: 0.58; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bomma-char--anim-on .bomma-char__img,
+    .bomma-char--anim-on .bomma-char__shadow,
+    .bomma-char--anim-on .bomma-char__thinking-ring {
+        animation: none !important;
+        transition: none !important;
+    }
+}

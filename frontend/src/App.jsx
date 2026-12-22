@@ -7,6 +7,7 @@ import EconomyBadge from './components/EconomyBadge';
 import RewardModal from './components/RewardModal';
 import RewardToast from './components/RewardToast';
 import { getDomains, getPracticeQuestions } from './lib/curriculum';
+import { loadBommaPreferences, saveBommaPreferences } from './features/bomma/state/BommaStore';
 import './App.css';
 
 const Dashboard = lazy(() => import('./pages/Dashboard'));
@@ -15,7 +16,7 @@ const CheatsheetViewer = lazy(() => import('./pages/CheatsheetViewer'));
 const Flashcards = lazy(() => import('./pages/Flashcards'));
 const Learn = lazy(() => import('./pages/Learn'));
 const TopicLesson = lazy(() => import('./pages/TopicLesson'));
-const CloudMentor = lazy(() => import('./components/CloudMentor'));
+const BommaCompanion = lazy(() => import('./features/bomma/components/BommaCompanion'));
 
 const cheatsheets = [
     { id: '6_pillars.html', title: '6 Pillars', desc: 'Well-Architected Framework specifics' },
@@ -45,6 +46,50 @@ const NAV_ITEMS = [
     // plain link and never carries a route's active state.
     { to: '/#cheatsheets', label: 'Cheat sheets', anchor: true },
 ];
+
+function BommaRestoreButton() {
+    const [hidden, setHidden] = useState(() => loadBommaPreferences().hidden);
+
+    useEffect(() => {
+        const onPref = (e) => {
+            if (e?.detail && typeof e.detail.hidden === 'boolean') {
+                setHidden(e.detail.hidden);
+            }
+        };
+        window.addEventListener('bomma:preferences', onPref);
+        return () => window.removeEventListener('bomma:preferences', onPref);
+    }, []);
+
+    if (!hidden) return null;
+
+    return (
+        <button
+            type="button"
+            className="nav__link"
+            style={{
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-pill)',
+                padding: '4px 10px',
+                fontSize: 'var(--fs-xs)',
+                cursor: 'pointer',
+                background: 'var(--surface-2)',
+                whiteSpace: 'nowrap',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+            }}
+            onClick={() => {
+                const prefs = loadBommaPreferences();
+                saveBommaPreferences({ ...prefs, hidden: false });
+            }}
+            aria-label="Show Bomma companion"
+            title="Restore Bomma companion"
+        >
+            <i className="fa-solid fa-paw" aria-hidden="true"></i>
+            <span>Bomma</span>
+        </button>
+    );
+}
 
 function Navbar({ onOpenRewards }) {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -241,6 +286,7 @@ function Navbar({ onOpenRewards }) {
                     </div>
 
                     <div className="nav__tools">
+                        <BommaRestoreButton />
                         <EconomyBadge onClick={onOpenRewards} />
                         <ThemeToggle />
                     </div>
@@ -297,7 +343,7 @@ function App() {
                 </main>
                 <Footer />
                 <Suspense fallback={null}>
-                    <CloudMentor onOpenRewards={() => setIsRewardOpen(true)} />
+                    <BommaCompanion />
                 </Suspense>
                 <RewardToast />
                 <RewardModal isOpen={isRewardOpen} onClose={() => setIsRewardOpen(false)} />

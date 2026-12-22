@@ -7,11 +7,11 @@ See the [project README](../README.md) for the full overview, features, and the 
 ## Quick start
 
 ```bash
-npm install
+npm ci --legacy-peer-deps
 npm run dev        # http://localhost:5173
 ```
 
-CloudMentor AI talks to a locally running [Ollama](https://ollama.com) instance on `http://localhost:11434`. Pull a model first, e.g. `ollama pull llama3.2`, or the assistant will report that it is offline.
+BOMMA uses demo replies by default when it cannot reach a locally running [Ollama](https://ollama.com) instance on `http://localhost:11434`. Pull a model first, e.g. `ollama pull llama3.2`.
 
 ## Scripts
 
@@ -29,6 +29,7 @@ CloudMentor AI talks to a locally running [Ollama](https://ollama.com) instance 
 ```
 src/
 ├── components/   Shared UI (Navbar, CloudMentor, ThemeToggle, architecture diagrams)
+├── features/bomma/    Companion UI, state, behavior and local AI integration
 ├── pages/        Route screens (Dashboard, Learn, TopicLesson, PracticeQuestions, Flashcards, CheatsheetViewer)
 ├── lib/          Pure logic (progress, nextStep, curriculum, answers, ollama, theme)
 ├── styles/       Design system — tokens.css → base.css → components.css

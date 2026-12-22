@@ -17,11 +17,11 @@
 .nav__inner {
     display: flex;
     align-items: center;
-    gap: var(--sp-4);
+    gap: var(--sp-3);
     height: var(--nav-height);
     max-width: var(--content-max);
     margin: 0 auto;
-    padding: 0 5%;
+    padding: 0 clamp(1rem, 3vw, 2.5rem);
 }
 
 /* ---- Brand ---- */
@@ -75,25 +75,27 @@
 .nav__content {
     display: flex;
     align-items: center;
-    gap: var(--sp-5);
+    gap: var(--sp-3);
     margin-left: auto;
+    min-width: 0;
 }
 
 .nav__links {
     display: flex;
     align-items: center;
-    gap: var(--sp-1);
+    gap: 0.15rem;
     order: 1;
 }
 
 .nav__link {
     position: relative;
     display: block;
-    padding: 0.45rem 0.75rem;
-    font-size: var(--fs-base);
+    padding: 0.42rem 0.58rem;
+    font-size: var(--fs-sm);
     font-weight: 500;
     color: var(--text-secondary);
     text-decoration: none;
+    white-space: nowrap;
     border-radius: var(--radius-sm);
     transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
@@ -139,7 +141,7 @@
 }
 
 .nav__search input {
-    width: 15rem;
+    width: clamp(9.5rem, 14vw, 13.5rem);
     padding: 0.45rem 0.75rem 0.45rem 2rem;
     background: var(--surface-2);
     border: 1px solid var(--border-default);
@@ -268,6 +270,12 @@
 }
 
 /* ---- Responsive ---- */
+
+@media (max-width: 1320px) {
+    .nav__brand span.sub {
+        display: none;
+    }
+}
 
 @media (max-width: 900px) {
     .nav__search input {

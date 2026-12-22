@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectDirectory = path.resolve(scriptDirectory, '../..');
-const sourcePath = path.join(projectDirectory, 'frontend', 'src', 'questionsData.js');
+const sourcePath = path.join(scriptDirectory, 'questionsData.mjs');
 const normalizedPath = path.join(projectDirectory, 'frontend', 'src', 'data', 'questions.normalized.json');
 const reportPath = path.join(scriptDirectory, 'question-data-report.json');
 
@@ -170,7 +170,7 @@ const report = {
 };
 
 await fs.mkdir(path.dirname(normalizedPath), { recursive: true });
-await fs.writeFile(normalizedPath, `${JSON.stringify(normalizedQuestions, null, 2)}\n`, 'utf8');
+await fs.writeFile(normalizedPath, JSON.stringify(normalizedQuestions, null, 2), 'utf8');
 await fs.writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 
 console.log(JSON.stringify({

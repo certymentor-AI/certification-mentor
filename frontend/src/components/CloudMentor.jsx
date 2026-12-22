@@ -5,7 +5,7 @@ import {
     buildQuestionExplanationPrompt,
     getPersonalizedRevisionContext,
 } from '../lib/aiKnowledge';
-import { loadEconomy, consumeDeepTutorQuery } from '../lib/economy';
+import { loadEconomy } from '../lib/economy';
 import './CloudMentor.css';
 
 const DEFAULT_SUGGESTIONS = [

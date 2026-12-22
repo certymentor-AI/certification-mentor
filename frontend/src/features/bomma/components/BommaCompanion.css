@@ -1,0 +1,676 @@
+.bomma-root {
+    --bomma-domain-accent: var(--accent);
+    position: fixed;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 950;
+    font-family: var(--font-sans);
+}
+
+.bomma-root[data-domain='1'] { --bomma-domain-accent: var(--domain-1); }
+.bomma-root[data-domain='2'] { --bomma-domain-accent: var(--domain-2); }
+.bomma-root[data-domain='3'] { --bomma-domain-accent: var(--domain-3); }
+.bomma-root[data-domain='4'] { --bomma-domain-accent: var(--domain-4); }
+
+/* ---- Collapsed grounded companion perch ---- */
+.bomma-dock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.bomma-launcher {
+    all: unset;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-radius: 18px;
+}
+
+.bomma-launcher:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.bomma-perch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 10px 8px;
+    margin-top: 26px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--surface-1) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-md);
+    transition: border-color 180ms ease, box-shadow 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bomma-launcher:hover .bomma-perch {
+    border-color: var(--bomma-domain-accent);
+    box-shadow: var(--shadow-lg), 0 0 0 3px color-mix(in srgb, var(--bomma-domain-accent) 18%, transparent);
+    transform: translateY(-2px);
+}
+
+.bomma-perch__character {
+    margin-top: -30px;
+}
+
+.bomma-perch__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.bomma-perch__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--success);
+    flex-shrink: 0;
+}
+
+.bomma-perch__dot--active,
+.bomma-perch__dot--laughing {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.bomma-perch__dot--sleepy {
+    background: var(--text-tertiary);
+}
+
+.bomma-perch__dot--confused {
+    background: var(--warning);
+}
+
+/* ---- Expanded character-first companion panel ---- */
+.bomma-panel {
+    width: min(392px, calc(100vw - 24px));
+    height: min(560px, calc(100dvh - 36px));
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: bomma-panel-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes bomma-panel-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bomma-hero {
+    position: relative;
+    padding: 12px 14px 10px;
+    background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+}
+
+.bomma-hero__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-bottom: -8px;
+}
+
+.bomma-icon-btn {
+    all: unset;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-tertiary);
+    font-size: 13px;
+    transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.bomma-icon-btn:hover {
+    background: var(--surface-3);
+    color: var(--text-primary);
+}
+
+.bomma-icon-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.bomma-hero__stage {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bomma-hero__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.bomma-hero__title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.bomma-hero__name {
+    margin: 0;
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: var(--tracking-tight);
+}
+
+.bomma-hero__mood {
+    font-size: var(--fs-xs);
+    color: var(--text-tertiary);
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+}
+
+.bomma-hero__context {
+    margin: 4px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-xs);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bomma-hero__context i {
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.bomma-hero__progress {
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+}
+
+/* ---- Conversation ---- */
+.bomma-conv {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.bomma-conv__messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bomma-conv__intro {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface-inset);
+    border: 1px solid var(--border-subtle);
+}
+
+.bomma-conv__greeting {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.bomma-msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 88%;
+}
+
+.bomma-msg--user {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.bomma-msg--assistant {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.bomma-msg__bubble {
+    padding: 9px 13px;
+    border-radius: 14px;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.bomma-msg--user .bomma-msg__bubble {
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border-bottom-right-radius: 4px;
+}
+
+.bomma-msg--assistant .bomma-msg__bubble {
+    background: var(--surface-2);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-bottom-left-radius: 4px;
+}
+
+.bomma-msg__meta {
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--text-tertiary);
+}
+
+.bomma-msg__actions,
+.bomma-followups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.bomma-action-btn {
+    cursor: pointer;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    transition: background var(--dur-fast) var(--ease);
+}
+
+.bomma-action-btn:hover {
+    background: var(--accent-soft-strong);
+}
+
+.bomma-followup-btn {
+    cursor: pointer;
+    border: 1px solid var(--border-subtle);
+    background: transparent;
+    color: var(--text-tertiary);
+    font-family: inherit;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.bomma-followup-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.bomma-quiz-card {
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface-inset);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bomma-quiz-card__q {
+    margin: 0;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.45;
+}
+
+.bomma-quiz-card__options {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bomma-quiz-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border-default);
+    background: var(--surface-1);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.35;
+    cursor: pointer;
+}
+
+.bomma-quiz-opt:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.bomma-quiz-opt.is-correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+}
+
+.bomma-quiz-opt.is-wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.bomma-quiz-opt__id {
+    font-weight: 700;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+}
+
+.bomma-quiz-card__feedback {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.bomma-quiz-card__feedback.is-ok {
+    color: var(--success);
+}
+
+.bomma-conv__thinking {
+    display: inline-flex;
+    gap: 5px;
+    padding: 8px 12px;
+    align-self: flex-start;
+}
+
+.bomma-conv__thinking span {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--text-tertiary);
+    animation: bomma-dot 1.2s infinite ease-in-out;
+}
+
+.bomma-conv__thinking span:nth-child(2) { animation-delay: 0.15s; }
+.bomma-conv__thinking span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes bomma-dot {
+    0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
+    40% { opacity: 1; transform: scale(1); }
+}
+
+.bomma-conv__error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-size: var(--fs-xs);
+}
+
+.bomma-conv__error button {
+    all: unset;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.bomma-conv__demo-notice {
+    padding: 5px 14px;
+    background: var(--info-soft);
+    color: var(--text-secondary);
+    font-size: 11px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* ---- Quick actions ---- */
+.bomma-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 14px 4px;
+    flex-shrink: 0;
+}
+
+.bomma-chip {
+    flex-shrink: 0;
+    cursor: pointer;
+    border: 1px solid var(--border-default);
+    background: var(--surface-1);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.bomma-chip:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.bomma-chip:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---- Composer ---- */
+.bomma-composer {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 8px 12px 12px;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--surface-1);
+}
+
+.bomma-composer__input {
+    flex: 1;
+    resize: none;
+    border: 1px solid var(--border-default);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    background: var(--surface-inset);
+    color: var(--text-primary);
+    max-height: 96px;
+}
+
+.bomma-composer__input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+    border-color: var(--accent);
+}
+
+.bomma-composer__btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent);
+    color: var(--text-on-accent);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background var(--dur-fast) var(--ease);
+}
+
+.bomma-composer__btn:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.bomma-composer__btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.bomma-composer__btn--stop {
+    background: var(--danger);
+}
+
+.bomma-composer__btn--stop:hover {
+    background: var(--danger-hover);
+}
+
+/* ---- Settings ---- */
+.bomma-settings {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bomma-settings__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.bomma-settings__header h3 {
+    margin: 0;
+    font-size: var(--fs-base);
+    color: var(--text-primary);
+}
+
+.bomma-settings__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bomma-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-inset);
+    cursor: pointer;
+}
+
+.bomma-toggle span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.bomma-toggle strong {
+    font-size: var(--fs-sm);
+    color: var(--text-primary);
+}
+
+.bomma-toggle small {
+    font-size: 11px;
+    color: var(--text-tertiary);
+}
+
+.bomma-toggle input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+}
+
+.bomma-settings__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.bomma-settings__btn {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-default);
+    background: var(--surface-2);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    cursor: pointer;
+}
+
+.bomma-settings__btn:hover {
+    border-color: var(--accent);
+}
+
+.bomma-settings__btn--subtle {
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.bomma-settings__hint {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-align: center;
+}
+
+@media (max-width: 540px) {
+    .bomma-root {
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+    }
+
+    .bomma-launcher .bomma-char--md {
+        width: 62px;
+        height: 62px;
+    }
+
+    .bomma-perch {
+        padding: 0 8px 6px;
+        margin-top: 20px;
+    }
+
+    .bomma-perch__character {
+        margin-top: -22px;
+    }
+
+    .bomma-panel {
+        width: calc(100vw - 20px);
+        height: min(76dvh, 520px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bomma-panel,
+    .bomma-launcher,
+    .bomma-perch {
+        animation: none;
+        transition: none;
+    }
+}
