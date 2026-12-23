@@ -370,7 +370,7 @@ function PracticeSession({ mode, targetQuestionId }: {mode: string; targetQuesti
                     </p>
                     <div className="empty-state__actions">
                         <Link to="/practice-questions" className="btn btn--primary">Run a standard set</Link>
-                        <Link to="/" className="btn btn--secondary">Return to dashboard</Link>
+                        <Link to="/aws/clf-c02" className="btn btn--secondary">Return to dashboard</Link>
                     </div>
                 </div>
             </div>
@@ -414,7 +414,7 @@ function PracticeSession({ mode, targetQuestionId }: {mode: string; targetQuesti
                         </div>
 
                         <div className="practice-actions">
-                            <Link to="/" className="btn btn--primary">Return to dashboard</Link>
+                            <Link to="/aws/clf-c02" className="btn btn--primary">Return to dashboard</Link>
                             <Link to="/practice-questions?mode=weakness" className="btn btn--secondary">
                                 Review weaknesses
                             </Link>
@@ -454,7 +454,7 @@ function PracticeSession({ mode, targetQuestionId }: {mode: string; targetQuesti
                     </div>
 
                     <div className="practice-actions">
-                        <Link to="/" className="btn btn--primary">Return to dashboard</Link>
+                        <Link to="/aws/clf-c02" className="btn btn--primary">Return to dashboard</Link>
                         <Link to="/practice-questions?mode=weakness" className="btn btn--secondary">
                             Review weaknesses
                         </Link>

@@ -348,7 +348,7 @@ export default function Flashcards() {
                     </div>
 
                     <div className="practice-actions">
-                        <Link to="/" className="btn btn--primary">Return to dashboard</Link>
+                        <Link to="/aws/clf-c02" className="btn btn--primary">Return to dashboard</Link>
                         <Link to="/learn" className="btn btn--secondary">Browse curriculum</Link>
                     </div>
                 </div>

@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import '@fontsource-variable/inter';
+import '@fortawesome/fontawesome-free/css/all.min.css';
 import '../index.css';
 
 export const metadata: Metadata = {
-    title: 'AWS CLF-C02 Certification Learning Workspace',
-    description: 'Study the AWS Cloud Practitioner (CLF-C02) curriculum and practice fact-checked questions.',
-    icons: { icon: '/aws-logo.svg' },
+    title: 'Certification Mentor | Exam preparation',
+    description: 'Explore certification tracks and prepare for AWS Cloud Practitioner with lessons, flashcards and practice exams.',
+    icons: { icon: '/mentor.svg' },
     manifest: '/manifest.webmanifest',
 };
 
@@ -29,10 +31,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     return (
         <html lang="en" suppressHydrationWarning>
             <head>
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-                <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-                <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
                 <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
             </head>
             <body><div id="root">{children}</div></body>

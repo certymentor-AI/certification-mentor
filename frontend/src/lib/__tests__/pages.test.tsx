@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import Learn from '../../views/Learn';
 import TopicLesson from '../../views/TopicLesson';
+import Landing from '../../views/Landing';
 import Dashboard from '../../views/Dashboard';
 import { getDomains } from '../curriculum';
 
@@ -10,7 +11,9 @@ function renderAt(path: string) {
     return renderToStaticMarkup(
         <MemoryRouter initialEntries={[path]}>
             <Routes>
-                <Route path="/" element={<Dashboard />} />
+                <Route path="/" element={<Landing />} />
+                <Route path="/certifications" element={<Landing searchFirst />} />
+                <Route path="/aws/clf-c02" element={<Dashboard />} />
                 <Route path="/learn" element={<Learn />} />
                 <Route path="/learn/:domain/:topic" element={<TopicLesson />} />
             </Routes>
@@ -19,6 +22,21 @@ function renderAt(path: string) {
 }
 
 describe('pages render', () => {
+    it('offers a sample on the home page and only links to available study tracks', () => {
+        const html = renderAt('/');
+        expect(html).toContain('Sample question');
+        expect(html).toContain('href="/aws/clf-c02"');
+        expect(html.match(/Start studying/g)).toHaveLength(1);
+        expect(html).toContain('Planned');
+    });
+
+    it('opens the catalog with search and no sample question', () => {
+        const html = renderAt('/certifications');
+        expect(html).toContain('Search certifications');
+        expect(html).toContain('Azure Fundamentals');
+        expect(html).not.toContain('Sample question');
+    });
+
     it('curriculum view renders all four official domains with weights', () => {
         const html = renderAt('/learn');
         for (const domain of getDomains()) {
@@ -62,7 +80,7 @@ describe('pages render', () => {
     });
 
     it('dashboard renders the curriculum entry and real totals, not a fake percentage', () => {
-        const html = renderAt('/');
+        const html = renderAt('/aws/clf-c02');
         expect(html).toContain('Open Curriculum');
         // No invented readiness/progress metric against an arbitrary denominator.
         expect(html).not.toMatch(/\/\s*400\b/);

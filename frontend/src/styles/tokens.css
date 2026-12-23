@@ -90,7 +90,7 @@
     --brand-aws: #ff9900;
 
     /* ---- Type ---- */
-    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
     --fs-xs: 0.75rem;     /* 12 — labels, eyebrows */

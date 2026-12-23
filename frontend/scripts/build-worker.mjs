@@ -13,7 +13,7 @@ const { count, warnings } = await generateSW({
     modifyURLPrefix: { '.next/static/': '/_next/static/', 'public/': '/' },
     additionalManifestEntries: [{ url: '/', revision }],
     navigateFallback: '/',
-    navigateFallbackAllowlist: [/^\/(?:learn|flashcards|practice-questions|cheatsheets)(?:[/?]|$)/],
+    navigateFallbackAllowlist: [/^\/(?:certifications|aws\/clf-c02|learn|flashcards|practice-questions|cheatsheets)(?:[/?]|$)/],
     cleanupOutdatedCaches: true,
     clientsClaim: true,
     skipWaiting: true,

@@ -60,7 +60,7 @@ export default function CheatsheetViewer() {
         <div className="page">
             <div className="viewer">
                 <div className="viewer__bar">
-                    <Link to="/#cheatsheets" className="btn btn--ghost btn--sm">
+                    <Link to="/aws/clf-c02#cheatsheets" className="btn btn--ghost btn--sm">
                         <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
                         All cheat sheets
                     </Link>
@@ -90,7 +90,7 @@ export default function CheatsheetViewer() {
                             removed from the build.
                         </p>
                         <div className="empty-state__actions">
-                            <Link to="/" className="btn btn--primary">Back to dashboard</Link>
+                            <Link to="/aws/clf-c02" className="btn btn--primary">Back to dashboard</Link>
                             <Link to="/learn" className="btn btn--secondary">Browse curriculum</Link>
                         </div>
                     </div>

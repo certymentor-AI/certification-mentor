@@ -1,17 +1,17 @@
 {
-  "name": "AWS CLF-C02 Platinum Simulator",
-  "short_name": "AWS Simulator",
+  "name": "Certification Mentor",
+  "short_name": "Cert Mentor",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#12121e",
-  "theme_color": "#1e1e2f",
+  "background_color": "#f7f7f5",
+  "theme_color": "#f7f7f5",
   "icons": [
     {
-      "src": "/aws-logo.svg",
+      "src": "/mentor.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

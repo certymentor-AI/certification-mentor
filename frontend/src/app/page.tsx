@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 // The study workspace reads browser storage and creates randomized decks on mount.
 const Workspace = dynamic(() => import('../Workspace'), {
     ssr: false,
-    loading: () => <main className="page" role="status">Loading study workspace…</main>,
+    loading: () => <main className="page" role="status">Loading Certification Mentor…</main>,
 });
 
 export default function Home() {

@@ -1,0 +1,8 @@
+[
+  { "provider": "Amazon Web Services", "title": "Cloud Practitioner", "code": "CLF-C02", "icon": "fa-brands fa-aws", "path": "/aws/clf-c02" },
+  { "provider": "Microsoft Azure", "title": "Azure Fundamentals", "code": "AZ-900", "icon": "fa-brands fa-microsoft" },
+  { "provider": "Google Cloud", "title": "Cloud Digital Leader", "code": "Foundational", "icon": "fa-brands fa-google" },
+  { "provider": "Salesforce", "title": "Platform Administrator", "code": "Administrator", "icon": "fa-brands fa-salesforce" },
+  { "provider": "ServiceNow", "title": "System Administrator", "code": "CSA", "icon": "fa-solid fa-server" },
+  { "provider": "Kubernetes", "title": "Kubernetes Administrator", "code": "CKA", "icon": "fa-solid fa-cubes" }
+]

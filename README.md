@@ -90,7 +90,9 @@ See the [architecture blueprint](docs/ARCHITECTURE_BLUEPRINT.html) and [BOMMA de
 
 | Path | Screen |
 | --- | --- |
-| `/` | Dashboard |
+| `/` | Certification Mentor home |
+| `/certifications` | Searchable certification catalog |
+| `/aws/clf-c02` | AWS Cloud Practitioner dashboard |
 | `/learn` | Domain/topic browser |
 | `/learn/:domain/:topic` | Topic lesson |
 | `/practice-questions` | Practice / exam session |

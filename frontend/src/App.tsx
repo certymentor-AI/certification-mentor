@@ -1,15 +1,12 @@
 import type { Domain, Topic, PracticeQuestion } from './lib/curriculum';
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
-import ErrorBoundary from './components/ErrorBoundary';
 import ThemeToggle from './components/ThemeToggle';
-import { ThemeProvider } from './components/ThemeProvider';
 import EconomyBadge from './components/EconomyBadge';
 import RewardModal from './components/RewardModal';
 import RewardToast from './components/RewardToast';
 import { cheatSheets, getDomains, getPracticeQuestions } from './lib/curriculum';
 import { loadBommaPreferences, saveBommaPreferences } from './features/bomma/state/BommaStore';
-import './App.css';
 
 const Dashboard = lazy(() => import('./views/Dashboard'));
 const PracticeQuestions = lazy(() => import('./views/PracticeQuestions'));
@@ -20,13 +17,13 @@ const TopicLesson = lazy(() => import('./views/TopicLesson'));
 const BommaCompanion = lazy(() => import('./features/bomma/components/BommaCompanion'));
 
 const NAV_ITEMS = [
-    { to: '/', label: 'Dashboard', end: true },
+    { to: '/aws/clf-c02', label: 'Dashboard', end: true },
     { to: '/learn', label: 'Curriculum' },
     { to: '/flashcards', label: 'Flashcards' },
     { to: '/practice-questions', label: 'Exam Simulator' },
     // In-page anchor on the dashboard rather than a route, so it renders as a
     // plain link and never carries a route's active state.
-    { to: '/#cheatsheets', label: 'Cheat sheets', anchor: true },
+    { to: '/aws/clf-c02#cheatsheets', label: 'Cheat sheets', anchor: true },
 ];
 
 function BommaRestoreButton() {
@@ -151,7 +148,7 @@ function Navbar({ onOpenRewards }: { onOpenRewards: () => void }) {
     return (
         <nav className="nav" aria-label="Primary">
             <div className="nav__inner">
-                <Link to="/" className="nav__brand">
+                <Link to="/" className="nav__brand" aria-label="Certification Mentor home" title="Certification Mentor home">
                     <i className="fa-brands fa-aws" aria-hidden="true"></i>
                     <span className="nav__brand-name">CLF-C02</span>
                     <span className="sub">Study Workspace</span>
@@ -312,30 +309,28 @@ function App() {
     const [isRewardOpen, setIsRewardOpen] = useState(false);
 
     return (
-        <ThemeProvider>
-            <ErrorBoundary>
-                <a href="#main-content" className="skip-link">Skip to content</a>
-                <Navbar onOpenRewards={() => setIsRewardOpen(true)} />
-                <main id="main-content" style={{ flex: 1 }}>
-                    <Suspense fallback={<PageFallback />}>
-                        <Routes>
-                            <Route path="/" element={<Dashboard />} />
-                            <Route path="/learn" element={<Learn />} />
-                            <Route path="/learn/:domain/:topic" element={<TopicLesson />} />
-                            <Route path="/practice-questions" element={<PracticeQuestions />} />
-                            <Route path="/flashcards" element={<Flashcards />} />
-                            <Route path="/cheatsheets/:id" element={<CheatsheetViewer />} />
-                        </Routes>
-                    </Suspense>
-                </main>
-                <Footer />
-                <Suspense fallback={null}>
-                    <BommaCompanion />
+        <>
+            <a href="#main-content" className="skip-link">Skip to content</a>
+            <Navbar onOpenRewards={() => setIsRewardOpen(true)} />
+            <main id="main-content" style={{ flex: 1 }}>
+                <Suspense fallback={<PageFallback />}>
+                    <Routes>
+                        <Route path="/aws/clf-c02" element={<Dashboard />} />
+                        <Route path="/learn" element={<Learn />} />
+                        <Route path="/learn/:domain/:topic" element={<TopicLesson />} />
+                        <Route path="/practice-questions" element={<PracticeQuestions />} />
+                        <Route path="/flashcards" element={<Flashcards />} />
+                        <Route path="/cheatsheets/:id" element={<CheatsheetViewer />} />
+                    </Routes>
                 </Suspense>
-                <RewardToast />
-                <RewardModal isOpen={isRewardOpen} onClose={() => setIsRewardOpen(false)} />
-            </ErrorBoundary>
-        </ThemeProvider>
+            </main>
+            <Footer />
+            <Suspense fallback={null}>
+                <BommaCompanion />
+            </Suspense>
+            <RewardToast />
+            <RewardModal isOpen={isRewardOpen} onClose={() => setIsRewardOpen(false)} />
+        </>
     );
 }
 
