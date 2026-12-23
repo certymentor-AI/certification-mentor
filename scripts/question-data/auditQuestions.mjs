@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectDirectory = path.resolve(scriptDirectory, '../..');
 const sourcePath = path.join(scriptDirectory, 'questionsData.mjs');
-const normalizedPath = path.join(projectDirectory, 'frontend', 'src', 'data', 'questions.normalized.json');
+const normalizedPath = path.join(projectDirectory, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.normalized.json');
 const reportPath = path.join(scriptDirectory, 'question-data-report.json');
 
 const validOptionIds = new Set(['A', 'B', 'C', 'D', 'E']);

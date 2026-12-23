@@ -1,3 +1,4 @@
+import { getCheatSheet } from '../lib/curriculum';
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import './CheatsheetViewer.css';
@@ -14,24 +15,26 @@ import './CheatsheetViewer.css';
  */
 export default function CheatsheetViewer() {
     const { id } = useParams();
+    const sheet = getCheatSheet(id);
 
     // One state object keyed by the route param, so switching sheets always
     // restarts from "loading" instead of briefly showing the previous sheet.
-    const [state, setState] = useState({ id, status: 'loading', html: '' });
+    const [state, setState] = useState({ id, status: sheet ? 'loading' : 'error', html: '' });
 
     // Reset during render when the route changes (React's sanctioned
     // adjust-state-during-render pattern, rather than an effect that
     // synchronously sets state).
     if (state.id !== id) {
-        setState({ id, status: 'loading', html: '' });
+        setState({ id, status: sheet ? 'loading' : 'error', html: '' });
     }
 
     useEffect(() => {
+        if (!sheet) return;
         let cancelled = false;
 
         window.scrollTo(0, 0);
 
-        fetch(`/study-materials/${id}`)
+        fetch(`/study-materials/${sheet.id}`)
             .then((res) => {
                 if (!res.ok) throw new Error('File not found');
                 return res.text();
@@ -51,20 +54,20 @@ export default function CheatsheetViewer() {
         return () => {
             cancelled = true;
         };
-    }, [id]);
+    }, [id, sheet]);
 
     return (
         <div className="page">
             <div className="viewer">
                 <div className="viewer__bar">
-                    <Link to="/" className="btn btn--ghost btn--sm">
+                    <Link to="/#cheatsheets" className="btn btn--ghost btn--sm">
                         <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                        Back to dashboard
+                        All cheat sheets
                     </Link>
                     {state.status === 'ready' && (
                         <span className="viewer__label">
                             <i className="fa-solid fa-file-lines" aria-hidden="true"></i>
-                            Cheat sheet
+                            {sheet?.title}
                         </span>
                     )}
                 </div>

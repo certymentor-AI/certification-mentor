@@ -1,10 +1,35 @@
 import { describe, it, expect } from 'vitest';
+import { readdirSync } from 'node:fs';
+import topicMaterials from '../../data/aws/clf-c02/topic-materials.json';
 import {
     getDomains, getDomain, getTopics, getTopic, getTopicQuestions,
-    domainSummaries, topicKey, EXAM_GUIDE_URL,
+    domainSummaries, topicKey, EXAM_GUIDE_URL, cheatSheets, getCheatSheet,
 } from '../curriculum';
-import manifest from '../../data/learning-manifest.json';
+import manifest from '../../data/aws/clf-c02/learning-manifest.json';
 import report from '../../../../scripts/question-data/factual-verification-report.json';
+
+describe('study references', () => {
+    it('lists each published guide once and assigns it to a curriculum domain', () => {
+        const files = readdirSync(new URL('../../../public/study-materials/', import.meta.url))
+            .filter(file => file.endsWith('.html'));
+        expect(cheatSheets.map(sheet => sheet.id).sort()).toEqual(files.sort());
+        for (const sheet of cheatSheets) {
+            expect(getDomain(sheet.domain)).toBeTruthy();
+        }
+    });
+
+    it('keeps the generated lesson links in sync with the catalog', () => {
+        const byTopic = new Map(Object.entries(topicMaterials));
+        for (const domain of getDomains()) {
+            for (const topic of domain.topics) {
+                expect(topic.materials).toEqual(byTopic.get(topic.name));
+                for (const id of topic.materials.cheatsheets) {
+                    expect(getCheatSheet(id)?.title).toBeTruthy();
+                }
+            }
+        }
+    });
+});
 
 describe('domain filtering', () => {
     it('exposes exactly the four official CLF-C02 domains', () => {

@@ -15,9 +15,9 @@
  *      (stored in `aws_exam_stats`) are never merged or commingled.
  */
 
-import manifest from '../data/learning-manifest.json';
-import normalizedQuestions from '../data/questions.normalized.json';
-import domains from '../data/question-domains.json';
+import manifest from '../data/aws/clf-c02/learning-manifest.json';
+import normalizedQuestions from '../data/aws/clf-c02/questions.normalized.json';
+import domains from '../data/aws/clf-c02/question-domains.json';
 import { validateQuestion, ValidationStatus } from './questionValidation';
 
 const domainById: Record<string, number> = domains;

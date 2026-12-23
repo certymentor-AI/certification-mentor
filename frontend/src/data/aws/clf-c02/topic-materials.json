@@ -1,0 +1,102 @@
+{
+  "AWS Pricing and Cost Management": {
+    "cheatsheets": [
+      "billing_and_support.html",
+      "billing_costs_alarms.html"
+    ],
+    "diagram": null
+  },
+  "AWS Support": {
+    "cheatsheets": [
+      "aws_support_plans.html"
+    ],
+    "diagram": null
+  },
+  "Identity and Access Management": {
+    "cheatsheets": [
+      "account_management.html",
+      "security_compliance.html"
+    ],
+    "diagram": null
+  },
+  "Security Services": {
+    "cheatsheets": [
+      "security_compliance.html"
+    ],
+    "diagram": null
+  },
+  "Shared Responsibility Model": {
+    "cheatsheets": [
+      "security_compliance.html"
+    ],
+    "diagram": null
+  },
+  "AWS Account Governance": {
+    "cheatsheets": [
+      "account_management.html"
+    ],
+    "diagram": null
+  },
+  "AWS Compute Services": {
+    "cheatsheets": [
+      "EC2.html"
+    ],
+    "diagram": "containers"
+  },
+  "AWS Storage Services": {
+    "cheatsheets": [
+      "S3_edge_computing.html"
+    ],
+    "diagram": null
+  },
+  "AWS Database Services": {
+    "cheatsheets": [
+      "databases.html"
+    ],
+    "diagram": null
+  },
+  "AWS Networking and Global Infrastructure": {
+    "cheatsheets": [
+      "VPC.html"
+    ],
+    "diagram": "vpc"
+  },
+  "Deployment and Infrastructure as Code": {
+    "cheatsheets": [
+      "deployment_services.html"
+    ],
+    "diagram": "decoupled"
+  },
+  "Data, Analytics, and AI Services": {
+    "cheatsheets": [
+      "other_services.html",
+      "monitoring.html"
+    ],
+    "diagram": "analytics"
+  },
+  "AWS Well-Architected Framework": {
+    "cheatsheets": [
+      "well_architected_framework.html",
+      "6_pillars.html"
+    ],
+    "diagram": "ha"
+  },
+  "AWS CAF": {
+    "cheatsheets": [
+      "cloud_adoption_CAF.html"
+    ],
+    "diagram": null
+  },
+  "AWS Migration Services and Strategies": {
+    "cheatsheets": [
+      "7Rs_migration.html"
+    ],
+    "diagram": null
+  },
+  "AWS Cloud Concepts": {
+    "cheatsheets": [
+      "well_architected_framework.html"
+    ],
+    "diagram": null
+  }
+}

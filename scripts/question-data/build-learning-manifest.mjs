@@ -8,10 +8,10 @@ const projectDirectory = path.resolve(scriptDirectory, '../..');
 const paths = {
     questions: [
         path.join(projectDirectory, 'src', 'data', 'questions.enriched.json'),
-        path.join(projectDirectory, 'frontend', 'src', 'data', 'questions.enriched.json'),
+        path.join(projectDirectory, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.enriched.json'),
     ],
     verificationReport: path.join(scriptDirectory, 'factual-verification-report.json'),
-    output: path.join(projectDirectory, 'frontend', 'src', 'data', 'learning-manifest.json'),
+    output: path.join(projectDirectory, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'learning-manifest.json'),
 };
 
 /**
@@ -22,7 +22,7 @@ const paths = {
  *   - questions.enriched.json           (question content + enrichment)
  *
  * Output:
- *   - frontend/src/data/learning-manifest.json
+ *   - frontend/src/data/aws/clf-c02/learning-manifest.json
  *
  * Eligibility rule (single source of truth for the app):
  *   - Only questions whose verification status is "verified" become practice
@@ -39,24 +39,10 @@ const REPORT_STATUSES = new Set(['verified', 'needs-review', 'unsupported', 'blo
 // Topic -> existing lesson material in frontend/public/study-materials plus the
 // interactive architecture diagram components already in the app. Reuse only;
 // nothing here invents new teaching content.
-const TOPIC_MATERIALS = {
-    'AWS Pricing and Cost Management': { cheatsheets: ['billing_and_support.html', 'billing_costs_alarms.html'], diagram: null },
-    'AWS Support': { cheatsheets: ['aws_support_plans.html'], diagram: null },
-    'Identity and Access Management': { cheatsheets: ['account_management.html', 'security_compliance.html'], diagram: null },
-    'Security Services': { cheatsheets: ['security_compliance.html'], diagram: null },
-    'Shared Responsibility Model': { cheatsheets: ['security_compliance.html'], diagram: null },
-    'AWS Account Governance': { cheatsheets: ['account_management.html'], diagram: null },
-    'AWS Compute Services': { cheatsheets: ['EC2.html'], diagram: 'containers' },
-    'AWS Storage Services': { cheatsheets: ['S3_edge_computing.html'], diagram: null },
-    'AWS Database Services': { cheatsheets: ['databases.html'], diagram: null },
-    'AWS Networking and Global Infrastructure': { cheatsheets: ['VPC.html'], diagram: 'vpc' },
-    'Deployment and Infrastructure as Code': { cheatsheets: ['deployment_services.html'], diagram: 'decoupled' },
-    'Data, Analytics, and AI Services': { cheatsheets: ['other_services.html', 'monitoring.html'], diagram: 'analytics' },
-    'AWS Well-Architected Framework': { cheatsheets: ['well_architected_framework.html', '6_pillars.html'], diagram: 'ha' },
-    'AWS CAF': { cheatsheets: ['cloud_adoption_CAF.html'], diagram: null },
-    'AWS Migration Services and Strategies': { cheatsheets: ['7Rs_migration.html'], diagram: null },
-    'AWS Cloud Concepts': { cheatsheets: ['well_architected_framework.html'], diagram: null },
-};
+const TOPIC_MATERIALS = JSON.parse(await fs.readFile(
+    path.join(projectDirectory, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'topic-materials.json'),
+    'utf8',
+));
 
 async function resolveExisting(candidates) {
     for (const candidate of candidates) {

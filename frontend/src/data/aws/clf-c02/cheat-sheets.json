@@ -1,0 +1,98 @@
+[
+  {
+    "domain": 1,
+    "id": "well_architected_framework.html",
+    "title": "Well-Architected Framework",
+    "desc": "Design principles and architecture reviews"
+  },
+  {
+    "domain": 1,
+    "id": "6_pillars.html",
+    "title": "The six pillars",
+    "desc": "Operational excellence, security, reliability, performance, cost and sustainability"
+  },
+  {
+    "domain": 1,
+    "id": "cloud_adoption_CAF.html",
+    "title": "AWS Cloud Adoption Framework",
+    "desc": "AWS CAF perspectives and capabilities"
+  },
+  {
+    "domain": 1,
+    "id": "7Rs_migration.html",
+    "title": "The 7 Rs of migration",
+    "desc": "Strategies for moving workloads to the cloud"
+  },
+  {
+    "domain": 2,
+    "id": "account_management.html",
+    "title": "Account management",
+    "desc": "AWS Organizations, IAM and service control policies"
+  },
+  {
+    "domain": 2,
+    "id": "security_compliance.html",
+    "title": "Security and compliance",
+    "desc": "AWS WAF, Shield, KMS and Macie"
+  },
+  {
+    "domain": 3,
+    "id": "EC2.html",
+    "title": "Amazon EC2",
+    "desc": "Instance types, pricing and compute options"
+  },
+  {
+    "domain": 3,
+    "id": "S3_edge_computing.html",
+    "title": "Storage and edge services",
+    "desc": "Amazon S3 storage classes and CloudFront"
+  },
+  {
+    "domain": 3,
+    "id": "VPC.html",
+    "title": "Amazon VPC",
+    "desc": "Networks, subnets and gateways"
+  },
+  {
+    "domain": 3,
+    "id": "databases.html",
+    "title": "AWS databases",
+    "desc": "Amazon RDS, DynamoDB, Aurora and Redshift"
+  },
+  {
+    "domain": 3,
+    "id": "deployment_services.html",
+    "title": "Deployment services",
+    "desc": "Elastic Beanstalk and CloudFormation"
+  },
+  {
+    "domain": 3,
+    "id": "monitoring.html",
+    "title": "Monitoring and logging",
+    "desc": "CloudWatch, CloudTrail and X-Ray"
+  },
+  {
+    "domain": 4,
+    "id": "billing_and_support.html",
+    "title": "Billing and cost management",
+    "desc": "Pricing Calculator, Cost Explorer and Savings Plans"
+  },
+  {
+    "domain": 4,
+    "id": "billing_costs_alarms.html",
+    "title": "Budgets and billing alarms",
+    "desc": "Track spending with AWS Budgets and CloudWatch"
+  },
+  {
+    "domain": 4,
+    "id": "aws_support_plans.html",
+    "title": "AWS Support plans",
+    "desc": "Compare support options and service levels"
+  },
+  {
+    "domain": 4,
+    "id": "other_services.html",
+    "title": "AWS resources and partners",
+    "desc": "Marketplace, training, re:Post and partner services"
+  }
+]

@@ -7,7 +7,7 @@ import { ThemeProvider } from './components/ThemeProvider';
 import EconomyBadge from './components/EconomyBadge';
 import RewardModal from './components/RewardModal';
 import RewardToast from './components/RewardToast';
-import { getDomains, getPracticeQuestions } from './lib/curriculum';
+import { cheatSheets, getDomains, getPracticeQuestions } from './lib/curriculum';
 import { loadBommaPreferences, saveBommaPreferences } from './features/bomma/state/BommaStore';
 import './App.css';
 
@@ -18,25 +18,6 @@ const Flashcards = lazy(() => import('./views/Flashcards'));
 const Learn = lazy(() => import('./views/Learn'));
 const TopicLesson = lazy(() => import('./views/TopicLesson'));
 const BommaCompanion = lazy(() => import('./features/bomma/components/BommaCompanion'));
-
-const cheatsheets = [
-    { id: '6_pillars.html', title: '6 Pillars', desc: 'Well-Architected Framework specifics' },
-    { id: '7Rs_migration.html', title: "7 R's Migration", desc: 'Cloud migration strategies' },
-    { id: 'account_management.html', title: 'Account Mgmt', desc: 'AWS Organizations & IAM' },
-    { id: 'billing_and_support.html', title: 'Billing & Support', desc: 'Pricing models & support logic' },
-    { id: 'aws_support_plans.html', title: 'Support Plans', desc: 'Basic, Developer, Business, Enterprise' },
-    { id: 'billing_costs_alarms.html', title: 'Costs Alarms', desc: 'Budgets & CloudWatch' },
-    { id: 'cloud_adoption_CAF.html', title: 'AWS CAF', desc: 'Cloud Adoption Framework' },
-    { id: 'databases.html', title: 'Databases', desc: 'RDS, DynamoDB, Aurora, Redshift' },
-    { id: 'deployment_services.html', title: 'Deployment', desc: 'Beanstalk, CloudFormation' },
-    { id: 'EC2.html', title: 'EC2', desc: 'Elastic Compute Cloud instances' },
-    { id: 'monitoring.html', title: 'Monitoring', desc: 'CloudTrail & CloudWatch' },
-    { id: 'other_services.html', title: 'Other Services', desc: 'Misc AWS tools & analytics' },
-    { id: 'S3_edge_computing.html', title: 'S3 & Edge', desc: 'Storage classes & CloudFront' },
-    { id: 'security_compliance.html', title: 'Security', desc: 'WAF, Shield, KMS, Macie' },
-    { id: 'well_architected_framework.html', title: 'Well-Architected', desc: 'Deep dive into the framework' },
-    { id: 'VPC.html', title: 'VPC', desc: 'Virtual Private Cloud & Networking' },
-];
 
 const NAV_ITEMS = [
     { to: '/', label: 'Dashboard', end: true },
@@ -135,7 +116,7 @@ function Navbar({ onOpenRewards }: { onOpenRewards: () => void }) {
     const hasQuery = query.length >= 2;
     const results: {
         topics: { domain: Domain; topic: Topic }[];
-        cheats: typeof cheatsheets;
+        cheats: typeof cheatSheets;
         questions: PracticeQuestion[];
     } = { topics: [], cheats: [], questions: [] };
 
@@ -149,7 +130,7 @@ function Navbar({ onOpenRewards }: { onOpenRewards: () => void }) {
             }
         }
         results.topics = results.topics.slice(0, 4);
-        results.cheats = cheatsheets
+        results.cheats = cheatSheets
             .filter((c) => c.title.toLowerCase().includes(query) || c.desc.toLowerCase().includes(query))
             .slice(0, 3);
         results.questions = getPracticeQuestions()

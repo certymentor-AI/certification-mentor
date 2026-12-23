@@ -1,4 +1,5 @@
-import manifest from '../data/learning-manifest.json';
+import cheatSheets from '../data/aws/clf-c02/cheat-sheets.json';
+import manifest from '../data/aws/clf-c02/learning-manifest.json';
 
 /**
  * Curriculum helpers built on top of the generated learning manifest.
@@ -10,6 +11,12 @@ import manifest from '../data/learning-manifest.json';
  */
 
 export const CURRICULUM = manifest.taxonomy;
+export { cheatSheets };
+
+export function getCheatSheet(id: string | undefined) {
+    return cheatSheets.find(sheet => sheet.id === id);
+}
+
 export const TOTALS = manifest.totals;
 
 export type Domain = typeof CURRICULUM.domains[number];

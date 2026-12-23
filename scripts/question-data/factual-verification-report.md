@@ -10,7 +10,7 @@ Generator: `scripts/question-data/verifyQuestions.mjs` (report version 1.0.0)
 
 | Input | Path | SHA-256 |
 | --- | --- | --- |
-| questions | `frontend/src/data/questions.enriched.json` | `a3deafb2049f9c2a…` |
+| questions | `frontend/src/data/aws/clf-c02/questions.enriched.json` | `a3deafb2049f9c2a…` |
 | enrichmentQualityReport | `scripts/question-data/enrichment-quality-report.json` | `e419c0cf1fd58f1c…` |
 | questionReviewReport | `scripts/question-data/question-review-report.json` | `ca8c7f034705c418…` |
 

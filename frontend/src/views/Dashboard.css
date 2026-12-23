@@ -210,6 +210,16 @@
 
 /* -------------------------------------------------------- Cheat sheets */
 
+.sheet-groups {
+    display: grid;
+    gap: var(--sp-5);
+}
+
+.sheet-group h3 {
+    margin-bottom: var(--sp-2);
+    font-size: var(--fs-base);
+}
+
 .sheet-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));

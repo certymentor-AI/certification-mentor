@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import domainById from '../data/question-domains.json';
+import domainById from '../data/aws/clf-c02/question-domains.json';
 import { getDomains } from '../lib/curriculum';
 
 /**

@@ -76,6 +76,12 @@ npm run dev        # http://localhost:3000
 | `npm run questions:manifest` | Rebuild `learning-manifest.json` |
 | `npm run questions:domains` | Rebuild `question-domains.json` |
 
+## Study content
+
+The [AWS CLF-C02 folder](frontend/src/data/aws/clf-c02/) groups the question bank, domain map and learning manifest. Edit `cheat-sheets.json` to change guide titles, descriptions or primary exam domains. Place the corresponding HTML files in `frontend/public/study-materials/`. The dashboard, search and lesson links use the same guide IDs.
+
+Edit `topic-materials.json` to link guides and diagrams to topics, then run `npm run questions:manifest` from `frontend/` and check the changes with `npm test`.
+
 ## Maintenance
 
 See the [architecture blueprint](docs/ARCHITECTURE_BLUEPRINT.html) and [BOMMA design](docs/BOMMA_ARCHITECTURE.md). The raw question input lives in `scripts/question-data/questionsData.mjs`. The audit regenerates the normalized bank and audit report. Keep the source snapshots for offline verification.

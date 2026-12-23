@@ -31,7 +31,7 @@
   },
   "inputs": {
     "questions": {
-      "path": "frontend/src/data/questions.enriched.json",
+      "path": "frontend/src/data/aws/clf-c02/questions.enriched.json",
       "sha256": "a3deafb2049f9c2ac62c5c1384a0ada6435a90e75a2c09e45e68617afecb1f1d",
       "note": "read-only input"
     },

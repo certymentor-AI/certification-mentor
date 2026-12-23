@@ -6,7 +6,7 @@ import DiagramHA from '../components/DiagramHA';
 import DiagramDecoupled from '../components/DiagramDecoupled';
 import DiagramAnalytics from '../components/DiagramAnalytics';
 import DiagramContainers from '../components/DiagramContainers';
-import { getDomain, getTopic, getTopicQuestions } from '../lib/curriculum';
+import { getCheatSheet, getDomain, getTopic, getTopicQuestions } from '../lib/curriculum';
 import { evaluateAnswer, isMultiAnswer, formatAnswer } from '../lib/answers';
 import { emitBommaEvent } from '../features/bomma/engine/EventRegistry';
 import { BOMMA_EVENTS } from '../features/bomma/types';
@@ -26,14 +26,6 @@ const DIAGRAMS = {
     containers: { component: DiagramContainers, label: 'Microservices diagram' },
     analytics: { component: DiagramAnalytics, label: 'Data lake pipeline diagram' },
 };
-
-function cheatsheetTitle(id: string) {
-    return id
-        .replace(/\.html$/, '')
-        .split('_')
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
-}
 
 export default function TopicLesson() {
     const { domain: domainParam, topic: topicSlug = "" } = useParams();
@@ -256,7 +248,7 @@ export default function TopicLesson() {
                         {materials.cheatsheets.map((sheet) => (
                             <Link key={sheet} to={`/cheatsheets/${sheet}`}>
                                 <i className="fa-solid fa-file-lines" aria-hidden="true"></i>
-                                {cheatsheetTitle(sheet)}
+                                {getCheatSheet(sheet)?.title ?? sheet}
                             </Link>
                         ))}
                     </div>

@@ -3,31 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import MissedByDomain from '../components/MissedByDomain';
 
 const ArchitectureGallery = lazy(() => import('../components/ArchitectureGallery'));
-import { domainSummaries, TOTALS, EXAM_GUIDE_URL } from '../lib/curriculum';
+import { cheatSheets, domainSummaries, TOTALS, EXAM_GUIDE_URL } from '../lib/curriculum';
 import { overallSummary, clearAllRetries, loadProgress } from '../lib/progress';
 import { getSimulatorQuestions } from '../lib/questionEligibility';
 import { suggestNextStep, domainProgress } from '../lib/nextStep';
 import { loadEconomy, getReadinessTier } from '../lib/economy';
 import './Dashboard.css';
-
-const cheatsheets = [
-    { id: '6_pillars.html', title: '6 Pillars', desc: 'Well-Architected Framework specifics' },
-    { id: '7Rs_migration.html', title: "7 R's Migration", desc: 'Cloud migration strategies' },
-    { id: 'account_management.html', title: 'Account Mgmt', desc: 'AWS Organizations & IAM' },
-    { id: 'billing_and_support.html', title: 'Billing & Support', desc: 'Pricing models & support logic' },
-    { id: 'aws_support_plans.html', title: 'Support Plans', desc: 'Basic, Developer, Business, Enterprise' },
-    { id: 'billing_costs_alarms.html', title: 'Costs Alarms', desc: 'Budgets & CloudWatch' },
-    { id: 'cloud_adoption_CAF.html', title: 'AWS CAF', desc: 'Cloud Adoption Framework' },
-    { id: 'databases.html', title: 'Databases', desc: 'RDS, DynamoDB, Aurora, Redshift' },
-    { id: 'deployment_services.html', title: 'Deployment', desc: 'Beanstalk, CloudFormation' },
-    { id: 'EC2.html', title: 'EC2', desc: 'Elastic Compute Cloud instances' },
-    { id: 'monitoring.html', title: 'Monitoring', desc: 'CloudTrail & CloudWatch' },
-    { id: 'other_services.html', title: 'Other Services', desc: 'Misc AWS tools & analytics' },
-    { id: 'S3_edge_computing.html', title: 'S3 & Edge', desc: 'Storage classes & CloudFront' },
-    { id: 'security_compliance.html', title: 'Security', desc: 'WAF, Shield, KMS, Macie' },
-    { id: 'well_architected_framework.html', title: 'Well-Architected', desc: 'Deep dive into the framework' },
-    { id: 'VPC.html', title: 'VPC', desc: 'Virtual Private Cloud & Networking' },
-];
 
 const NEXT_STEP_COPY = {
     retry: {
@@ -410,21 +391,28 @@ export default function Dashboard() {
                         <h2 id="sheets-heading">Cheat sheets</h2>
                     </div>
                     <p className="section-head__note">
-                        Short revision notes for core CLF-C02 topics.
+                        Browse reference guides by exam domain.
                     </p>
                 </div>
 
-                <ul className="sheet-list">
-                    {cheatsheets.map((sheet) => (
-                        <li key={sheet.id}>
-                            <Link to={`/cheatsheets/${sheet.id}`} className="sheet-row">
-                                <span className="sheet-row__title">{sheet.title}</span>
-                                <span className="sheet-row__desc">{sheet.desc}</span>
-                                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                            </Link>
-                        </li>
+                <div className="sheet-groups">
+                    {domains.map(domain => (
+                        <section className="sheet-group" key={domain.number}>
+                            <h3>{domain.label}</h3>
+                            <ul className="sheet-list">
+                                {cheatSheets.filter(sheet => sheet.domain === domain.number).map(sheet => (
+                                    <li key={sheet.id}>
+                                        <Link to={`/cheatsheets/${sheet.id}`} className="sheet-row">
+                                            <span className="sheet-row__title">{sheet.title}</span>
+                                            <span className="sheet-row__desc">{sheet.desc}</span>
+                                            <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
                     ))}
-                </ul>
+                </div>
             </section>
 
             {/* ------------------------------------------------- Simulator (secondary) */}

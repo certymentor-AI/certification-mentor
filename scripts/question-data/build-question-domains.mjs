@@ -7,7 +7,7 @@ const projectDirectory = path.resolve(scriptDirectory, '../..');
 
 const paths = {
     verificationReport: path.join(scriptDirectory, 'factual-verification-report.json'),
-    output: path.join(projectDirectory, 'frontend', 'src', 'data', 'question-domains.json'),
+    output: path.join(projectDirectory, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'question-domains.json'),
 };
 
 /**
@@ -18,7 +18,7 @@ const paths = {
  *     CLF-C02 domain, assigned by the report's task-statement rule)
  *
  * Output:
- *   - frontend/src/data/question-domains.json
+ *   - frontend/src/data/aws/clf-c02/question-domains.json
  *     `{ "<questionId>": <officialDomainNumber>, ... }` for all 495 questions.
  *
  * Why this exists: the exam simulator records which of the full question bank
