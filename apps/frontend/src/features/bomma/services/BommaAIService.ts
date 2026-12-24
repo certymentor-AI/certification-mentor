@@ -1,5 +1,5 @@
 import type { BommaLearningContext } from '../types';
-import { checkOllama, cleanMarkdown } from '../../../lib/ollama';
+import { checkOllama, cleanMarkdown, requestOllama } from '../../../lib/ollama';
 import { getPersonalizedRevisionContext } from '../../../lib/aiKnowledge';
 import { suggestNextStep } from '../../../lib/nextStep';
 import { BOMMA_SYSTEM_PROMPT } from '../config/personality';
@@ -7,7 +7,6 @@ import { BEHAVIOUR_CONFIG } from '../config/behaviour';
 import { validateEmotion } from '../engine/TransitionRules';
 import { formatContextForPrompt } from './BommaContextService';
 
-const OLLAMA_BASE = 'http://localhost:11434';
 const MAX_HISTORY_MESSAGES = 12;
 export const BOMMA_MAX_INPUT_LENGTH = 4000;
 
@@ -171,7 +170,7 @@ export function buildDemoModeResponse(userText: string, context: BommaLearningCo
  * @param {(partialText: string) => void} [params.onToken]
  * @param {AbortSignal} [params.signal]
  * @param {() => Promise<{ok: boolean, model: string|null}>} [params.checkProvider]
- * @param {typeof fetch} [params.fetchImpl]
+ * @param {typeof requestOllama} [params.fetchImpl]
  * @returns {Promise<import('../types/index').BommaResponse>}
  */
 export async function sendBommaMessage({
@@ -180,14 +179,14 @@ export async function sendBommaMessage({
     onToken,
     signal,
     checkProvider = checkOllama,
-    fetchImpl = typeof fetch !== 'undefined' ? fetch : null,
+    fetchImpl = requestOllama,
 }: {
     messages: { role: string; content: string }[];
     context: BommaLearningContext;
     onToken?: (text: string) => void;
     signal?: AbortSignal;
     checkProvider?: () => Promise<{ ok: boolean; model: string | null }>;
-    fetchImpl?: typeof fetch | null;
+    fetchImpl?: typeof requestOllama;
 }): Promise<import('../types').BommaResponse> {
     if (!Array.isArray(messages) || messages.length === 0) {
         throw new Error('Conversation cannot be empty.');
@@ -204,7 +203,7 @@ export async function sendBommaMessage({
 
     // Check if local Ollama is available
     const status = await checkProvider();
-    if (!status.ok || !status.model || !fetchImpl) {
+    if (!status.ok || !status.model) {
         const demo = buildDemoModeResponse(cleanInput, context);
         if (onToken) onToken(demo.message);
         return demo;
@@ -232,7 +231,7 @@ export async function sendBommaMessage({
 
     let full = '';
     try {
-        const res = await fetchImpl(`${OLLAMA_BASE}/api/chat`, {
+        const res = await fetchImpl({
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(body),

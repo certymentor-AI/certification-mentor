@@ -11,7 +11,15 @@ pnpm install --frozen-lockfile
 pnpm run dev        # http://localhost:3000
 ```
 
-BOMMA uses demo replies by default when it cannot reach a locally running [Ollama](https://ollama.com) instance on `http://localhost:11434`. Pull a model first, e.g. `ollama pull llama3.2`.
+### Local AI access
+
+Public study pages work offline. The optional local AI endpoint requires a developer key for both model discovery and streaming chat.
+
+1. Run [Ollama](https://ollama.com) on the Next.js host at `127.0.0.1:11434` and pull a model with `ollama pull llama3.2`.
+2. Generate a private key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Save it as `CERTYMENTOR_AI_KEY=<key>` in the ignored `apps/frontend/.env.local` and restart Next.js.
+3. Open BOMMA on localhost, send a study question, expand **Demo mode · Connect local AI**, and enter the key. Reloading clears the key from the tab.
+
+Keep this shared developer key local. A hosted service will need HTTPS and individual user sessions. With no key configured, the endpoint is disabled and BOMMA uses demo replies.
 
 The App Router serves the browser workspace. React Router handles study navigation and Next.js rewrites direct links to the workspace. Raw cheat sheets live under `public/study-materials/`. For offline testing, run `pnpm run build` and `pnpm start`, then wait for service worker installation on the first visit.
 

@@ -98,7 +98,7 @@ No API keys or paid external services are required.
    ```
 2. **Optional — Enable Live AI (Ollama)**:
    - Install [Ollama](https://ollama.com) and pull a model (e.g. `ollama pull llama3.2`).
-   - Ensure Ollama is running on `http://localhost:11434`.
+   - Follow [local AI setup](../apps/frontend/README.md#local-ai-access) to authorize the same-origin `/api/ollama` route.
    - If Ollama is not running, Bomma automatically operates in **Demo Mode** (explicitly labelled in the UI) using grounded curriculum/progress data.
 
 ---
@@ -107,4 +107,4 @@ No API keys or paid external services are required.
 
 - **Character Renderer (`BommaCharacter.tsx`)**: Static WebP rendering is isolated behind `emotion` and `activity` props; it can be swapped for a sprite sheet, Lottie/Rive rig, or Three.ts 3D model without modifying `EmotionEngine`, `BehaviourEngine`, or conversation hooks.
 - **Audio / Voice (`BommaStore.ts` & `BommaSettings.tsx`)**: `soundEnabled` preference is persisted (default `false`) ready for future TTS, lip-sync, and sound effects.
-- **AI Provider (`BommaAIService.ts`)**: `sendBommaMessage` accepts an injectable `checkProvider` and `fetchImpl`, making it straightforward to swap Ollama for a backend proxy endpoint when authentication/cloud AI is added.
+- **AI Provider (`BommaAIService.ts`)**: `sendBommaMessage` uses a shared authenticated request helper. The Next.js route forwards only model discovery and chat requests to local Ollama.

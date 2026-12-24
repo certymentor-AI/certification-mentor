@@ -448,6 +448,26 @@
     border-top: 1px solid var(--border-subtle);
 }
 
+.bomma-conv__demo-notice summary { cursor: pointer; }
+.bomma-conv__demo-notice form { display: flex; gap: 6px; margin-top: 6px; }
+.bomma-conv__demo-notice input {
+    min-width: 0;
+    flex: 1;
+    padding: 6px;
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    color: var(--text-primary);
+    background: var(--surface-1);
+}
+.bomma-conv__demo-notice button {
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
 /* ---- Quick actions ---- */
 .bomma-quick-actions {
     display: flex;

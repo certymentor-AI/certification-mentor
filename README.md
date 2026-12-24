@@ -13,7 +13,7 @@ Next.js serves the study workspace. The browser stores learner progress. Node sc
 - **Practice questions** — standard, weakness-focused, and timed exam modes with a score report.
 - **Flashcards** — spaced practice over the question bank.
 - **Cheat sheets** — static reference sheets served from `public/study-materials`.
-- **BOMMA** provides study prompts and demo replies offline. For generated replies, run [Ollama](https://ollama.com) on the learner’s computer at `http://localhost:11434` with a model installed.
+- **BOMMA** provides study prompts and demo replies offline. For generated replies, follow the [local AI setup](apps/frontend/README.md#local-ai-access).
 - **Theming** — light / dark / system preference with persistence.
 - **Offline-ready** — installable PWA (Workbox service worker generated during production builds).
 

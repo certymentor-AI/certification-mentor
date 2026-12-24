@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BOMMA_MAX_INPUT_LENGTH } from '../services/BommaAIService';
 import BommaQuickActions from './BommaQuickActions';
+import { connectOllama } from '../../../lib/ollama';
 
 export default function BommaConversation({
     messages,
@@ -28,6 +29,7 @@ export default function BommaConversation({
     onSelectQuickAction: (action: BommaAction) => void;
 }) {
     const [input, setInput] = useState('');
+    const [connection, setConnection] = useState<'idle' | 'connecting' | 'connected' | 'failed'>('idle');
     const endRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLTextAreaElement>(null);
     const navigate = useNavigate();
@@ -200,7 +202,24 @@ export default function BommaConversation({
 
             {isDemoMode && (
                 <div className="bomma-conv__demo-notice">
-                    Demo Mode active — start local Ollama (port 11434) for live AI responses.
+                    {connection === 'connected' ? 'Local AI connected. Send your next message.' : (
+                        <details>
+                            <summary>Demo mode · Connect local AI</summary>
+                            <form onSubmit={async event => {
+                                event.preventDefault();
+                                const form = event.currentTarget;
+                                const key = String(new FormData(form).get('accessKey'));
+                                form.reset();
+                                setConnection('connecting');
+                                setConnection(await connectOllama(key) ? 'connected' : 'failed');
+                            }}>
+                                <input type="password" name="accessKey" placeholder="Local AI access key"
+                                    aria-label="Local AI access key" autoComplete="off" required />
+                                <button type="submit" disabled={connection === 'connecting'}>Connect</button>
+                            </form>
+                            {connection === 'failed' && <p role="alert">Check the key and that Ollama has a model running.</p>}
+                        </details>
+                    )}
                 </div>
             )}
 

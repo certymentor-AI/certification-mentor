@@ -1,14 +1,37 @@
 /**
  * Ollama integration for CloudMentor AI.
  *
- * Connects to a locally running Ollama instance (default http://localhost:11434).
+ * Connects through the same-origin Next.js API.
  * Uses streaming so responses appear token-by-token in the chat UI.
  *
  * The system prompt is tuned for AWS CLF-C02 study assistance. The model
- * is whatever is available locally — no secrets or API keys are involved.
+ * is whatever is available locally.
  */
 
-const OLLAMA_BASE = 'http://localhost:11434';
+// The local developer key expires from this tab on reload.
+let accessKey = '';
+
+export async function requestOllama(init: RequestInit) {
+    if (!accessKey) throw new Error('Connect local AI first.');
+    const headers = new Headers(init.headers);
+    headers.set('Authorization', `Bearer ${accessKey}`);
+    headers.set('Accept', init.method === 'POST' ? 'application/x-ndjson' : 'application/json');
+    return fetch('/api/ollama', {
+        ...init,
+        headers,
+        mode: 'same-origin',
+        redirect: 'error',
+        cache: 'no-store',
+        referrerPolicy: 'no-referrer',
+    });
+}
+
+export async function connectOllama(key: string) {
+    accessKey = key.trim();
+    const status = await checkOllama();
+    if (!status.ok) accessKey = '';
+    return status.ok;
+}
 
 const SYSTEM_PROMPT = `You are CloudMentor AI, a friendly and knowledgeable AWS Cloud Practitioner (CLF-C02) study assistant.
 
@@ -50,8 +73,9 @@ export function cleanMarkdown(text: string) {
  * @returns {Promise<{ok: boolean, model: string|null}>}
  */
 export async function checkOllama() {
+    if (!accessKey) return { ok: false, model: null };
     try {
-        const res = await fetch(`${OLLAMA_BASE}/api/tags`, { signal: AbortSignal.timeout(3000) });
+        const res = await requestOllama({ signal: AbortSignal.timeout(4000) });
         if (!res.ok) return { ok: false, model: null };
         const data = await res.json();
         const models: { name: string }[] = data?.models ?? [];
@@ -101,7 +125,7 @@ export async function streamChat(messages: { role: string; content: string }[], 
 
     let res;
     try {
-        res = await fetch(`${OLLAMA_BASE}/api/chat`, {
+        res = await requestOllama({
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(body),
