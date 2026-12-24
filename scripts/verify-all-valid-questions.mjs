@@ -6,8 +6,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
 const paths = {
-    enriched: path.join(rootDir, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.enriched.json'),
-    normalized: path.join(rootDir, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.normalized.json'),
+    enriched: path.join(rootDir, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.enriched.json'),
+    normalized: path.join(rootDir, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.normalized.json'),
     verificationReport: path.join(rootDir, 'scripts', 'question-data', 'factual-verification-report.json'),
     learningManifestScript: path.join(rootDir, 'scripts', 'question-data', 'build-learning-manifest.mjs'),
 };

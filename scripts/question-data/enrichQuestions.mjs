@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectDirectory = path.resolve(scriptDirectory, '../..');
-const inputPath = path.join(projectDirectory, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.normalized.json');
+const inputPath = path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.normalized.json');
 const reviewPath = path.join(scriptDirectory, 'question-review-report.json');
-const outputPath = path.join(projectDirectory, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.enriched.json');
+const outputPath = path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.enriched.json');
 const reportPath = path.join(scriptDirectory, 'enrichment-report.json');
 
 const difficultyValues = new Set(['easy', 'medium', 'hard']);

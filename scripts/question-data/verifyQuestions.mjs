@@ -10,7 +10,7 @@ const projectDirectory = path.resolve(scriptDirectory, '../..');
 const paths = {
     questions: [
         path.join(projectDirectory, 'src', 'data', 'questions.enriched.json'),
-        path.join(projectDirectory, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.enriched.json'),
+        path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.enriched.json'),
     ],
     enrichmentQualityReport: path.join(scriptDirectory, 'enrichment-quality-report.json'),
     questionReviewReport: path.join(scriptDirectory, 'question-review-report.json'),

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Project BOMMA is an emotionally expressive, character-first AI learning companion integrated into the AWS Certified Cloud Practitioner (`CLF-C02`) study workspace (`frontend/`).
+Project BOMMA is an emotionally expressive, character-first AI learning companion integrated into the AWS Certified Cloud Practitioner (`CLF-C02`) study workspace (`apps/frontend/`).
 
 Rather than acting as a generic support widget, Bomma maintains a deterministic emotional state, reacts to real learning milestones, adapts quick actions to the student's current route and progress, and connects to the existing local Ollama AI pipeline (with an explicit Demo Mode fallback when Ollama is offline).
 
@@ -11,7 +11,7 @@ Rather than acting as a generic support widget, Bomma maintains a deterministic 
 ## Directory Structure
 
 ```text
-frontend/src/features/bomma/
+apps/frontend/src/features/bomma/
   assets/
     originals/          # Canonical high-resolution JPG reference assets
     *.webp              # Optimized 512x512 transparent WebP runtime assets
@@ -93,9 +93,8 @@ No API keys or paid external services are required.
 
 1. **Install & run the frontend**:
    ```bash
-   cd frontend
-   npm install
-   npm run dev
+   pnpm install --frozen-lockfile
+   pnpm run dev
    ```
 2. **Optional — Enable Live AI (Ollama)**:
    - Install [Ollama](https://ollama.com) and pull a model (e.g. `ollama pull llama3.2`).

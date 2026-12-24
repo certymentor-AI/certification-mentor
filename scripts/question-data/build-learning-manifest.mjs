@@ -8,10 +8,10 @@ const projectDirectory = path.resolve(scriptDirectory, '../..');
 const paths = {
     questions: [
         path.join(projectDirectory, 'src', 'data', 'questions.enriched.json'),
-        path.join(projectDirectory, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.enriched.json'),
+        path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.enriched.json'),
     ],
     verificationReport: path.join(scriptDirectory, 'factual-verification-report.json'),
-    output: path.join(projectDirectory, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'learning-manifest.json'),
+    output: path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'learning-manifest.json'),
 };
 
 /**
@@ -22,7 +22,7 @@ const paths = {
  *   - questions.enriched.json           (question content + enrichment)
  *
  * Output:
- *   - frontend/src/data/aws/clf-c02/learning-manifest.json
+ *   - apps/frontend/src/data/aws/clf-c02/learning-manifest.json
  *
  * Eligibility rule (single source of truth for the app):
  *   - Only questions whose verification status is "verified" become practice
@@ -36,11 +36,11 @@ const paths = {
 
 const REPORT_STATUSES = new Set(['verified', 'needs-review', 'unsupported', 'blocked']);
 
-// Topic -> existing lesson material in frontend/public/study-materials plus the
+// Topic -> existing lesson material in apps/frontend/public/study-materials plus the
 // interactive architecture diagram components already in the app. Reuse only;
 // nothing here invents new teaching content.
 const TOPIC_MATERIALS = JSON.parse(await fs.readFile(
-    path.join(projectDirectory, 'frontend', 'src', 'data', 'aws', 'clf-c02', 'topic-materials.json'),
+    path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'topic-materials.json'),
     'utf8',
 ));
 

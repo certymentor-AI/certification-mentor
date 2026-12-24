@@ -32,7 +32,9 @@ Next.js serves the study workspace. The browser stores learner progress. Node sc
 
 ```
 certification-mentor/
-├── frontend/                 Next.js application (the deployed app)
+├── apps/backend/             Reserved for the NestJS API
+├── apps/cms/                 Reserved for the content editor
+├── apps/frontend/            Next.js application
 │   ├── public/               Static assets: cheatsheets, logos, PDF
 │   └── src/
 │       ├── components/       Shared UI (Navbar, CloudMentor, diagrams, ThemeToggle…)
@@ -50,37 +52,39 @@ certification-mentor/
 
 ### Prerequisites
 
-- Node.js 22.12+ or 24 (tested with Node 24)
+- Node.js 24 and pnpm 11.25.0 (via Corepack or a standalone pnpm installation)
 - (Optional, for BOMMA) [Ollama](https://ollama.com) running locally with a model pulled, e.g. `ollama pull llama3.2`
 
-### Install and run
+### Install and run from the repository root
+
+The pnpm workspace includes applications under `apps/` and shared packages under `packages/`. Only the frontend is active. Docker is optional for this phase. Turborepo runs builds, lint and tests across active packages.
 
 ```bash
-cd frontend
-npm ci --legacy-peer-deps
-npm run dev        # http://localhost:3000
+pnpm install --frozen-lockfile
+pnpm run dev        # http://localhost:3000
 ```
 
-### Available scripts (run from `frontend/`)
+### Available scripts (run from the repository root)
 
 | Script | Purpose |
 | --- | --- |
-| `npm run dev` | Start the Next.js dev server with HMR |
-| `npm run build` | Production build to `.next/` |
-| `npm start` | Serve the production build on port 3000 |
-| `npm run lint` | Run ESLint |
-| `npm run test` | Run the Vitest suite |
-| `npm run questions:audit` | Audit the raw question bank |
-| `npm run questions:enrich` | Enrich questions with references/explanations |
-| `npm run questions:verify` | Verify verified-answer coverage |
-| `npm run questions:manifest` | Rebuild `learning-manifest.json` |
-| `npm run questions:domains` | Rebuild `question-domains.json` |
+| `pnpm run typecheck` | Generate Next.js types and check TypeScript |
+| `pnpm run dev` | Start the Next.js dev server with HMR |
+| `pnpm run build` | Production build to `.next/` |
+| `pnpm start` | Serve the production build on port 3000 |
+| `pnpm run lint` | Run ESLint |
+| `pnpm run test` | Run the Vitest suite |
+| `pnpm run questions:audit` | Audit the raw question bank |
+| `pnpm run questions:enrich` | Enrich questions with references/explanations |
+| `pnpm run questions:verify` | Verify verified-answer coverage |
+| `pnpm run questions:manifest` | Rebuild `learning-manifest.json` |
+| `pnpm run questions:domains` | Rebuild `question-domains.json` |
 
 ## Study content
 
-The [AWS CLF-C02 folder](frontend/src/data/aws/clf-c02/) groups the question bank, domain map and learning manifest. Edit `cheat-sheets.json` to change guide titles, descriptions or primary exam domains. Place the corresponding HTML files in `frontend/public/study-materials/`. The dashboard, search and lesson links use the same guide IDs.
+The [AWS CLF-C02 folder](apps/frontend/src/data/aws/clf-c02/) groups the question bank, domain map and learning manifest. Edit `cheat-sheets.json` to change guide titles, descriptions or primary exam domains. Place the corresponding HTML files in `apps/frontend/public/study-materials/`. The dashboard, search and lesson links use the same guide IDs.
 
-Edit `topic-materials.json` to link guides and diagrams to topics, then run `npm run questions:manifest` from `frontend/` and check the changes with `npm test`.
+Edit `topic-materials.json` to link guides and diagrams to topics, then run `pnpm run questions:manifest` from `apps/frontend/` and check the changes with `pnpm test`.
 
 ## Maintenance
 

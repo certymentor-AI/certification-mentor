@@ -10,11 +10,11 @@
     "lint": "eslint .",
     "preview": "next start",
     "test": "vitest run",
-    "questions:audit": "node ../scripts/question-data/auditQuestions.mjs",
-    "questions:enrich": "node ../scripts/question-data/enrichQuestions.mjs",
-    "questions:verify": "node ../scripts/question-data/verifyQuestions.mjs",
-    "questions:manifest": "node ../scripts/question-data/build-learning-manifest.mjs",
-    "questions:domains": "node ../scripts/question-data/build-question-domains.mjs",
+    "questions:audit": "node ../../scripts/question-data/auditQuestions.mjs",
+    "questions:enrich": "node ../../scripts/question-data/enrichQuestions.mjs",
+    "questions:verify": "node ../../scripts/question-data/verifyQuestions.mjs",
+    "questions:manifest": "node ../../scripts/question-data/build-learning-manifest.mjs",
+    "questions:domains": "node ../../scripts/question-data/build-question-domains.mjs",
     "start": "next start"
   },
   "dependencies": {

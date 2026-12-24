@@ -1,0 +1,8 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+allowBuilds:
+  sharp: true
+  esbuild: true
+  '@fortawesome/fontawesome-free': false

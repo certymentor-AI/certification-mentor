@@ -34,7 +34,9 @@ Thumbs.db
 .env.*
 !.env.example
 coverage/
-frontend/src/features/bomma/assets/originals/
+apps/frontend/src/features/bomma/assets/originals/
+.turbo/
+.pnpm-store/
 .env.local
 .env.development.local
 .env.test.local

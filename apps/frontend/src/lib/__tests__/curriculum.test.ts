@@ -6,7 +6,7 @@ import {
     domainSummaries, topicKey, EXAM_GUIDE_URL, cheatSheets, getCheatSheet,
 } from '../curriculum';
 import manifest from '../../data/aws/clf-c02/learning-manifest.json';
-import report from '../../../../scripts/question-data/factual-verification-report.json';
+import report from '../../../../../scripts/question-data/factual-verification-report.json';
 
 describe('study references', () => {
     it('lists each published guide once and assigns it to a curriculum domain', () => {

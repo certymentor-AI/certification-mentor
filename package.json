@@ -1,0 +1,24 @@
+{
+  "name": "certification-mentor",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": "^22.14.0 || ^24.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "pnpm --filter frontend start",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "questions:audit": "pnpm --filter frontend questions:audit",
+    "questions:enrich": "pnpm --filter frontend questions:enrich",
+    "questions:verify": "pnpm --filter frontend questions:verify",
+    "questions:manifest": "pnpm --filter frontend questions:manifest",
+    "questions:domains": "pnpm --filter frontend questions:domains"
+  },
+  "devDependencies": {
+    "turbo": "2.11.17"
+  }
+}
