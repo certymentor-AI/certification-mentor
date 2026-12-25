@@ -1,1 +1,8 @@
 /data/
+/.next/
+/next-env.d.ts
+/*.tsbuildinfo
+/payload-types.ts
+/build/
+/.strapi/
+/.strapi-updater.json

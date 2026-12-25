@@ -2,14 +2,30 @@
   "name": "cms",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": "^22.14.0 || ^24.0.0"
-  },
   "scripts": {
     "setup": "node init.js",
-    "start": "node --env-file-if-exists=.env server.js",
-    "dev:cms": "node --watch --env-file-if-exists=.env server.js",
-    "build": "node --check init.js && node --check server.js && node --check store.js && node --check public/app.js",
-    "test": "node --test test/*.test.js"
+    "dev:cms": "next dev --webpack -H 127.0.0.1 -p 3002",
+    "build": "payload generate:importmap && next build --webpack",
+    "start": "next start -H 127.0.0.1 -p 3002",
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "payload": "payload",
+    "seed": "payload run seed.ts"
+  },
+  "dependencies": {
+    "payload": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/ui": "3.97.0",
+    "graphql": "^16.11.0",
+    "next": "^16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
   }
 }

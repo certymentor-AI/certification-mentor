@@ -1,37 +1,40 @@
-# CertyMentor editorial desk
+# CertyMentor CMS
 
-The CMS is a private, single-instance Node application for the CLF-C02 question bank. It shares the frontend's taxonomy and exports to the [NestJS service](../../docs/BACKEND.md). It does not edit the checked-in offline files.
+Payload runs separately from the learner frontend on [localhost port 3002](http://127.0.0.1:3002/admin). Its Question Bank collection manages CLF-C02 questions in PostgreSQL. The frontend still uses the offline manifest.
 
 ## Local setup
 
-Run from the repository root on Node 22.14+ or 24. The CMS uses the built-in SQLite driver and has no external runtime dependencies.
+Use Node 24 and pnpm from the monorepo root. Set up a dedicated PostgreSQL database named `certymentor_payload` owned by the `certymentor_cms` login. With the local Docker database already running, create it once with
 
 ```sh
-cd apps/cms
-node init.js
-node --env-file=.env server.js
+docker exec certymentor-postgres-1 createdb -U postgres -O certymentor_cms certymentor_payload
 ```
 
-Open http://127.0.0.1:3002. Sign in with one token from the generated CMS_USERS array in apps/cms/.env. The setup command creates fresh local author, reviewer and publisher keys. It refuses to overwrite an existing file. Sign out to change roles. The page holds the key in memory only.
+Set CERTYMENTOR_CMS_PASSWORD in your shell or the root .env, or configure PAYLOAD_DATABASE_URL in apps/cms/.env. Use an empty development database. Payload pushes its schema in development and must never target the Strapi or backend database.
 
-On first startup the app imports the verified practice manifest into data/cms.sqlite. Restarting preserves drafts and withdrawals. Back up the database using SQLite backup tooling or copy the data directory while the server is stopped. Do not mount the same database in multiple instances.
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter cms setup
+pnpm --filter cms seed
+pnpm --filter cms build
+pnpm --filter cms start
+```
 
-## Publishing
+Setup appends missing local values and keeps existing tokens. The seed command validates the checked-in CLF-C02 manifest and imports missing question codes as published. It skips existing codes. It does not transfer Strapi or SQLite user accounts, drafts, revisions or changes made outside the manifest. Back up any separate content before switching.
 
-1. An author selects **New question** or edits a question, saves the draft, then submits it for review. A prior published version stays online. Save changes before submitting.
-2. A reviewer checks answers, explanations, task mapping and the HTTPS citation. Approve to mark the revision verified or request changes with a note.
-3. A publisher releases the approved revision or withdraws an existing live copy. A withdrawal does not erase the working draft. The activity list records actors, notes, revisions and UTC timestamps. Refresh to see other editors' changes. Stale writes return HTTP 409.
+Use `pnpm --filter cms dev:cms` for development, `pnpm --filter cms typecheck` and `pnpm --filter cms test` for checks. Before deploying beyond localhost, prepare PostgreSQL migrations, email delivery and backups. Email delivery is disabled locally and Payload logs messages to the server console.
 
-Existing domain and topic definitions come from the manifest. Legacy task codes are retained when unchanged. New entries use the selected domain's task list. The CMS does not author media or add certifications.
+## Review workflow
 
-## Connect the API
+Register the first administrator on localhost. Under Users create a separate reviewer. Only admins can manage staff accounts. Go to Question Bank and choose an Action in the sidebar before saving.
 
-In apps/backend/.env set CMS_API_URL=http://127.0.0.1:3002/export/CLF-C02 and copy only CMS_READ_TOKEN and CMS_WEBHOOK_SECRET from the CMS configuration. Uncomment CMS_WEBHOOK_URL in apps/cms/.env. Restart both services. The read token grants only the published export. Each publication or withdrawal sends a signed event to the backend. If delivery fails, the database change stands and the backend cache expires within five minutes. The editor displays the notification outcome.
+1. An author chooses **save** to create a draft. Use a unique code like q491. Options are JSON objects with id and text inside an array. Set the answer selection and explanations, and provide an HTTPS citation.
+2. After saving content, choose **submit** separately. Only the save action edits question text.
+3. A reviewer chooses **approve** or **return** with a note. Even an administrator cannot approve their own edits.
+4. A publisher chooses **publish** or **withdraw**. The latest published copy stays online during review.
 
-The learner interface currently reads static files. Changes reach clients using the backend curriculum endpoint. Browser integration for the offline app is separate.
+Payload keeps up to 100 versions per question. Restoring a version from the draft or published stage creates a draft that must pass review again. Questions cannot be deleted through the API.
 
-## Operation
+## Backend connection
 
-Keep this loopback service private. For a shared deployment, place a TLS reverse proxy with SSO, MFA, access restrictions and request limits in front of it. Replace the example local identities with individual names and random tokens. Assign one role per person. Rotate or revoke a key by changing CMS_USERS and restarting. Keep separate service secrets of at least 32 random characters. Never expose editor credentials to learners.
-
-Run `node --test test/*.test.js` in this folder for storage, role, validation, export and webhook tests. The tests use temporary databases.
+Set CMS_API_URL in the [backend](../../docs/BACKEND.md) to `http://127.0.0.1:3002/export/CLF-C02`. Share CMS_READ_TOKEN only with the backend. For cache invalidation, configure CMS_WEBHOOK_URL to the backend's /v1/cms/publish endpoint and share a separate CMS_WEBHOOK_SECRET. Use HTTPS outside localhost. A failed notification leaves the release intact until the backend cache refreshes.
