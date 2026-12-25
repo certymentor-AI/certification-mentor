@@ -1,0 +1,11 @@
+{
+  "name": "certymentor-editorial",
+  "version": "1.0.0",
+  "private": true,
+  "strapi": {
+    "kind": "plugin",
+    "name": "editorial",
+    "displayName": "Question Bank",
+    "description": "CLF-C02 review and publishing"
+  }
+}

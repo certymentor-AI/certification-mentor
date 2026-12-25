@@ -1,0 +1,38 @@
+<div class="identity" id="identity"></div>
+<div id="notice" role="status" hidden></div>
+<main>
+  <section class="heading">
+    <div>
+      <small>AWS CLOUD PRACTITIONER &nbsp; / &nbsp; CLF-C02</small>
+      <h1>Question bank</h1>
+    </div>
+    <button id="create" class="primary">＋ New question</button>
+  </section>
+  <div class="workspace">
+    <aside class="panel">
+      <div class="filters">
+        <input
+          id="search"
+          type="search"
+          aria-label="Search questions"
+          placeholder="Search by ID or question"
+        />
+        <select id="stage" aria-label="Workflow stage">
+          <option value="">All stages</option>
+          <option value="draft">Draft</option>
+          <option value="review">In review</option>
+          <option value="approved">Approved</option>
+          <option value="published">Published</option>
+        </select>
+        <select id="domain" aria-label="Domain">
+          <option value="">All domains</option>
+        </select>
+      </div>
+      <div class="line">
+        <span id="count"></span><button id="reload">Refresh</button>
+      </div>
+      <nav id="list" aria-label="Question bank"></nav>
+    </aside>
+    <section class="panel" id="editor"></section>
+  </div>
+</main>

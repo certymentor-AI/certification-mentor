@@ -35,7 +35,7 @@ See the [CMS setup](apps/cms/README.md) for the question editor and the [backend
 ```
 certification-mentor/
 ├── apps/backend/             NestJS learner API and AI gateway
-├── apps/cms/                 Question editor and publishing API
+├── apps/cms/                 Strapi admin, Question Bank and publishing API
 ├── apps/frontend/            Next.js application
 │   ├── public/               Static assets: cheatsheets, logos, PDF
 │   └── src/

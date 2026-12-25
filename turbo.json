@@ -4,7 +4,7 @@
     "dev": { "cache": false, "persistent": true },
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "public/sw.js"]
+      "outputs": ["build/**", "dist/**", ".next/**", "!.next/cache/**", "public/sw.js"]
     },
     "lint": {},
     "test": {
