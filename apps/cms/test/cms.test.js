@@ -29,6 +29,25 @@ test('all manifest questions can be edited, invalid answers and unsafe citations
     });
 });
 
+test('new questions normalize empty optional fields for the backend', () => {
+  const input = {
+    ...q,
+    taskStatement: domains.find((d) => d.number === q.domain).taskStatements[0]
+      .id,
+    examTip: null,
+    commonTrap: undefined,
+    citation: { url: q.citation.url },
+  };
+  const saved = validate(input, 'q491', undefined, domains);
+  assert.equal(saved.examTip, '');
+  assert.equal(saved.commonTrap, '');
+  assert.equal(saved.citation.excerpt, '');
+  assert.throws(
+    () => validate({ ...input, text: null }, 'q491', undefined, domains),
+    { status: 400 },
+  );
+});
+
 test('only independently approved revisions replace live content', () => {
   let row = {
     id: q.id,

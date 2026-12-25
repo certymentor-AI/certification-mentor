@@ -8,6 +8,7 @@ function requireValue(ok, message) {
   if (!ok) throw new Problem(400, message);
 }
 function text(s, required = true) {
+  if (!required && (s === null || s === undefined)) return '';
   requireValue(
     typeof s === 'string' &&
       (!required || s.trim()) &&
