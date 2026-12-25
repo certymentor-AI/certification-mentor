@@ -55,6 +55,7 @@ test('study API', async (t) => {
   } as unknown as Pool;
   const cache = new Map<string, string>();
   let quota = 0;
+  let failInvalidation = false;
   const redis = {
     async get(k: string) {
       return cache.get(k);
@@ -64,8 +65,19 @@ test('study API', async (t) => {
       cache.set(k, v);
       return 'OK';
     },
-    async eval() {
-      return quota;
+    async eval(
+      _script: string,
+      keys: number,
+      event: string,
+      generation: string,
+      value: string,
+    ) {
+      if (keys === 1) return quota;
+      if (failInvalidation) throw new Error('Redis unavailable');
+      if (cache.has(event)) return 0;
+      cache.set(generation, value);
+      cache.set(event, '1');
+      return 1;
     },
     disconnect() {},
   } as unknown as Redis;
@@ -196,6 +208,9 @@ test('study API', async (t) => {
         'x-signature': sig,
       });
     assert.equal((await publish('0'.repeat(64))).status, 401);
+    failInvalidation = true;
+    assert.equal((await publish(signature)).status, 503);
+    failInvalidation = false;
     assert.equal((await publish(signature)).status, 204);
     assert.equal((await publish(signature)).status, 401);
     await get(url);

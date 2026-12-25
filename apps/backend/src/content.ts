@@ -30,6 +30,13 @@ const manifest: typeof import('../../frontend/src/data/aws/clf-c02/learning-mani
   snapshot('aws/clf-c02/learning-manifest');
 const guides = snapshot('aws/clf-c02/cheat-sheets');
 const generation = 'cm:clf-c02:generation';
+// Rotate first so a failed rotation never consumes the webhook's retry.
+const invalidateOnce = `
+  if redis.call('EXISTS', KEYS[1]) == 1 then return 0 end
+  redis.call('SET', KEYS[2], ARGV[1])
+  redis.call('SET', KEYS[1], '1', 'EX', 610)
+  return 1
+`;
 const text = z.string().trim().min(1);
 const question = z
   .object({
@@ -168,14 +175,11 @@ export class ContentController {
     if (!timingSafeEqual(digest, Buffer.from(signature, 'hex')))
       throw new UnauthorizedException();
     const redis = this.cache.redis;
-    const accepted = await redis.set(
-      'cm:event:' + signature,
-      '1',
-      'EX',
-      610,
-      'NX',
-    );
+    const accepted = await redis
+      .eval(invalidateOnce, 2, 'cm:event:' + signature, generation, randomUUID())
+      .catch(() => {
+        throw new ServiceUnavailableException('Retry cache invalidation');
+      });
     if (!accepted) throw new UnauthorizedException();
-    await redis.set(generation, randomUUID());
   }
 }
