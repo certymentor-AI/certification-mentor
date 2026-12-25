@@ -6,7 +6,7 @@ Next.js serves the study workspace. The browser stores learner progress. Node sc
 
 ---
 
-See the [backend design and setup](docs/BACKEND.md) for the optional NestJS API. The browser still uses local storage until a sync client is configured.
+See the [CMS setup](apps/cms/README.md) for the question editor and the [backend design and setup](docs/BACKEND.md) for the optional NestJS API. The browser still uses local storage until a sync client is configured.
 
 ## Features
 
@@ -35,7 +35,7 @@ See the [backend design and setup](docs/BACKEND.md) for the optional NestJS API.
 ```
 certification-mentor/
 ├── apps/backend/             NestJS learner API and AI gateway
-├── apps/cms/                 Reserved for the content editor
+├── apps/cms/                 Question editor and publishing API
 ├── apps/frontend/            Next.js application
 │   ├── public/               Static assets: cheatsheets, logos, PDF
 │   └── src/
