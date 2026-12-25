@@ -4,11 +4,11 @@
     "dev": { "cache": false, "persistent": true },
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**", "public/sw.js"]
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "public/sw.js"]
     },
     "lint": {},
     "test": {
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/scripts/question-data/factual-verification-report.json"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/frontend/src/data/**/*.json", "$TURBO_ROOT$/scripts/question-data/factual-verification-report.json"]
     },
     "typecheck": { "cache": false }
   }
