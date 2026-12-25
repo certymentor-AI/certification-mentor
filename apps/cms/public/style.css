@@ -1,7 +1,7 @@
 * {
   box-sizing: border-box;
 }
-:host {
+:root {
   font:
     15px/1.5 system-ui,
     sans-serif;
@@ -13,17 +13,40 @@
 [hidden] {
   display: none !important;
 }
-.identity {
-  padding: 16px 5%;
-  background: #14283b;
-  color: white;
+body {
+  margin: 0;
 }
+header,
 .heading,
 .line,
 .actions {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+header {
+  padding: 14px 5%;
+  background: #14283b;
+  color: white;
+}
+header strong {
+  font-size: 19px;
+  letter-spacing: -0.6px;
+}
+header span {
+  color: #c3d0dd;
+  font-size: 14px;
+}
+.space {
+  flex: 1;
+}
+.logo {
+  background: #79e1bf;
+  color: #123d3c;
+  font-weight: 900;
+  padding: 4px 11px;
+  font-size: 20px;
+  border-radius: 10px 10px 2px;
 }
 main {
   width: 90%;
@@ -66,10 +89,20 @@ small {
   box-shadow: 0 3px 7px #152e4005;
   min-width: 0;
 }
+#login {
+  max-width: 440px;
+  margin: 12vh auto;
+  padding: 36px;
+}
+#login p,
 .line,
 details {
   color: #526378;
   font-size: 14px;
+}
+#login button {
+  width: 100%;
+  margin-top: 20px;
 }
 .workspace {
   display: grid;
@@ -252,8 +285,14 @@ pre {
     height: 200px;
     min-height: 0;
   }
+  header > span:first-of-type {
+    display: none;
+  }
   #editor {
     padding: 18px;
+  }
+  header {
+    flex-wrap: wrap;
   }
   h1 {
     font-size: 26px;

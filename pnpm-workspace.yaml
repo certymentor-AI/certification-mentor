@@ -6,5 +6,3 @@ allowBuilds:
   sharp: true
   esbuild: true
   '@fortawesome/fontawesome-free': false
-  '@swc/core': false
-  core-js-pure: false

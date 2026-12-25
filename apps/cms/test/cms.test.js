@@ -1,130 +1,147 @@
-const { test } = require('node:test');
-const assert = require('node:assert/strict');
-const { createHmac } = require('node:crypto');
-const { domains, importRows } = require('../src/plugins/editorial/bank');
-const { validate, transition } = require('../src/plugins/editorial/workflow');
-const { matches, notify } = require('../src/plugins/editorial/delivery');
-const plugin = require('../src/plugins/editorial/strapi-server');
-
-const { items } = importRows('missing.sqlite');
-const q = items[0].working;
-const author = { id: 'admin:1', name: 'author', roles: ['author'] };
-const reviewer = { id: 'admin:2', name: 'reviewer', roles: ['reviewer'] };
-const publisher = { id: 'admin:3', name: 'publisher', roles: ['publisher'] };
-
-test('all manifest questions can be edited, invalid answers and unsafe citations fail', () => {
-  assert.ok(items.length);
-  for (const { working } of items)
-    assert.equal(
-      validate(working, working.id, working, domains).id,
-      working.id,
-    );
-  for (const patch of [
-    { answer: ['Z'] },
-    { citation: { url: 'http://example.org' } },
-    { domain: 0 },
-    { options: [] },
-  ])
-    assert.throws(() => validate({ ...q, ...patch }, q.id, q, domains), {
-      status: 400,
-    });
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { createHmac, randomBytes } from 'node:crypto';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createCMS } from '../server.js';
+import { openStore } from '../store.js';
+const secret = () => randomBytes(32).toString('hex');
+const author = { name: 'alex', role: 'author', token: secret() };
+const reviewer = { name: 'riley', role: 'reviewer', token: secret() };
+const publisher = { name: 'pat', role: 'publisher', token: secret() };
+const env = {
+  CMS_READ_TOKEN: secret(),
+  CMS_USERS: JSON.stringify([author, reviewer, publisher]),
+  CMS_WEBHOOK_SECRET: secret(),
+};
+test('rejects missing and reused keys', () => {
+  assert.throws(() => createCMS({}, ':memory:'));
+  assert.throws(() =>
+    createCMS({ ...env, CMS_READ_TOKEN: author.token }, ':memory:'),
+  );
 });
-
-test('only independently approved revisions replace live content', () => {
-  let row = {
+test('round trips the manifest through validation and preserves drafts across restarts', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'editor-'));
+  const file = join(dir, 'bank.sqlite');
+  const db = openStore(file);
+  const rows = db.feed();
+  assert.ok(rows.length);
+  for (const { question } of rows) {
+    const draft = db.change(author, {
+      action: 'save',
+      id: question.id,
+      revision: 1,
+      question,
+    });
+    assert.equal(draft.stage, 'draft');
+  }
+  db.close();
+  const reopened = openStore(file);
+  assert.deepEqual(reopened.feed(), rows);
+  assert.equal(reopened.detail(rows[0].question.id).revision, 2);
+  reopened.close();
+  rmSync(dir, { recursive: true });
+});
+test('permissions, stale writes and publishing workflow', () => {
+  const db = openStore(':memory:');
+  const q = db.feed()[0].question;
+  const draft = {
+    action: 'save',
     id: q.id,
     revision: 1,
-    stage: 'published',
-    question: q,
-    published: q,
+    question: { ...q, text: 'Updated question' },
   };
-  function act(user, action, patch = {}) {
-    const next = transition(
-      user,
-      row,
-      { action, revision: row.revision, ...patch },
-      domains,
-    );
-    row = { ...row, ...next, question: next.working, published: next.live };
-  }
-  act(author, 'save', { question: { ...q, text: 'Edited question' } });
-  assert.equal(row.published, q);
-  assert.throws(() => act(author, 'submit', { revision: 1 }), { status: 409 });
-  assert.throws(() => act(publisher, 'publish'), { status: 409 });
-  act(author, 'submit');
-  assert.throws(() => act({ ...author, roles: ['reviewer'] }, 'approve'), {
-    status: 403,
-  });
-  assert.throws(() => act(reviewer, 'return'), { status: 400 });
-  act(reviewer, 'return', { note: 'Check sources' });
-  act(author, 'submit');
-  act(reviewer, 'approve');
-  assert.throws(() => act(author, 'publish'), { status: 403 });
-  act(publisher, 'publish');
-  assert.equal(row.published.text, 'Edited question');
-  act(author, 'restore', { question: q });
-  assert.equal(row.stage, 'draft');
-  assert.equal(row.published.text, 'Edited question');
-  act(publisher, 'withdraw');
-  assert.equal(row.published, null);
-  assert.throws(() => act(publisher, 'withdraw'), { status: 409 });
-});
-
-test('document service rejects direct writes to questions and revisions', async (t) => {
-  const original = process.env.CMS_READ_TOKEN;
-  process.env.CMS_READ_TOKEN = 'x'.repeat(40);
-  t.after(() => {
-    if (original === undefined) delete process.env.CMS_READ_TOKEN;
-    else process.env.CMS_READ_TOKEN = original;
-  });
-  let guard;
-  plugin.register({
-    strapi: {
-      documents: {
-        use(fn) {
-          guard = fn;
-        },
-      },
-      server: { routes() {} },
-      requestContext: { get() {} },
-    },
-  });
-  for (const uid of [
-    'plugin::editorial.question',
-    'plugin::editorial.change',
-  ]) {
-    for (const action of ['create', 'update', 'delete', 'publish'])
-      await assert.rejects(
-        guard({ uid, action }, () => true),
-        /disabled/,
-      );
-  }
-  assert.equal(
-    await guard({ uid: 'api::post.post', action: 'create' }, () => true),
-    true,
+  assert.throws(
+    () => db.change(author, { ...draft, question: { ...q, answer: ['Z'] } }),
+    /correct answers/,
   );
+  assert.throws(
+    () =>
+      db.change(author, {
+        ...draft,
+        question: { ...q, citation: { url: 'http://example.com' } },
+      }),
+    /HTTPS/,
+  );
+  db.change(author, draft);
+  assert.throws(() => db.change(author, draft), /Reload/);
+  const cmd = (who, action, revision, note = '') =>
+    db.change(who, { id: q.id, action, revision, note });
+  assert.throws(() => cmd(publisher, 'publish', 2), /Reload/);
+  cmd(author, 'submit', 2);
+  assert.throws(() => cmd(author, 'approve', 3), /permissions/);
+  assert.throws(
+    () => cmd({ ...reviewer, name: author.name }, 'approve', 3),
+    /different person/,
+  );
+  cmd(reviewer, 'return', 3, 'Check source');
+  cmd(author, 'submit', 4);
+  cmd(reviewer, 'approve', 5);
+  assert.deepEqual(db.detail(q.id).published, q);
+  const published = cmd(publisher, 'publish', 6);
+  assert.equal(published.published.text, 'Updated question');
+  assert.equal(published.history.length, 6);
+  cmd(publisher, 'withdraw', 7);
+  assert.ok(!db.feed().some((row) => row.question.id === q.id));
+  db.close();
 });
-
-test('export uses a separate bearer credential and webhook signs the exact payload', async (t) => {
-  assert.ok(matches('Bearer abc', 'abc'));
-  assert.ok(!matches('Bearer xyz', 'abc'));
-  assert.ok(!matches('', 'abc'));
-  assert.equal(await notify({}, q.id, 2), 'disabled');
-  let sent;
-  t.mock.method(globalThis, 'fetch', async (_, opts) => {
-    sent = opts;
-    return { ok: true };
-  });
-  const env = {
-    CMS_WEBHOOK_URL: 'http://localhost/publish',
-    CMS_WEBHOOK_SECRET: 'secret',
-  };
-  assert.equal(await notify(env, q.id, 2), 'sent');
+test('HTTP separates the read token, hides new drafts and signs publish events', async (t) => {
+  async function listen(server) {
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    t.after(() => server.close());
+    return 'http://127.0.0.1:' + server.address().port;
+  }
+  const events = [];
+  const hook = await listen(
+    createServer(async (req, res) => {
+      let body = '';
+      for await (const chunk of req) body += chunk;
+      events.push({ headers: req.headers, body });
+      res.writeHead(204).end();
+    }),
+  );
+  const base = await listen(
+    createCMS({ ...env, CMS_WEBHOOK_URL: hook }, ':memory:'),
+  );
+  const read = (url, token) =>
+    fetch(base + url, { headers: { Authorization: 'Bearer ' + token } });
+  assert.equal((await read('/api/items', env.CMS_READ_TOKEN)).status, 401);
+  const path = '/export/CLF-C02';
+  assert.equal((await read(path, author.token)).status, 404);
+  const feed = async () => (await read(path, env.CMS_READ_TOKEN)).json();
+  const initial = await feed();
+  const { question } = initial[0];
+  let item = { id: 'new', revision: 0 };
+  async function act({ token }, action) {
+    const res = await fetch(base + '/api/items', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + token },
+      body: JSON.stringify({
+        id: item.id,
+        revision: item.revision,
+        action,
+        question,
+      }),
+    });
+    assert.equal(res.status, 200);
+    item = (await res.json()).item;
+  }
+  await act(author, 'save');
+  await act(author, 'submit');
+  await act(reviewer, 'approve');
+  assert.equal((await feed()).length, initial.length);
+  await act(publisher, 'publish');
+  const row = (await feed()).find((r) => r.question.id === item.id);
+  assert.equal(row.citationUrl, question.citation.url);
+  assert.equal(row.verificationStatus, 'verified');
+  assert.equal(events.length, 1);
+  const { headers, body } = events[0];
   assert.equal(
-    sent.headers['X-Signature'],
-    createHmac('sha256', 'secret')
-      .update(sent.headers['X-Timestamp'] + '.' + sent.body)
+    headers['x-signature'],
+    createHmac('sha256', env.CMS_WEBHOOK_SECRET)
+      .update(headers['x-timestamp'] + '.' + body)
       .digest('hex'),
   );
-  assert.equal(JSON.parse(sent.body).revision, 2);
 });

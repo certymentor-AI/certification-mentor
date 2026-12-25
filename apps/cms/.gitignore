@@ -1,8 +1,1 @@
 /data/
-/.cache/
-/.strapi/
-/build/
-/public/uploads/*
-!/public/uploads/.gitkeep
-/types/generated/
-/.strapi-updater.json
