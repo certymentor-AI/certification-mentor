@@ -1,4 +1,5 @@
 'use client';
+import { Eye, Plus, X, Send, Save } from 'lucide-react';
 import { useAuth, useDocumentInfo } from '@payloadcms/ui';
 import { useEffect, useRef, useState } from 'react';
 import { assets, slug } from './assets';
@@ -271,6 +272,11 @@ export function Editor() {
       disabled={busy || isLocked}
       onClick={() => send(action)}
     >
+      {action === 'submit' ? (
+        <Send size={16} aria-hidden="true" />
+      ) : action === 'save' ? (
+        <Save size={16} aria-hidden="true" />
+      ) : null}
       {label}
     </button>
   );
@@ -284,7 +290,7 @@ export function Editor() {
         dialog.current?.showModal();
       }}
     >
-      Open preview
+      <Eye size={17} aria-hidden="true" /> Open preview
     </button>
   );
   return (
@@ -418,7 +424,7 @@ export function Editor() {
                           aria-label={'Remove ' + c.id}
                           onClick={() => removeOption(c.id)}
                         >
-                          ×
+                          <X size={17} aria-hidden="true" />
                         </button>
                       )}
                     </div>
@@ -438,7 +444,7 @@ export function Editor() {
                         ])
                       }
                     >
-                      ＋ Add option
+                      <Plus size={17} aria-hidden="true" /> Add option
                     </button>
                   )}
                 </section>

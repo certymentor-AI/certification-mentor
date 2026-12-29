@@ -1,3 +1,4 @@
+import { ArrowRight, Plus } from 'lucide-react';
 import type { PayloadRequest, Where } from 'payload';
 import { Icon } from './Icons';
 export async function Dashboard({
@@ -81,7 +82,7 @@ export async function Dashboard({
                 </small>
                 {doc.text || doc.title}
               </span>
-              <b>→</b>
+              <ArrowRight size={18} aria-hidden="true" />
             </a>
           ))}
         </section>
@@ -102,7 +103,7 @@ export async function Dashboard({
     ['Questions', 'questions', 'Questions'],
     ['Materials', 'study-materials', 'Study materials'],
     ['Pages', 'landing-pages', 'Landing pages'],
-  ];
+  ] as const;
   const totals = await Promise.all(tracks.map(([, s]) => count(s)));
   const recent = await payload.find({
     ...base,
@@ -115,18 +116,17 @@ export async function Dashboard({
     <main className="cm">
       <div className="cm-head">
         <div>
-          <small>CONTENT STUDIO</small>
           <h1>Dashboard</h1>
         </div>
         <div className="cm-tools">
           {(edit || user.role === 'publisher') && (
             <a className="cm-btn" href={url('study-materials') + '/create'}>
-              + New material
+              <Plus size={17} aria-hidden="true" /> New material
             </a>
           )}
           {edit && (
             <a className="cm-btn primary" href={url('questions') + '/create'}>
-              + New question
+              <Plus size={17} aria-hidden="true" /> New question
             </a>
           )}
         </div>
@@ -164,7 +164,7 @@ export async function Dashboard({
                 {label}
                 <small>{detail}</small>
               </span>
-              <b>→</b>
+              <ArrowRight size={18} aria-hidden="true" />
             </a>
           ))}
         </section>

@@ -1,4 +1,14 @@
 'use client';
+import {
+  Bold,
+  Italic,
+  Heading2,
+  List,
+  Code,
+  Link2,
+  Undo2,
+  ImagePlus,
+} from 'lucide-react';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { Markdown } from '@tiptap/markdown';
@@ -67,35 +77,45 @@ export function Lesson({
       {editor && !readonly && (
         <div className="cm-tools">
           <button
+            title="Bold"
             aria-label="Bold"
             onClick={() => editor.chain().focus().toggleBold().run()}
           >
-            <b>B</b>
+            <Bold size={18} aria-hidden="true" />
           </button>
           <button
+            title="Italic"
             aria-label="Italic"
             onClick={() => editor.chain().focus().toggleItalic().run()}
           >
-            <i>I</i>
+            <Italic size={18} aria-hidden="true" />
           </button>
           <button
+            title="Heading"
+            aria-label="Heading"
             onClick={() =>
               editor.chain().focus().toggleHeading({ level: 2 }).run()
             }
           >
-            H2
+            <Heading2 size={18} aria-hidden="true" />
           </button>
           <button
+            title="Bulleted list"
+            aria-label="Bulleted list"
             onClick={() => editor.chain().focus().toggleBulletList().run()}
           >
-            • List
+            <List size={18} aria-hidden="true" />
           </button>
           <button
+            title="Code block"
+            aria-label="Code block"
             onClick={() => editor.chain().focus().toggleCodeBlock().run()}
           >
-            Code
+            <Code size={18} aria-hidden="true" />
           </button>
           <button
+            title="Insert link"
+            aria-label="Insert link"
             onClick={() => {
               const href = window.prompt('HTTPS link');
               if (href?.startsWith('https://'))
@@ -107,13 +127,17 @@ export function Lesson({
                   .run();
             }}
           >
-            Link
+            <Link2 size={18} aria-hidden="true" />
           </button>
-          <button onClick={() => editor.chain().focus().undo().run()}>
-            Undo
+          <button
+            title="Undo"
+            aria-label="Undo"
+            onClick={() => editor.chain().focus().undo().run()}
+          >
+            <Undo2 size={18} aria-hidden="true" />
           </button>
           <label className="cm-upload">
-            + Image
+            <ImagePlus size={18} aria-hidden="true" /> Image
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"

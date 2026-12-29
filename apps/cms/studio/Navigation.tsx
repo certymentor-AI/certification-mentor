@@ -1,4 +1,5 @@
 'use client';
+import { LogOut, Moon, Sun, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { useAuth, useNav, useTheme } from '@payloadcms/ui';
 import { usePathname, useSearchParams } from 'next/navigation';
@@ -23,7 +24,7 @@ const groups = [
     ['Pages', 'Landing pages', 'landing-pages'],
     ['Users', 'Users', 'users'],
   ],
-];
+] as const;
 export function Navigation() {
   const { user } = useAuth();
   const { navOpen, navRef, hydrated, setNavOpen } = useNav();
@@ -59,7 +60,7 @@ export function Navigation() {
             aria-label="Close navigation"
             onClick={() => setNavOpen(false)}
           >
-            ×
+            <X size={20} aria-hidden="true" />
           </button>
           {groups.map((group, index) => (
             <div key={index}>
@@ -102,19 +103,14 @@ export function Navigation() {
               title="Switch theme"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             >
-              {theme === 'dark' ? '☀' : '☾'}
+              {theme === 'dark' ? (
+                <Sun size={19} aria-hidden="true" />
+              ) : (
+                <Moon size={19} aria-hidden="true" />
+              )}
             </button>
             <a href="/admin/logout" aria-label="Sign out" title="Sign out">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                fill="none"
-                strokeWidth="2"
-              >
-                <path d="M10 3H4v18h6m-1-9h12m-5-5 5 5-5 5" />
-              </svg>
+              <LogOut size={18} aria-hidden="true" />
             </a>
           </footer>
         </div>
