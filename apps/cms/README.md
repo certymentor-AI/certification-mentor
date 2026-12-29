@@ -1,6 +1,6 @@
 # CertyMentor CMS
 
-Payload runs separately from the learner frontend on [localhost port 3002](http://127.0.0.1:3002/admin). Its Question Bank collection manages CLF-C02 questions in PostgreSQL. The frontend still uses the offline manifest.
+Payload runs separately from the learner frontend on [localhost port 3002](http://127.0.0.1:3002/admin). It manages the certification catalog, curriculum, study resources, landing pages and question bank in PostgreSQL. The frontend still uses the offline manifest.
 
 ## Local setup
 
@@ -23,6 +23,23 @@ pnpm --filter cms start
 Setup appends missing local values and keeps existing tokens. The seed command validates the checked-in CLF-C02 manifest and imports missing question codes as published. It skips existing codes. It does not transfer Strapi or SQLite user accounts, drafts, revisions or changes made outside the manifest. Back up any separate content before switching.
 
 Use `pnpm --filter cms dev:cms` for development, `pnpm --filter cms typecheck` and `pnpm --filter cms test` for checks. Before deploying beyond localhost, prepare PostgreSQL migrations, email delivery and backups. Email delivery is disabled locally and Payload logs messages to the server console.
+
+## Content model
+
+For an existing Payload installation, stop the CMS and back up PostgreSQL before running the seed command in development. The initial model upgrade links previously unassigned questions and their revisions to CLF-C02. It preserves the published JSON and flags inconsistent task mappings. Rerunning the seed skips existing catalog entries, materials, pages and question codes.
+
+Admins and publishers manage Learning content. Other staff can read these collections. The first release uses the following editing order.
+
+1. Create a certification with a stable slug and unique exam code. Planned tracks appear in the catalog. Available tracks require an internal study path.
+2. Create topics for that certification. Add numbered domains, weights and task statements. A topic can belong to multiple domains within one exam.
+3. Link study materials to topics. The seed references existing offline cheat sheets and diagrams by resource key. Use lesson bodies for Markdown text.
+4. Choose a certification when creating a question. Use a globally unique q-number, domain number, topic name and task code. Filter Question Bank by Needs Mapping Review. Correct flagged tasks before submitting. Until republished, the previous release stays online.
+5. Set whole reward points per question. Zero means disabled. Only publishing changes the live reward. This field configures points, with learner awards and deduplication reserved for the backend.
+6. Edit the home and catalog landing pages, order their certification lists, edit the steps and optional sample, then publish. Page drafts stay private.
+
+Server-only exports require the CMS read token. GET /export/{examCode} returns released question rows with rewardPoints next to question. GET /export/curriculum/{examCode} returns domains, topics and published materials. GET /export/pages/{slug} returns a published landing page with its catalog. The current backend consumes the CLF-C02 question export only. Additional learner routes and rendering remain separate work.
+
+To run the integration test, seed a disposable local database ending in _review, point PAYLOAD_DATABASE_URL there, disable webhooks and run pnpm --filter cms exec payload run test/content-model.ts. The test creates a separate examination and exercises cross-exam checks and reward publication.
 
 ## Review workflow
 

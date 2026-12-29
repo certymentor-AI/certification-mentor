@@ -6,10 +6,7 @@ import {
 } from 'payload';
 import { transition, Problem, roles } from './workflow.js';
 import { notify } from './delivery.js';
-import { getDomains } from './taxonomy.js';
-import manifest from '../frontend/src/data/aws/clf-c02/learning-manifest.json';
-
-const domains = getDomains(manifest.taxonomy);
+import { examField, loadDomain, relations } from './content';
 const signedIn: Access = ({ req }) => Boolean(req.user);
 const text = (name: string): Field => ({
   name,
@@ -43,7 +40,14 @@ export const Questions: CollectionConfig = {
   labels: { singular: 'Question', plural: 'Question Bank' },
   admin: {
     useAsTitle: 'text',
-    defaultColumns: ['code', 'text', 'stage', 'revision'],
+    defaultColumns: [
+      'code',
+      'certification',
+      'text',
+      'stage',
+      'needsMappingReview',
+      'rewardPoints',
+    ],
   },
   access: {
     read: signedIn,
@@ -54,6 +58,34 @@ export const Questions: CollectionConfig = {
   },
   versions: { maxPerDoc: 100 },
   fields: [
+    {
+      ...examField,
+      required: false,
+      admin: { description: 'Required. Cannot be changed after creation.' },
+    },
+    {
+      name: 'rewardPoints',
+      type: 'number',
+      min: 0,
+      defaultValue: 0,
+      admin: {
+        ...sidebar,
+        description:
+          'Points for the first correct answer. Zero disables the reward.',
+      },
+    },
+    {
+      name: 'liveRewardPoints',
+      type: 'number',
+      defaultValue: 0,
+      admin: { hidden: true },
+    },
+    {
+      name: 'needsMappingReview',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: status,
+    },
     {
       name: 'code',
       type: 'text',
@@ -135,7 +167,7 @@ export const Questions: CollectionConfig = {
       },
     ],
     beforeChange: [
-      ({ req, originalDoc: old, data, operation }) => {
+      async ({ req, originalDoc: old, data, operation }) => {
         const creating = operation === 'create';
         const code = creating ? data.code : old.code;
         if (
@@ -144,11 +176,30 @@ export const Questions: CollectionConfig = {
           data.code !== code
         )
           throw new APIError('Use a unique, unchanging q-number.', 400);
+        const certification = relations(data.certification);
+        if (
+          !certification ||
+          (!creating && certification !== relations(old.certification))
+        )
+          throw new APIError('Choose a permanent certification.', 400);
+        const domain = await loadDomain(req, certification, data.domain);
+        const domains = [domain];
+        const needsMappingReview = !domain.taskStatements.some(
+          (task: { id: string }) => task.id === data.taskStatement,
+        );
+        const rewardPoints = data.rewardPoints ?? 0;
+        if (!Number.isSafeInteger(rewardPoints) || rewardPoints < 0)
+          throw new APIError('Use nonnegative whole points.', 400);
         if (req.context.initialImport === true && creating && !req.user) {
+          if (!domain.topics.includes(data.topic))
+            throw new APIError('Unknown topic.', 400);
           const live = question(data);
           return {
             ...data,
             stage: 'published',
+            needsMappingReview,
+            rewardPoints,
+            liveRewardPoints: rewardPoints,
             revision: 1,
             editor: 'manifest',
             changedBy: 'manifest',
@@ -162,6 +213,24 @@ export const Questions: CollectionConfig = {
         const action = restoring ? 'restore' : data.action;
         if (typeof action !== 'string' || (!restoring && action === 'restore'))
           throw new APIError('Invalid action.', 400);
+        if (creating && action !== 'save')
+          throw new APIError('Save a draft first.', 400);
+        if (
+          !creating &&
+          !['save', 'restore'].includes(action) &&
+          (rewardPoints !== old.rewardPoints ||
+            data.domain !== old.domain ||
+            data.taskStatement !== old.taskStatement)
+        )
+          throw new APIError(
+            'Save edits before changing the review stage.',
+            400,
+          );
+        if (
+          needsMappingReview &&
+          ['submit', 'publish', 'approve'].includes(action)
+        )
+          throw new APIError('Resolve the task mapping before review.', 400);
         const user = {
           id: 'user:' + req.user.id,
           name: req.user.email,
@@ -196,6 +265,15 @@ export const Questions: CollectionConfig = {
             ...working,
             code,
             stage: next.stage,
+            certification,
+            needsMappingReview,
+            rewardPoints,
+            liveRewardPoints:
+              action === 'publish'
+                ? rewardPoints
+                : action === 'withdraw'
+                  ? 0
+                  : (old?.liveRewardPoints ?? 0),
             editor: next.editor,
             live: next.live,
             revision: next.revision,

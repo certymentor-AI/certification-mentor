@@ -1,3 +1,4 @@
+import { contentCollections } from './content';
 import { buildConfig, type Access } from 'payload';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { Questions } from './questions';
@@ -75,6 +76,7 @@ export default buildConfig({
         },
       ],
     },
+    ...contentCollections,
     Questions,
   ],
 });

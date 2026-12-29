@@ -1,3 +1,4 @@
+import { seedContent } from './seed-content';
 import { getPayload } from 'payload';
 import config from './payload.config';
 import manifest from '../frontend/src/data/aws/clf-c02/learning-manifest.json';
@@ -6,6 +7,7 @@ import { getDomains } from './taxonomy.js';
 
 const payload = await getPayload({ config });
 try {
+  const certification = await seedContent(payload);
   const { docs } = await payload.find({
     collection: 'questions',
     pagination: false,
@@ -19,7 +21,7 @@ try {
     await payload.create({
       collection: 'questions',
       context: { initialImport: true },
-      data: { code: id, ...data },
+      data: { certification, code: id, ...data },
     });
     count++;
   }
