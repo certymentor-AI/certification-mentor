@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import {
   APIError,
   type Access,
@@ -11,7 +12,7 @@ const signedIn: Access = ({ req }) => Boolean(req.user);
 const text = (name: string): Field => ({
   name,
   type: 'textarea',
-  required: true,
+  required: name === 'text',
 });
 const sidebar = { position: 'sidebar' as const };
 const status = { ...sidebar, readOnly: true };
@@ -39,6 +40,9 @@ export const Questions: CollectionConfig = {
   slug: 'questions',
   labels: { singular: 'Question', plural: 'Question Bank' },
   admin: {
+    components: {
+      views: { edit: { default: { Component: './studio/Editor#Editor' } } },
+    },
     useAsTitle: 'text',
     defaultColumns: [
       'code',
@@ -61,7 +65,7 @@ export const Questions: CollectionConfig = {
     {
       ...examField,
       required: false,
-      admin: { description: 'Required. Cannot be changed after creation.' },
+      admin: { description: 'Choose before submitting for review.' },
     },
     {
       name: 'rewardPoints',
@@ -90,6 +94,7 @@ export const Questions: CollectionConfig = {
       name: 'code',
       type: 'text',
       unique: true,
+      defaultValue: () => 'q' + randomInt(1000000000, 9999999999),
       required: true,
       admin: {
         description:
@@ -97,20 +102,20 @@ export const Questions: CollectionConfig = {
       },
     },
     text('text'),
-    { name: 'domain', type: 'number', required: true },
-    { name: 'topic', type: 'text', required: true },
-    { name: 'taskStatement', type: 'text', required: true },
+    { name: 'domain', type: 'number', required: false },
+    { name: 'topic', type: 'text', required: false },
+    { name: 'taskStatement', type: 'text', required: false },
     text('concept'),
     {
       name: 'difficulty',
       type: 'select',
       options: ['easy', 'medium', 'hard'],
-      required: true,
+      required: false,
     },
     {
       name: 'options',
       type: 'json',
-      required: true,
+      required: false,
       admin: {
         description: 'List of choices, each with an id (A to H) and text.',
       },
@@ -120,7 +125,7 @@ export const Questions: CollectionConfig = {
       type: 'select',
       hasMany: true,
       options: 'ABCDEFGH'.split(''),
-      required: true,
+      required: false,
     },
     {
       name: 'explanation',
@@ -135,7 +140,7 @@ export const Questions: CollectionConfig = {
       name: 'citation',
       type: 'group',
       fields: [
-        { name: 'url', type: 'text', required: true },
+        { name: 'url', type: 'text', required: false },
         { name: 'excerpt', type: 'textarea' },
       ],
     },
@@ -178,20 +183,30 @@ export const Questions: CollectionConfig = {
           throw new APIError('Use a unique, unchanging q-number.', 400);
         const certification = relations(data.certification);
         if (
-          !certification ||
-          (!creating && certification !== relations(old.certification))
+          !creating &&
+          old.live &&
+          certification !== relations(old.certification)
         )
-          throw new APIError('Choose a permanent certification.', 400);
-        const domain = await loadDomain(req, certification, data.domain);
-        const domains = [domain];
-        const needsMappingReview = !domain.taskStatements.some(
-          (task: { id: string }) => task.id === data.taskStatement,
+          throw new APIError(
+            'Withdraw the published question before changing its certification.',
+            400,
+          );
+        const domain =
+          certification && data.domain
+            ? await loadDomain(req, certification, data.domain)
+            : null;
+        const domains = domain ? [domain] : [];
+        const needsMappingReview = Boolean(
+          domain &&
+          !domain.taskStatements.some(
+            (task: { id: string }) => task.id === data.taskStatement,
+          ),
         );
         const rewardPoints = data.rewardPoints ?? 0;
         if (!Number.isSafeInteger(rewardPoints) || rewardPoints < 0)
           throw new APIError('Use nonnegative whole points.', 400);
         if (req.context.initialImport === true && creating && !req.user) {
-          if (!domain.topics.includes(data.topic))
+          if (!domain?.topics.includes(data.topic))
             throw new APIError('Unknown topic.', 400);
           const live = question(data);
           return {
@@ -213,12 +228,18 @@ export const Questions: CollectionConfig = {
         const action = restoring ? 'restore' : data.action;
         if (typeof action !== 'string' || (!restoring && action === 'restore'))
           throw new APIError('Invalid action.', 400);
+        if (['submit', 'approve', 'publish'].includes(action) && !domain)
+          throw new APIError(
+            'Choose a certification and domain before review.',
+            400,
+          );
         if (creating && action !== 'save')
           throw new APIError('Save a draft first.', 400);
         if (
           !creating &&
           !['save', 'restore'].includes(action) &&
-          (rewardPoints !== old.rewardPoints ||
+          (certification !== relations(old.certification) ||
+            rewardPoints !== old.rewardPoints ||
             data.domain !== old.domain ||
             data.taskStatement !== old.taskStatement)
         )

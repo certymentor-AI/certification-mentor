@@ -111,3 +111,35 @@ test('export uses a separate bearer credential and webhook signs the exact paylo
   );
   assert.equal(JSON.parse(sent.body).revision, 2);
 });
+
+test('a prompt alone saves as a draft but cannot enter review', () => {
+  const old = { id: 'q999', revision: 0, stage: 'draft', published: null };
+  const next = transition(
+    author,
+    old,
+    { action: 'save', revision: 0, question: { text: 'New prompt' } },
+    [],
+  );
+  assert.equal(next.working.text, 'New prompt');
+  assert.equal(next.live, null);
+  assert.throws(
+    () =>
+      transition(
+        author,
+        { ...old, ...next, question: next.working },
+        { action: 'submit', revision: 1 },
+        [],
+      ),
+    { status: 400 },
+  );
+  assert.throws(
+    () =>
+      transition(
+        author,
+        old,
+        { action: 'save', revision: 0, question: { text: '  ' } },
+        [],
+      ),
+    { status: 400 },
+  );
+});

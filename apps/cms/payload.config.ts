@@ -39,8 +39,15 @@ export default buildConfig({
   }),
   admin: {
     user: 'users',
+    components: {
+      Nav: './studio/Navigation#Navigation',
+      views: { dashboard: { Component: './studio/Dashboard#Dashboard' } },
+    },
+    importMap: {
+      baseDir: process.cwd(),
+      importMapFile: process.cwd() + '/app/admin/importMap.js',
+    },
     meta: { titleSuffix: ' | CertyMentor' },
-    importMap: { importMapFile: process.cwd() + '/app/admin/importMap.js' },
   },
   typescript: { autoGenerate: false },
   graphQL: { disable: true },
@@ -75,6 +82,21 @@ export default buildConfig({
           defaultValue: 'author',
         },
       ],
+    },
+    {
+      slug: 'media',
+      upload: {
+        staticDir: 'data/media',
+        mimeTypes: ['image/png', 'image/jpeg', 'image/webp'],
+      },
+      access: {
+        read: ({ req }) => Boolean(req.user),
+        create: ({ req }) =>
+          ['admin', 'author', 'publisher'].includes(req.user?.role),
+        update: admin,
+        delete: () => false,
+      },
+      fields: [{ name: 'alt', type: 'text', required: true }],
     },
     ...contentCollections,
     Questions,

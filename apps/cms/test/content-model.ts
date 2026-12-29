@@ -37,6 +37,23 @@ try {
       overrideAccess: false,
       depth: 0,
     });
+  const draft = await create('questions', {
+    text: 'A prompt without a domain',
+    action: 'save',
+  });
+  assert.ok(/^q[0-9]+$/.test(draft.code));
+  assert.equal(draft.stage, 'draft');
+  assert.equal(draft.live, null);
+  await assert.rejects(
+    payload.update({
+      collection: 'questions',
+      id: draft.id,
+      user: admin,
+      overrideAccess: false,
+      data: { ...draft, action: 'submit' },
+    }),
+    /before review/,
+  );
   const { id: certification } = await create('certifications', {
     title: 'Test exam',
     provider: 'Example',
@@ -68,6 +85,36 @@ try {
     /same certification/,
   );
   await create('domains', { ...domain, certification });
+  let article = await create('study-materials', {
+    title: 'New lesson',
+    certification,
+    kind: 'lesson',
+    topics: [topic],
+    body: 'First version',
+  });
+  const key = article.resourceKey;
+  assert.match(key, /^new-lesson-/);
+  const editArticle = async (action: string, user = admin, patch = {}) => {
+    article = await payload.update({
+      collection: 'study-materials',
+      id: article.id,
+      data: { ...article, ...patch, action },
+      user,
+      overrideAccess: false,
+      depth: 0,
+    });
+  };
+  await editArticle('submit');
+  await assert.rejects(editArticle('approve'), /appropriate role/);
+  await editArticle('approve', reviewer);
+  await editArticle('publish');
+  await editArticle('save', admin, { title: 'Changed', body: 'New draft' });
+  assert.equal(article.release.body, 'First version');
+  assert.equal(article.resourceKey, key);
+  await editArticle('submit');
+  await editArticle('approve', reviewer);
+  await editArticle('publish');
+  assert.equal(article.release.body, 'New draft');
   const { id: ignored, ...source } = manifest.practiceQuestions[0];
   const question = {
     ...source,

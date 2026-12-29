@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+import { assets, slug as makeSlug } from './studio/assets';
 import {
   APIError,
   type Access,
@@ -233,7 +235,18 @@ const materials = base(
       options: ['cheat-sheet', 'diagram', 'lesson'],
       required: true,
     },
-    field('resourceKey'),
+    {
+      name: 'resourceKey',
+      type: 'text',
+      required: true,
+      admin: { hidden: true },
+    },
+    { name: 'revision', type: 'number', defaultValue: 1 },
+    { name: 'stage', type: 'text' },
+    { name: 'action', type: 'text' },
+    { name: 'note', type: 'textarea' },
+    { name: 'editor', type: 'text' },
+    { name: 'release', type: 'json', admin: { hidden: true } },
     { name: 'description', type: 'textarea' },
     {
       name: 'body',
@@ -253,25 +266,127 @@ const materials = base(
   ],
   ['title', 'kind', 'certification', 'visibility'],
 );
+materials.admin!.components = {
+  views: { edit: { default: { Component: './studio/Editor#Editor' } } },
+};
+materials.access!.create = ({ req }) =>
+  ['admin', 'author', 'publisher'].includes(req.user?.role);
+materials.access!.update = read;
+function materialSnapshot(doc: Record<string, any>) {
+  const { title, kind, body, description, resourceKey, topics } = doc;
+  return {
+    title,
+    kind,
+    body,
+    description,
+    resourceKey,
+    topics: topics.map(relations),
+  };
+}
 materials.hooks = {
+  beforeOperation: [
+    ({ operation, req }) => {
+      if (operation === 'restoreVersion') req.context.restoring = true;
+    },
+  ],
+  beforeValidate: [
+    ({ operation, data, originalDoc }) => {
+      if (!data) return data;
+      if (operation === 'update') data.resourceKey = originalDoc?.resourceKey;
+      else if (data.kind === 'lesson')
+        data.resourceKey =
+          makeSlug(data.title ?? '') + '-' + randomUUID().slice(0, 8);
+      return data;
+    },
+  ],
   beforeChange: [
-    async ({ data, req, originalDoc }) => {
+    async ({ data, originalDoc: old, operation, req }) => {
+      const create = operation === 'create';
+      const exam = relations(data.certification);
+      const key = exam + ':' + data.kind + ':' + data.resourceKey;
+      if (!create && key !== old.key)
+        throw new APIError(
+          'A material cannot change certification or resource.',
+          400,
+        );
       await checkTopics(req, data);
-      const id =
-        relations(data.certification) +
-        ':' +
-        data.kind +
-        ':' +
-        data.resourceKey;
-      if (originalDoc?.id && id !== originalDoc.key)
-        throw new APIError('Material identity is permanent.', 400);
       if (
-        data.kind === 'lesson' &&
-        data.visibility === 'published' &&
-        !data.body?.trim()
+        data.kind !== 'lesson' &&
+        !assets[data.kind as keyof typeof assets]?.some(
+          (a) => a.value === data.resourceKey,
+        )
       )
-        throw new APIError('Add the lesson text before publishing.', 400);
-      return { ...data, key: id };
+        throw new APIError('Choose an existing resource.', 400);
+      if (create && !req.user && req.context.initialImport)
+        return {
+          ...data,
+          key,
+          stage: 'published',
+          revision: 1,
+          release: materialSnapshot(data),
+        };
+      const role = req.user?.role;
+      const author = ['admin', 'author', 'publisher'].includes(role);
+      const reviewer = ['admin', 'reviewer'].includes(role);
+      const publisher = ['admin', 'publisher'].includes(role);
+      const action = req.context.restoring ? 'save' : data.action || 'save';
+      const stage = create ? 'draft' : old.stage || old.visibility;
+      if (!create && !req.context.restoring && data.revision !== old.revision)
+        throw new APIError('Refresh to load the latest revision.', 409);
+      const allowed =
+        (action === 'save' &&
+          author &&
+          ['draft', 'published'].includes(stage)) ||
+        (!create &&
+          ((action === 'submit' && author && stage === 'draft') ||
+            (action === 'approve' &&
+              reviewer &&
+              stage === 'review' &&
+              old.editor !== String(req.user?.id)) ||
+            (action === 'return' &&
+              reviewer &&
+              ['approved', 'review'].includes(stage) &&
+              data.note?.trim()) ||
+            (action === 'publish' && publisher && stage === 'approved') ||
+            (action === 'withdraw' && publisher && stage === 'published')));
+      if (!allowed)
+        throw new APIError(
+          'This action requires the appropriate role and review stage.',
+          403,
+        );
+      const working =
+        action === 'save' ? materialSnapshot(data) : materialSnapshot(old);
+      if (
+        action === 'submit' &&
+        working.kind === 'lesson' &&
+        !working.body?.trim()
+      )
+        throw new APIError('Write the lesson before submitting.', 400);
+      const next: Record<string, string> = {
+        save: 'draft',
+        submit: 'review',
+        approve: 'approved',
+        return: 'draft',
+        publish: 'published',
+        withdraw: 'draft',
+      };
+      const prior = create
+        ? null
+        : (old.release ??
+          (old.visibility === 'published' ? materialSnapshot(old) : null));
+      const release =
+        action === 'publish' ? working : action === 'withdraw' ? null : prior;
+      return {
+        ...data,
+        ...working,
+        key,
+        stage: next[action],
+        revision: create ? 1 : old.revision + 1,
+        editor: action === 'save' ? String(req.user?.id) : old.editor,
+        action: 'save',
+        visibility: release ? 'published' : 'draft',
+        release,
+      };
     },
   ],
 };

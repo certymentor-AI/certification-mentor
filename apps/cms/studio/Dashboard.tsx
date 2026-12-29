@@ -1,0 +1,192 @@
+import type { PayloadRequest, Where } from 'payload';
+import { Icon } from './Icons';
+export async function Dashboard({
+  initPageResult: { req },
+  searchParams,
+}: {
+  initPageResult: { req: PayloadRequest };
+  searchParams: Record<string, string>;
+}) {
+  const { payload, user } = req;
+  if (!user) return null;
+  const base = { req, overrideAccess: false, depth: 0 };
+  const count = async (collection: string, where?: Where) =>
+    (await payload.count({ ...base, collection, where })).totalDocs;
+  const url = (slug: string) => '/admin/collections/' + slug;
+  const pending = { stage: { in: ['review', 'approved'] } };
+  const mismatch = { needsMappingReview: { equals: true } };
+  const [flagged, inReview, materialReview] = await Promise.all([
+    count('questions', mismatch),
+    count('questions', pending),
+    count('study-materials', pending),
+  ]);
+  if (searchParams.queue) {
+    const filter =
+      searchParams.filter === 'materials'
+        ? 'materials'
+        : searchParams.filter === 'questions'
+          ? 'questions'
+          : 'mapping';
+    const collection = filter === 'materials' ? 'study-materials' : 'questions';
+    const result = await payload.find({
+      ...base,
+      collection,
+      where: filter === 'mapping' ? mismatch : pending,
+      page: Math.max(1, Number.parseInt(searchParams.p) || 1),
+      limit: 15,
+      sort: '-updatedAt',
+    });
+    const link = '/admin?queue=1&filter=' + filter;
+    return (
+      <main className="cm">
+        <div className="cm-head">
+          <h1>Review queue</h1>
+          <a href="/admin">Back to dashboard</a>
+        </div>
+        <div className="cm-tools">
+          {[
+            ['mapping', 'Mapping issues', flagged],
+            ['questions', 'Questions', inReview],
+            ['materials', 'Study materials', materialReview],
+          ].map(([id, label, n]) => (
+            <a
+              className={'cm-btn ' + (filter === id ? 'primary' : '')}
+              key={id}
+              href={'/admin?queue=1&filter=' + id}
+            >
+              {label} · {n}
+            </a>
+          ))}
+        </div>
+        <section className="cm-panel">
+          {!result.docs.length && <p>No items waiting here.</p>}
+          {result.docs.map((doc) => (
+            <a
+              className="cm-item"
+              key={doc.id}
+              href={url(collection) + '/' + doc.id}
+            >
+              <Icon
+                name={collection === 'questions' ? 'Questions' : 'Materials'}
+              />
+              <span>
+                <small>
+                  {doc.code}{' '}
+                  {filter === 'mapping'
+                    ? ' · Domain ' +
+                      doc.domain +
+                      ' · Check task ' +
+                      doc.taskStatement
+                    : doc.stage}
+                </small>
+                {doc.text || doc.title}
+              </span>
+              <b>→</b>
+            </a>
+          ))}
+        </section>
+        <div className="cm-tools">
+          {result.hasPrevPage && (
+            <a href={link + '&p=' + result.prevPage}>Previous</a>
+          )}
+          Page {result.page} of {result.totalPages}
+          {result.hasNextPage && (
+            <a href={link + '&p=' + result.nextPage}>Next</a>
+          )}
+        </div>
+      </main>
+    );
+  }
+  const tracks = [
+    ['Certifications', 'certifications', 'Certifications'],
+    ['Questions', 'questions', 'Questions'],
+    ['Materials', 'study-materials', 'Study materials'],
+    ['Pages', 'landing-pages', 'Landing pages'],
+  ];
+  const totals = await Promise.all(tracks.map(([, s]) => count(s)));
+  const recent = await payload.find({
+    ...base,
+    collection: 'study-materials',
+    limit: 3,
+    sort: '-updatedAt',
+  });
+  const edit = ['admin', 'author'].includes(user.role);
+  return (
+    <main className="cm">
+      <div className="cm-head">
+        <div>
+          <small>CONTENT STUDIO</small>
+          <h1>Dashboard</h1>
+        </div>
+        <div className="cm-tools">
+          {(edit || user.role === 'publisher') && (
+            <a className="cm-btn" href={url('study-materials') + '/create'}>
+              + New material
+            </a>
+          )}
+          {edit && (
+            <a className="cm-btn primary" href={url('questions') + '/create'}>
+              + New question
+            </a>
+          )}
+        </div>
+      </div>
+      <div className="cm-stats">
+        {tracks.map(([name, s, label], i) => (
+          <a key={s} className="cm-panel" href={url(s)}>
+            <Icon name={name} />
+            <strong>{totals[i]}</strong>
+            <span>{label}</span>
+          </a>
+        ))}
+      </div>
+      <div className="cm-layout">
+        <section className="cm-panel">
+          <h2>Review queue</h2>
+          {[
+            [
+              flagged,
+              'Mapping issues',
+              'Check task and domain matches',
+              'mapping',
+            ],
+            [inReview, 'Questions', 'Review or publish questions', 'questions'],
+            [
+              materialReview,
+              'Study materials',
+              'Review or publish resources',
+              'materials',
+            ],
+          ].map(([n, label, detail, f]) => (
+            <a key={f} className="cm-item" href={'/admin?queue=1&filter=' + f}>
+              <strong>{n}</strong>
+              <span>
+                {label}
+                <small>{detail}</small>
+              </span>
+              <b>→</b>
+            </a>
+          ))}
+        </section>
+        <section className="cm-panel">
+          <h2>Recent materials</h2>
+          {recent.docs.map((d) => (
+            <a
+              className="cm-item"
+              key={d.id}
+              href={url('study-materials') + '/' + d.id}
+            >
+              <Icon name="Materials" />
+              <span>
+                {d.title}
+                <small>
+                  {d.kind} · {d.stage || d.visibility}
+                </small>
+              </span>
+            </a>
+          ))}
+        </section>
+      </div>
+    </main>
+  );
+}

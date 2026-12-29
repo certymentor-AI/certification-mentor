@@ -124,6 +124,26 @@ const stages = {
   publish: 'published',
 };
 
+// A draft can start with just the prompt. If a topic is supplied it must still belong to the selected domain.
+function draft(q, id, domains) {
+  const prompt = text(q?.text);
+  if (q.topic)
+    requireValue(
+      domains.find((d) => d.number === q.domain)?.topics.includes(q.topic),
+      'Select a topic within the exam domain.',
+    );
+  if (q.options != null)
+    requireValue(
+      Array.isArray(q.options) &&
+        q.options.length <= 8 &&
+        q.options.every(
+          (o) => typeof o?.text === 'string' && /^[A-H]$/.test(o.id),
+        ),
+      'Invalid draft options.',
+    );
+  return { ...q, id, text: prompt };
+}
+
 function transition(
   user,
   old,
@@ -143,8 +163,10 @@ function transition(
   note = text(note, action === 'return');
   const next =
     action === 'save' || action === 'restore'
-      ? validate(question, id, old.question, domains)
-      : old.question;
+      ? draft(question, id, domains)
+      : ['submit', 'approve', 'publish'].includes(action)
+        ? validate(old.question, id, undefined, domains)
+        : old.question;
   const stage =
     action === 'withdraw'
       ? old.stage === 'published'

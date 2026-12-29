@@ -28,12 +28,12 @@ Use `pnpm --filter cms dev:cms` for development, `pnpm --filter cms typecheck` a
 
 For an existing Payload installation, stop the CMS and back up PostgreSQL before running the seed command in development. The initial model upgrade links previously unassigned questions and their revisions to CLF-C02. It preserves the published JSON and flags inconsistent task mappings. Rerunning the seed skips existing catalog entries, materials, pages and question codes.
 
-Admins and publishers manage Learning content. Other staff can read these collections. The first release uses the following editing order.
+Admins and publishers manage the catalog, curriculum and website. Authors can create questions and study materials. Reviewers assess submitted revisions. The first release uses the following editing order.
 
 1. Create a certification with a stable slug and unique exam code. Planned tracks appear in the catalog. Available tracks require an internal study path.
 2. Create topics for that certification. Add numbered domains, weights and task statements. A topic can belong to multiple domains within one exam.
 3. Link study materials to topics. The seed references existing offline cheat sheets and diagrams by resource key. Use lesson bodies for Markdown text.
-4. Choose a certification when creating a question. Use a globally unique q-number, domain number, topic name and task code. Filter Question Bank by Needs Mapping Review. Correct flagged tasks before submitting. Until republished, the previous release stays online.
+4. Start with a prompt and save it at any point. The studio assigns an ID. Select the certification, domain, topic and task before review. Find mapping issues in the review queue. Correct flagged tasks before submitting. Until republished, the previous release stays online.
 5. Set whole reward points per question. Zero means disabled. Only publishing changes the live reward. This field configures points, with learner awards and deduplication reserved for the backend.
 6. Edit the home and catalog landing pages, order their certification lists, edit the steps and optional sample, then publish. Page drafts stay private.
 
@@ -43,12 +43,12 @@ To run the integration test, seed a disposable local database ending in _review,
 
 ## Review workflow
 
-Register the first administrator on localhost. Under Users create a separate reviewer. Only admins can manage staff accounts. Go to Question Bank and choose an Action in the sidebar before saving.
+Register the first administrator on localhost. Under Users create a separate reviewer. Only admins can manage staff accounts. Open the dashboard for live counts, recent study materials and the review queue. Use the theme switch in the navigation footer to change appearance.
 
-1. An author chooses **save** to create a draft. Use a unique code like q491. Options are JSON objects with id and text inside an array. Set the answer selection and explanations, and provide an HTTPS citation.
-2. After saving content, choose **submit** separately. Only the save action edits question text.
-3. A reviewer chooses **approve** or **return** with a note. Even an administrator cannot approve their own edits.
-4. A publisher chooses **publish** or **withdraw**. The latest published copy stays online during review.
+1. **New question** opens a prompt and editable choices. Mark one or several correct answers. Choose **Save draft** or Ctrl/Cmd+S. Before review, complete the curriculum, choices, explanation and HTTPS source. Use **Open preview** to try the question.
+2. **New material** supports an article with rich text, links, local images and Markdown storage. Pick the certification and at least one topic. Articles receive a permanent identifier automatically. For an existing diagram or cheat sheet, select its name instead of entering the filename. Edit the existing record to change a resource already linked to that exam.
+3. **Send to review** saves any edits and submits the saved revision. A separate reviewer can approve or return with a note. The publisher releases the reviewed version or withdraws it. A previous release stays online until publication or withdrawal.
+4. Use **History** to inspect previous revisions. Images are private to signed-in CMS staff. Back up apps/cms/data/media alongside PostgreSQL. Learner-side article and media rendering remain a separate integration.
 
 Payload keeps up to 100 versions per question. Restoring a version from the draft or published stage creates a draft that must pass review again. Questions cannot be deleted through the API.
 

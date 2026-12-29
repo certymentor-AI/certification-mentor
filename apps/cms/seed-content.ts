@@ -19,7 +19,11 @@ export async function seedContent(payload: Payload) {
       draft: true,
     });
     if (docs[0]) return Number(docs[0].id);
-    const created = await payload.create({ collection, data });
+    const created = await payload.create({
+      collection,
+      data,
+      context: { initialImport: true },
+    });
     return Number(created.id);
   }
   const exams = new Map<string, number>();
@@ -161,10 +165,10 @@ export async function seedContent(payload: Payload) {
   await payload.db.drizzle.transaction(async (tx) => {
     await tx.execute(sql`UPDATE questions SET certification_id=${certification},
  needs_mapping_review=concat(domain,':',task_statement) NOT IN (${pairs})
- WHERE certification_id IS NULL`);
+ WHERE certification_id IS NULL AND editor='manifest'`);
     await tx.execute(sql`UPDATE _questions_v SET version_certification_id=${certification},
  version_needs_mapping_review=concat(version_domain,':',version_task_statement) NOT IN (${pairs})
- WHERE version_certification_id IS NULL`);
+ WHERE version_certification_id IS NULL AND version_editor='manifest'`);
   });
   return certification;
 }

@@ -38,7 +38,17 @@ export async function GET(
       kind: true,
       body: true,
       resourceKey: true,
+      release: true,
     },
   });
-  return Response.json({ exam, domains, materials }, { headers });
+  return Response.json(
+    {
+      exam,
+      domains,
+      materials: materials.map(({ release, ...doc }) =>
+        release ? { id: doc.id, ...(release as object) } : doc,
+      ),
+    },
+    { headers },
+  );
 }
