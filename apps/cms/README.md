@@ -43,7 +43,7 @@ To run the integration test, seed a disposable local database ending in _review,
 
 ## Review workflow
 
-Register the first administrator on localhost. Under Users create a separate reviewer. Only admins can manage staff accounts. Open the dashboard for live counts, recent study materials and the review queue. Open Settings in the navigation footer to choose Light, Charcoal, or Blue Glow.
+Register the first administrator on localhost. Under Users create a separate reviewer. Only admins can manage staff accounts. Open the dashboard for live counts, recent study materials and the review queue. Choose Classic 3D or Modern Outline in Settings. Use the sun or moon button in the navigation footer to switch between light and dark mode with either theme.
 
 1. **New question** opens a prompt and editable choices. Mark one or several correct answers. Choose **Save draft** or Ctrl/Cmd+S. Before review, complete the curriculum, choices, explanation and HTTPS source. Use **Open preview** to try the question.
 2. **New material** supports an article with rich text, links, local images and Markdown storage. Pick the certification and at least one topic. Articles receive a permanent identifier automatically. For an existing diagram or cheat sheet, select its name instead of entering the filename. Edit the existing record to change a resource already linked to that exam.

@@ -42,7 +42,7 @@ html[data-theme='dark'] {
   --theme-elevation-150: #343537;
   --theme-elevation-200: #444746;
 }
-html[data-theme='dark'][data-studio-blue-glow] {
+html[data-theme='dark'][data-studio-classic] {
   --cm-ink: #f1f5fe;
   --cm-sub: #adb8ca;
   --cm-line: #313d50;
@@ -61,12 +61,12 @@ html[data-theme='dark'][data-studio-blue-glow] {
   --theme-elevation-150: #222c3b;
   --theme-elevation-200: #313d50;
 }
-[data-theme='dark'][data-studio-blue-glow] .template-default {
+[data-theme='dark'][data-studio-classic] .template-default {
   background:
     radial-gradient(ellipse 36% 34% at 97% 104%, #153985 0%, transparent 92%) fixed,
     var(--cm-bg);
 }
-[data-theme='dark'][data-studio-blue-glow] .cm-nav.nav {
+[data-theme='dark'][data-studio-classic] .cm-nav.nav {
   background:
     radial-gradient(ellipse 150% 38% at 10% 106%, #163b85, transparent), #111722;
   border-right-color: var(--cm-line);
@@ -157,14 +157,19 @@ html[data-theme='dark'][data-studio-blue-glow] {
   display: flex;
   align-items: center;
   padding-top: 12px;
-  gap: 6px;
+  gap: 3px;
 }
 .cm-links footer a:first-child {
   margin-right: auto;
   text-transform: capitalize;
+  gap: 7px;
   padding: 3px;
 }
+.cm-links footer a:last-child {
+  padding: 7px;
+}
 .cm-links footer span {
+  flex: none;
   width: 32px;
   height: 32px;
   color: var(--cm-on-primary);
@@ -198,6 +203,38 @@ html[data-theme='dark'][data-studio-blue-glow] {
   display: block;
   flex: none;
   stroke-width: 1.8;
+}
+.cm .cm-icon.cm-icon-3d,
+.cm-nav .cm-icon.cm-icon-3d,
+[data-studio-classic] .cm .cm-icon.cm-icon-outline,
+[data-studio-classic] .cm-nav .cm-icon.cm-icon-outline {
+  display: none;
+}
+[data-studio-classic] .cm .cm-icon.cm-icon-3d,
+[data-studio-classic] .cm-nav .cm-icon.cm-icon-3d {
+  display: block;
+  width: 24px;
+  height: auto;
+  filter: drop-shadow(0 2px 1px #10173921);
+}
+[data-studio-classic] .cm .cm-stats .cm-icon.cm-icon-3d {
+  width: 38px;
+}
+[data-studio-classic] :is(.cm, .cm-nav) :is(.cm-icon-Reviews, .cm-icon-Materials) {
+  --cm-icon-depth: #a4551b;
+  --cm-icon-face: #cf7729;
+}
+[data-studio-classic] :is(.cm, .cm-nav) :is(.cm-icon-Certifications, .cm-icon-Media) {
+  --cm-icon-depth: #5534ad;
+  --cm-icon-face: #8760dd;
+}
+[data-studio-classic] :is(.cm, .cm-nav) :is(.cm-icon-Topics, .cm-icon-Pages) {
+  --cm-icon-depth: #08725e;
+  --cm-icon-face: #15977c;
+}
+[data-studio-classic] :is(.cm, .cm-nav) .cm-icon-Users {
+  --cm-icon-depth: #3f536e;
+  --cm-icon-face: #627c98;
 }
 .cm-links footer button,
 .cm-option button {

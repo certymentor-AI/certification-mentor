@@ -1,39 +1,36 @@
 'use client';
 
-import { useTheme } from '@payloadcms/ui';
 import { Settings } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 const themes = [
-  { id: 'light', label: 'Light' },
-  { id: 'charcoal', label: 'Charcoal' },
-  { id: 'blue-glow', label: 'Blue Glow' },
+  { id: 'classic', label: 'Classic 3D' },
+  { id: 'modern', label: 'Modern Outline' },
 ] as const;
 
 type StudioTheme = (typeof themes)[number]['id'];
 
-const glowCookie = 'certymentor-studio-blue-glow';
+const classicThemeCookie = 'certymentor-studio-blue-glow';
 
 export function AppearanceSettings() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const { theme, setTheme } = useTheme();
-  const [blueGlow, setBlueGlow] = useState(false);
-  const selected =
-    theme === 'light' ? 'light' : blueGlow ? 'blue-glow' : 'charcoal';
+  const [selected, setSelected] = useState<StudioTheme>('modern');
 
   useEffect(() => {
-    const glow = document.cookie.split('; ').includes(glowCookie + '=1');
-    document.documentElement.toggleAttribute('data-studio-blue-glow', glow);
-    setBlueGlow(glow);
+    const classic = document.cookie
+      .split('; ')
+      .includes(classicThemeCookie + '=1');
+    document.documentElement.toggleAttribute('data-studio-classic', classic);
+    setSelected(classic ? 'classic' : 'modern');
   }, []);
 
   function selectTheme(next: StudioTheme) {
-    const glow = next === 'blue-glow';
-    const preference = glow ? '=1; Max-Age=31536000' : '=; Max-Age=0';
-    document.cookie = glowCookie + preference + '; Path=/admin; SameSite=Lax';
-    document.documentElement.toggleAttribute('data-studio-blue-glow', glow);
-    setBlueGlow(glow);
-    setTheme(next === 'light' ? 'light' : 'dark');
+    const classic = next === 'classic';
+    const preference = classic ? '=1; Max-Age=31536000' : '=; Max-Age=0';
+    document.cookie =
+      classicThemeCookie + preference + '; Path=/admin; SameSite=Lax';
+    document.documentElement.toggleAttribute('data-studio-classic', classic);
+    setSelected(next);
   }
 
   return (
