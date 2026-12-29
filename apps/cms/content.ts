@@ -1,3 +1,4 @@
+import { approvalFields, checkApproval } from './safeguards';
 import { randomUUID } from 'node:crypto';
 import { assets, slug as makeSlug } from './studio/assets';
 import {
@@ -8,9 +9,9 @@ import {
   type PayloadRequest,
 } from 'payload';
 
-const read: Access = ({ req }) => Boolean(req.user);
-const manage: Access = ({ req }) =>
-  ['admin', 'publisher'].includes(req.user?.role);
+const read: Access = ({ req }) =>
+  Boolean(req.user && req.user.role !== 'support');
+const manage: Access = ({ req }) => req.user?.role === 'admin';
 const relations = (value: any) =>
   typeof value === 'object' ? value?.id : value;
 export const examField = {
@@ -241,6 +242,8 @@ const materials = base(
       required: true,
       admin: { hidden: true },
     },
+    ...approvalFields,
+    { name: 'lastAction', type: 'text', admin: { hidden: true } },
     { name: 'revision', type: 'number', defaultValue: 1 },
     { name: 'stage', type: 'text' },
     { name: 'action', type: 'text' },
@@ -270,7 +273,7 @@ materials.admin!.components = {
   views: { edit: { default: { Component: './studio/Editor#Editor' } } },
 };
 materials.access!.create = ({ req }) =>
-  ['admin', 'author', 'publisher'].includes(req.user?.role);
+  ['admin', 'author'].includes(req.user?.role);
 materials.access!.update = read;
 function materialSnapshot(doc: Record<string, any>) {
   const { title, kind, body, description, resourceKey, topics } = doc;
@@ -326,13 +329,14 @@ materials.hooks = {
           release: materialSnapshot(data),
         };
       const role = req.user?.role;
-      const author = ['admin', 'author', 'publisher'].includes(role);
+      const author = ['admin', 'author'].includes(role);
       const reviewer = ['admin', 'reviewer'].includes(role);
       const publisher = ['admin', 'publisher'].includes(role);
       const action = req.context.restoring ? 'save' : data.action || 'save';
       const stage = create ? 'draft' : old.stage || old.visibility;
       if (!create && !req.context.restoring && data.revision !== old.revision)
         throw new APIError('Refresh to load the latest revision.', 409);
+      const controls = await checkApproval(req, old, action, data.note);
       const allowed =
         (action === 'save' &&
           author &&
@@ -342,11 +346,14 @@ materials.hooks = {
             (action === 'approve' &&
               reviewer &&
               stage === 'review' &&
-              old.editor !== String(req.user?.id)) ||
+              (old.editor !== String(req.user?.id) || controls.soloPolicyId)) ||
             (action === 'return' &&
               reviewer &&
               ['approved', 'review'].includes(stage) &&
               data.note?.trim()) ||
+            (action === 'clearHold' &&
+              role === 'admin' &&
+              stage === 'approved') ||
             (action === 'publish' && publisher && stage === 'approved') ||
             (action === 'withdraw' && publisher && stage === 'published')));
       if (!allowed)
@@ -367,6 +374,7 @@ materials.hooks = {
         submit: 'review',
         approve: 'approved',
         return: 'draft',
+        clearHold: 'approved',
         publish: 'published',
         withdraw: 'draft',
       };
@@ -380,6 +388,8 @@ materials.hooks = {
         ...data,
         ...working,
         key,
+        ...controls,
+        lastAction: action,
         stage: next[action],
         revision: create ? 1 : old.revision + 1,
         editor: action === 'save' ? String(req.user?.id) : old.editor,

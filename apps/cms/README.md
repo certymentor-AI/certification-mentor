@@ -24,6 +24,16 @@ Setup appends missing local values and keeps existing tokens. The seed command v
 
 Use `pnpm --filter cms dev:cms` for development, `pnpm --filter cms typecheck` and `pnpm --filter cms test` for checks. Before deploying beyond localhost, prepare PostgreSQL migrations, email delivery and backups. Email delivery is disabled locally and Payload logs messages to the server console.
 
+## Launch safeguards
+
+The Editor role retains the database value `author`. Support staff cannot read editorial collections. Existing publishers may release cleared questions and lessons. Admins manage staff and inspect the append-only Audit log. Staff deletion and self-demotion are blocked.
+
+Question and material approvals start on hold, including older approvals. An admin enters an editorial note and chooses **Lift hold** to authorize a separate **Publish** action. Editing or returning the revision resets clearance. Previous live snapshots remain available.
+
+Solo approval defaults to off. The sole administrator can create an Approval policy with a reason, expiry within 30 days and a fresh authenticator code. Configure a dedicated random Base32 secret (at least 32 characters) in the authenticator and the CMS secret store as `CMS_SOLO_TOTP_SECRET`. Never commit this value. A policy with Enable unchecked disables the exception. Adding a staff member invalidates solo approval. Expired exceptions require returning pending work for independent review. This second factor protects enabling the exception only.
+
+Before upgrading, take a PostgreSQL custom-format backup and restore it to an isolated database ending in `_review`. With webhooks disabled, run `pnpm --filter cms exec payload run test/safeguards.ts` on a disposable copy with one administrator. It creates another staff account. Run the content-model integration test separately. After schema upgrade verify question counts, held approvals and export equality.
+
 ## CLF-C02 curriculum review
 
 After seeding, run `pnpm --filter cms exec payload run review-clf-c02.ts` to restore missing task 2.2 in existing installations and submit the 36 original assignments for independent review. The command uses a single transaction and skips previously edited questions. It preserves published questions and rewards. The proposed revision of q276 includes an answer correction. Check q464's retrieval assumptions before approval.

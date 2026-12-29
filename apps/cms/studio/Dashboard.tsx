@@ -1,5 +1,6 @@
 import { ArrowRight, Plus } from 'lucide-react';
 import type { PayloadRequest, Where } from 'payload';
+import { soloPolicy } from '../safeguards';
 import { Icon } from './Icons';
 export async function Dashboard({
   initPageResult: { req },
@@ -10,6 +11,14 @@ export async function Dashboard({
 }) {
   const { payload, user } = req;
   if (!user) return null;
+  if (user.role === 'support')
+    return (
+      <main className="cm">
+        <h1>Support</h1>
+        <p>Content editing and review are restricted to editorial staff.</p>
+      </main>
+    );
+  const solo = await soloPolicy(req);
   const base = { req, overrideAccess: false, depth: 0 };
   const count = async (collection: string, where?: Where) =>
     (await payload.count({ ...base, collection, where })).totalDocs;
@@ -82,6 +91,9 @@ export async function Dashboard({
                       doc.taskStatement
                     : ' · ' + doc.stage}
                   {filter === 'questions' && ' · Task ' + doc.taskStatement}
+                  {doc.stage === 'approved' &&
+                    !doc.releaseCleared &&
+                    ' · On hold'}
                 </small>
                 {doc.text || doc.title}
                 {filter === 'questions' && doc.note && (
@@ -125,7 +137,7 @@ export async function Dashboard({
           <h1>Dashboard</h1>
         </div>
         <div className="cm-tools">
-          {(edit || user.role === 'publisher') && (
+          {edit && (
             <a className="cm-btn" href={url('study-materials') + '/create'}>
               <Plus size={17} aria-hidden="true" /> New material
             </a>
@@ -137,6 +149,11 @@ export async function Dashboard({
           )}
         </div>
       </div>
+      {solo && (
+        <p className="cm-warning">
+          Solo approval enabled until {new Date(solo.expiresAt).toISOString()}
+        </p>
+      )}
       <div className="cm-stats">
         {tracks.map(([name, s, label], i) => (
           <a key={s} className="cm-panel" href={url(s)}>

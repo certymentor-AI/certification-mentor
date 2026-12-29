@@ -1,3 +1,4 @@
+import { approvalFields, checkApproval } from './safeguards';
 import { randomInt } from 'node:crypto';
 import {
   APIError,
@@ -8,7 +9,8 @@ import {
 import { transition, Problem, roles } from './workflow.js';
 import { notify } from './delivery.js';
 import { examField, loadDomain, relations } from './content';
-const signedIn: Access = ({ req }) => Boolean(req.user);
+const signedIn: Access = ({ req }) =>
+  Boolean(req.user && req.user.role !== 'support');
 const text = (name: string): Field => ({
   name,
   type: 'textarea',
@@ -62,6 +64,7 @@ export const Questions: CollectionConfig = {
   },
   versions: { maxPerDoc: 100 },
   fields: [
+    ...approvalFields,
     {
       ...examField,
       required: false,
@@ -252,6 +255,7 @@ export const Questions: CollectionConfig = {
           ['submit', 'publish', 'approve'].includes(action)
         )
           throw new APIError('Resolve the task mapping before review.', 400);
+        const controls = await checkApproval(req, old, action, data.note);
         const user = {
           id: 'user:' + req.user.id,
           name: req.user.email,
@@ -279,11 +283,13 @@ export const Questions: CollectionConfig = {
               note: data.note ?? '',
             },
             domains,
+            action === 'approve' && Boolean(controls.soloPolicyId),
           );
           const { id, ...working } = next.working;
           return {
             ...data,
             ...working,
+            ...controls,
             code,
             stage: next.stage,
             certification,

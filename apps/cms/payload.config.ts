@@ -1,5 +1,11 @@
+import { auditEvents, policies, audited } from './safeguards';
 import { contentCollections } from './content';
-import { buildConfig, type Access } from 'payload';
+import {
+  APIError,
+  buildConfig,
+  type Access,
+  type CollectionConfig,
+} from 'payload';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { Questions } from './questions';
 
@@ -31,6 +37,75 @@ if (process.env.CMS_WEBHOOK_URL) {
   )
     throw Error('Set a distinct webhook secret.');
 }
+const staffCollections: CollectionConfig[] = [
+  policies,
+  {
+    slug: 'users',
+    auth: true,
+    admin: { useAsTitle: 'email' },
+    access: {
+      create: admin,
+      delete: () => false,
+      read: ({ req }) =>
+        req.user?.role === 'admin' ||
+        (req.user ? { id: { equals: req.user.id } } : false),
+      update: admin,
+    },
+    hooks: {
+      beforeChange: [
+        ({ req, operation, data, originalDoc }) => {
+          if (
+            operation === 'update' &&
+            originalDoc.role === 'admin' &&
+            data.role !== 'admin' &&
+            originalDoc.id === req.user?.id
+          )
+            throw new APIError(
+              'An administrator cannot demote their own account.',
+              403,
+            );
+          if (operation === 'update' && data.role !== originalDoc.role)
+            data.sessions = [];
+          // Payload's first-user registration is the only anonymous create allowed.
+          if (operation === 'create' && !req.user) data.role = 'admin';
+          return data;
+        },
+      ],
+    },
+    fields: [
+      {
+        name: 'role',
+        type: 'select',
+        options: [
+          { value: 'author', label: 'Editor' },
+          'reviewer',
+          'support',
+          'publisher',
+          'admin',
+        ],
+        required: true,
+        defaultValue: 'author',
+      },
+    ],
+  },
+  {
+    slug: 'media',
+    upload: {
+      staticDir: 'data/media',
+      mimeTypes: ['image/png', 'image/jpeg', 'image/webp'],
+    },
+    access: {
+      read: ({ req }) => Boolean(req.user && req.user.role !== 'support'),
+      create: ({ req }) => ['admin', 'author'].includes(req.user?.role),
+      update: admin,
+      delete: () => false,
+    },
+    fields: [{ name: 'alt', type: 'text', required: true }],
+  },
+  ...contentCollections,
+  Questions,
+];
+
 export default buildConfig({
   secret,
   db: postgresAdapter({
@@ -51,54 +126,5 @@ export default buildConfig({
   },
   typescript: { autoGenerate: false },
   graphQL: { disable: true },
-  collections: [
-    {
-      slug: 'users',
-      auth: true,
-      admin: { useAsTitle: 'email' },
-      access: {
-        create: admin,
-        delete: admin,
-        read: ({ req }) =>
-          req.user?.role === 'admin' ||
-          (req.user ? { id: { equals: req.user.id } } : false),
-        update: admin,
-      },
-      hooks: {
-        beforeChange: [
-          ({ req, operation, data }) => {
-            // Payload's first-user registration is the only anonymous create allowed.
-            if (operation === 'create' && !req.user) data.role = 'admin';
-            return data;
-          },
-        ],
-      },
-      fields: [
-        {
-          name: 'role',
-          type: 'select',
-          options: ['author', 'reviewer', 'publisher', 'admin'],
-          required: true,
-          defaultValue: 'author',
-        },
-      ],
-    },
-    {
-      slug: 'media',
-      upload: {
-        staticDir: 'data/media',
-        mimeTypes: ['image/png', 'image/jpeg', 'image/webp'],
-      },
-      access: {
-        read: ({ req }) => Boolean(req.user),
-        create: ({ req }) =>
-          ['admin', 'author', 'publisher'].includes(req.user?.role),
-        update: admin,
-        delete: () => false,
-      },
-      fields: [{ name: 'alt', type: 'text', required: true }],
-    },
-    ...contentCollections,
-    Questions,
-  ],
+  collections: [auditEvents, ...staffCollections.map(audited)],
 });

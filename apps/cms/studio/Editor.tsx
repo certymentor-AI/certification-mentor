@@ -109,11 +109,15 @@ export function Editor() {
   const compareRelease =
     question && ['review', 'approved'].includes(stage) && doc.live;
   const role = user?.role;
-  const write = [
-    'admin',
-    'author',
-    ...(!question ? ['publisher'] : []),
-  ].includes(role);
+  const write = ['admin', 'author'].includes(role);
+  const [solo, setSolo] = useState(false);
+  useEffect(() => {
+    if (role !== 'admin') return;
+    fetch('/api/approval-policies/status', { cache: 'no-store' })
+      .then(async (response) => (response.ok ? response.json() : null))
+      .then((policy) => setSolo(Boolean(policy?.expiresAt)))
+      .catch(() => setSolo(false));
+  }, [role]);
   const review = ['admin', 'reviewer'].includes(role);
   const publish = ['admin', 'publisher'].includes(role);
   const editable = write && ['draft', 'published'].includes(stage) && !isLocked;
@@ -173,6 +177,17 @@ export function Editor() {
     setMessage('');
     let current = target;
     try {
+      if (action === 'clearHold' || (action === 'approve' && own)) {
+        if (!form.note.trim()) throw Error('Enter a reason in Editorial note.');
+        if (
+          !confirm(
+            action === 'clearHold'
+              ? 'Lift the publication hold on this revision? Publishing is a separate action.'
+              : 'Approve your own revision? This exception will be audited.',
+          )
+        )
+          return;
+      }
       let values = { ...form };
       if (question) {
         if (!values.text.trim())
@@ -324,9 +339,14 @@ export function Editor() {
             button('Return for edits', 'return')}
           {review &&
             stage === 'review' &&
-            !own &&
-            button('Approve', 'approve', true)}
+            (!own || solo) &&
+            button(own ? 'Self-approve' : 'Approve', 'approve', true)}
+          {role === 'admin' &&
+            stage === 'approved' &&
+            !doc.releaseCleared &&
+            button('Lift hold', 'clearHold')}
           {publish &&
+            doc.releaseCleared &&
             stage === 'approved' &&
             button('Publish', 'publish', true)}
           {publish && (question ? doc.live : stage === 'published') && (
@@ -353,7 +373,18 @@ export function Editor() {
       {isLocked && (
         <p className="cm-error">Another editor is working on this item.</p>
       )}
-      {stage === 'review' && own && (
+      {stage === 'approved' && !doc.releaseCleared && (
+        <p className="cm-warning">
+          Publication on hold. An administrator must enter a reason and lift the
+          hold before publishing.
+        </p>
+      )}
+      {solo && (
+        <p className="cm-warning">
+          Solo approval enabled. Self-approval requires an editorial note.
+        </p>
+      )}
+      {stage === 'review' && own && !solo && (
         <p className="cm-warning">
           Waiting for a different reviewer to approve this revision.
         </p>

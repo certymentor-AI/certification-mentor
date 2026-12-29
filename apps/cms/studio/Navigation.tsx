@@ -24,6 +24,8 @@ const groups = [
   [
     ['Pages', 'Landing pages', 'landing-pages'],
     ['Users', 'Users', 'users'],
+    ['Policies', 'Approval policies', 'approval-policies'],
+    ['Audit', 'Audit log', 'audit-events'],
   ],
 ] as const;
 export function Navigation() {
@@ -73,7 +75,13 @@ export function Navigation() {
                 </small>
               )}
               {group.map(([name, label, slug]) => {
-                if (name === 'Users' && user?.role !== 'admin') return null;
+                if (
+                  ['Users', 'Policies', 'Audit'].includes(name) &&
+                  user?.role !== 'admin'
+                )
+                  return null;
+                if (user?.role === 'support' && name !== 'Overview')
+                  return null;
                 const href =
                   slug && !slug.startsWith('?')
                     ? '/admin/collections/' + slug
@@ -99,7 +107,7 @@ export function Navigation() {
           <footer>
             <a href="/admin/account" aria-label="My account">
               <span>{user?.email?.[0]?.toUpperCase()}</span>
-              {user?.role}
+              {user?.role === 'author' ? 'Editor' : user?.role}
             </a>
             <AppearanceSettings />
             <button

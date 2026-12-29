@@ -105,14 +105,21 @@ try {
     });
   };
   await editArticle('submit');
-  await assert.rejects(editArticle('approve'), /appropriate role/);
+  await assert.rejects(
+    editArticle('approve'),
+    /appropriate role|different person/,
+  );
   await editArticle('approve', reviewer);
+  await assert.rejects(editArticle('publish'), /on hold/);
+  await editArticle('clearHold', admin, { note: 'Test release' });
   await editArticle('publish');
   await editArticle('save', admin, { title: 'Changed', body: 'New draft' });
   assert.equal(article.release.body, 'First version');
   assert.equal(article.resourceKey, key);
   await editArticle('submit');
   await editArticle('approve', reviewer);
+  await assert.rejects(editArticle('publish'), /on hold/);
+  await editArticle('clearHold', admin, { note: 'Test release' });
   await editArticle('publish');
   assert.equal(article.release.body, 'New draft');
   const { id: ignored, ...source } = manifest.practiceQuestions[0];
@@ -152,6 +159,11 @@ try {
     update('publish', admin, { rewardPoints: 99 }),
     /Save edits/,
   );
+  await assert.rejects(
+    update('publish', admin, { releaseCleared: true }),
+    /on hold/,
+  );
+  await update('clearHold', admin, { note: 'Test release' });
   await update('publish');
   assert.equal(doc.liveRewardPoints, 15);
   await update('save', admin, { rewardPoints: 25, liveRewardPoints: 100 });

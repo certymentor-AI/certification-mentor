@@ -103,6 +103,7 @@ const roles = {
   submit: 'author',
   approve: 'reviewer',
   return: 'reviewer',
+  clearHold: 'admin',
   publish: 'publisher',
   withdraw: 'publisher',
 };
@@ -112,6 +113,7 @@ const transitions = {
   submit: ['draft'],
   approve: ['review'],
   return: ['review', 'approved'],
+  clearHold: ['approved'],
   publish: ['approved'],
   withdraw: ['published', 'draft', 'review', 'approved'],
 };
@@ -121,6 +123,7 @@ const stages = {
   submit: 'review',
   approve: 'approved',
   return: 'draft',
+  clearHold: 'approved',
   publish: 'published',
 };
 
@@ -149,6 +152,7 @@ function transition(
   old,
   { action, revision, question, note = '' },
   domains,
+  soloApproved = false,
 ) {
   const id = old.id;
   if (!Object.hasOwn(roles, action) || !user.roles.includes(roles[action]))
@@ -157,6 +161,7 @@ function transition(
     throw new Problem(409, 'Question changed. Reload before continuing.');
   if (
     action === 'approve' &&
+    !soloApproved &&
     (old.editor === user.id || old.editor === user.name)
   )
     throw new Problem(403, 'A different person must review.');
