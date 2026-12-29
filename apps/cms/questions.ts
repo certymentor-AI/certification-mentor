@@ -1,3 +1,4 @@
+import { staff } from './staff';
 import { approvalFields, checkApproval } from './safeguards';
 import { randomInt } from 'node:crypto';
 import {
@@ -9,8 +10,7 @@ import {
 import { transition, Problem, roles } from './workflow.js';
 import { notify } from './delivery.js';
 import { examField, loadDomain, relations } from './content';
-const signedIn: Access = ({ req }) =>
-  Boolean(req.user && req.user.role !== 'support');
+const signedIn: Access = staff;
 const text = (name: string): Field => ({
   name,
   type: 'textarea',
@@ -260,7 +260,11 @@ export const Questions: CollectionConfig = {
           id: 'user:' + req.user.id,
           name: req.user.email,
           roles:
-            req.user.role === 'admin' ? Object.values(roles) : [req.user.role],
+            req.user.role === 'admin'
+              ? Object.values(roles)
+              : req.user.role === 'author'
+                ? ['author', 'reviewer']
+                : [],
         };
         const previous = creating
           ? { id: code, stage: 'draft', revision: 0, published: null }

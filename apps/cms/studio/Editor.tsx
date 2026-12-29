@@ -118,8 +118,8 @@ export function Editor() {
       .then((policy) => setSolo(Boolean(policy?.expiresAt)))
       .catch(() => setSolo(false));
   }, [role]);
-  const review = ['admin', 'reviewer'].includes(role);
-  const publish = ['admin', 'publisher'].includes(role);
+  const review = ['admin', 'author'].includes(role);
+  const publish = ['admin'].includes(role);
   const editable = write && ['draft', 'published'].includes(stage) && !isLocked;
   const own = doc.editor === (question ? 'user:' : '') + user?.id;
   const url = '/admin/collections/' + collectionSlug;

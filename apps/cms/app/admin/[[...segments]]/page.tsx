@@ -1,3 +1,4 @@
+import StaffLogin from '../../../studio/StaffLogin';
 import config from '@payload-config';
 import { RootPage, generatePageMetadata } from '@payloadcms/next/views';
 import { importMap } from '../importMap';
@@ -7,6 +8,7 @@ type Args = {
 };
 export const generateMetadata = ({ params, searchParams }: Args) =>
   generatePageMetadata({ config, params, searchParams });
-export default function Page({ params, searchParams }: Args) {
+export default async function Page({ params, searchParams }: Args) {
+  if ((await params).segments?.join('/') === 'login') return <StaffLogin />;
   return RootPage({ config, params, searchParams, importMap });
 }

@@ -1,3 +1,4 @@
+import { factors, staff, verifyStaff } from './staff';
 import { auditEvents, policies, audited } from './safeguards';
 import { contentCollections } from './content';
 import {
@@ -41,7 +42,7 @@ const staffCollections: CollectionConfig[] = [
   policies,
   {
     slug: 'users',
-    auth: true,
+    auth: { useSessions: true },
     admin: { useAsTitle: 'email' },
     access: {
       create: admin,
@@ -52,19 +53,36 @@ const staffCollections: CollectionConfig[] = [
       update: admin,
     },
     hooks: {
+      beforeLogin: [
+        async ({ req, user }) => {
+          if (!user.active || !['admin', 'author'].includes(user.role))
+            throw new APIError('Inactive account.', 403);
+          await verifyStaff(
+            req,
+            String(user.id),
+            String(req.data?.otp ?? ''),
+            true,
+          );
+          return user;
+        },
+      ],
       beforeChange: [
         ({ req, operation, data, originalDoc }) => {
           if (
             operation === 'update' &&
             originalDoc.role === 'admin' &&
-            data.role !== 'admin' &&
+            (data.role !== 'admin' || data.active === false) &&
             originalDoc.id === req.user?.id
           )
             throw new APIError(
               'An administrator cannot demote their own account.',
               403,
             );
-          if (operation === 'update' && data.role !== originalDoc.role)
+          if (
+            operation === 'update' &&
+            (data.role !== originalDoc.role ||
+              data.active !== originalDoc.active)
+          )
             data.sessions = [];
           // Payload's first-user registration is the only anonymous create allowed.
           if (operation === 'create' && !req.user) data.role = 'admin';
@@ -74,14 +92,17 @@ const staffCollections: CollectionConfig[] = [
     },
     fields: [
       {
+        name: 'active',
+        type: 'checkbox',
+        defaultValue: true,
+        required: true,
+      },
+      {
         name: 'role',
         type: 'select',
         options: [
           { value: 'author', label: 'Editor' },
-          'reviewer',
-          'support',
-          'publisher',
-          'admin',
+          { value: 'admin', label: 'Admin' },
         ],
         required: true,
         defaultValue: 'author',
@@ -95,7 +116,7 @@ const staffCollections: CollectionConfig[] = [
       mimeTypes: ['image/png', 'image/jpeg', 'image/webp'],
     },
     access: {
-      read: ({ req }) => Boolean(req.user && req.user.role !== 'support'),
+      read: staff,
       create: ({ req }) => ['admin', 'author'].includes(req.user?.role),
       update: admin,
       delete: () => false,
@@ -126,5 +147,5 @@ export default buildConfig({
   },
   typescript: { autoGenerate: false },
   graphQL: { disable: true },
-  collections: [auditEvents, ...staffCollections.map(audited)],
+  collections: [factors, auditEvents, ...staffCollections.map(audited)],
 });

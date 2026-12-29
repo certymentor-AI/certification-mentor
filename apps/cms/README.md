@@ -26,13 +26,13 @@ Use `pnpm --filter cms dev:cms` for development, `pnpm --filter cms typecheck` a
 
 ## Launch safeguards
 
-The Editor role retains the database value `author`. Support staff cannot read editorial collections. Existing publishers may release cleared questions and lessons. Admins manage staff and inspect the append-only Audit log. Staff deletion and self-demotion are blocked.
+Admins manage staff, catalog settings, solo approval, audits and publishing. Editors (stored as `author`) write questions and materials, draft landing pages, upload media and review another writer’s work. Staff deletion and self-demotion are blocked. See [Staff recovery and local backup drills](ops/README.md).
 
 Question and material approvals start on hold, including older approvals. An admin enters an editorial note and chooses **Lift hold** to authorize a separate **Publish** action. Editing or returning the revision resets clearance. Previous live snapshots remain available.
 
-Solo approval defaults to off. The sole administrator can create an Approval policy with a reason, expiry within 30 days and a fresh authenticator code. Configure a dedicated random Base32 secret (at least 32 characters) in the authenticator and the CMS secret store as `CMS_SOLO_TOTP_SECRET`. Never commit this value. A policy with Enable unchecked disables the exception. Adding a staff member invalidates solo approval. Expired exceptions require returning pending work for independent review. This second factor protects enabling the exception only.
+Solo approval defaults to off. The sole administrator can create an Approval policy with a reason, expiry within 30 days and a fresh authenticator code. Use a new code from the same staff authenticator. Recovery codes cannot authorize this exception. Activating a second staff account or resetting the administrator’s MFA disables it. Expired exceptions require independent review.
 
-Before upgrading, take a PostgreSQL custom-format backup and restore it to an isolated database ending in `_review`. With webhooks disabled, run `pnpm --filter cms exec payload run test/safeguards.ts` on a disposable copy with one administrator. It creates another staff account. Run the content-model integration test separately. After schema upgrade verify question counts, held approvals and export equality.
+Before upgrading, take a PostgreSQL custom-format backup and restore it to an isolated database ending in `_review`. With webhooks disabled, run `pnpm --filter cms exec payload run test/safeguards.ts` on a disposable copy with one administrator and no enrolled factors. It creates another staff account. Run the content-model integration test separately. After schema upgrade verify question counts, held approvals and export equality.
 
 ## CLF-C02 curriculum review
 
@@ -59,7 +59,7 @@ To run the integration test, seed a disposable local database ending in _review,
 
 ## Review workflow
 
-Register the first administrator on localhost. Under Users create a separate reviewer. Only admins can manage staff accounts. Open the dashboard for live counts, recent study materials and the review queue. Choose Classic 3D or Modern Outline in Settings. Use the sun or moon button in the navigation footer to switch between light and dark mode with either theme.
+Register the first administrator on localhost. Under Users create an Editor. Only admins can manage staff accounts. Open the dashboard for live counts, recent study materials and the review queue. Choose Classic 3D or Modern Outline in Settings. Use the sun or moon button in the navigation footer to switch between light and dark mode with either theme.
 
 1. **New question** opens a prompt and editable choices. Mark one or several correct answers. Choose **Save draft** or Ctrl/Cmd+S. Before review, complete the curriculum, choices, explanation and HTTPS source. Use **Open preview** to try the question.
 2. **New material** supports an article with rich text, links, local images and Markdown storage. Pick the certification and at least one topic. Articles receive a permanent identifier automatically. For an existing diagram or cheat sheet, select its name instead of entering the filename. Edit the existing record to change a resource already linked to that exam.

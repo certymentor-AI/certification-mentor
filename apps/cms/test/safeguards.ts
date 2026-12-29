@@ -11,12 +11,25 @@ assert.ok(
 );
 const payload = await getPayload({ config });
 const secret = new Secret({ size: 20 });
-process.env.CMS_SOLO_TOTP_SECRET = secret.base32;
+import { encrypt, key } from '../ops/keys.mjs';
 try {
   const { docs } = await payload.find({ collection: 'users', limit: 2 });
   assert.equal(docs.length, 1, 'Use a disposable copy with one admin.');
   const admin = { ...docs[0], collection: 'users' };
   assert.equal(docs[0].role, 'admin');
+  await payload.create({
+    collection: 'staff-factors',
+    data: {
+      staff: String(admin.id),
+      sealed: encrypt(
+        Buffer.from(secret.base32),
+        key('mfa'),
+        'staff:' + admin.id,
+      ).toString('base64'),
+      lastStep: -1,
+      recovery: [],
+    },
+  });
   const support = { ...admin, role: 'support' };
   const args = { user: admin, overrideAccess: false, depth: 0 };
   const createPolicy = (enabled: boolean, verificationCode = '') =>
@@ -98,7 +111,7 @@ try {
     data: {
       email: randomUUID() + '@example.invalid',
       password: randomBytes(24).toString('hex'),
-      role: 'support',
+      role: 'author',
     },
   });
   await assert.rejects(step('publish'), /expired/);

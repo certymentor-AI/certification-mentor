@@ -1,3 +1,4 @@
+import { staff } from './staff';
 import { approvalFields, checkApproval } from './safeguards';
 import { randomUUID } from 'node:crypto';
 import { assets, slug as makeSlug } from './studio/assets';
@@ -9,8 +10,7 @@ import {
   type PayloadRequest,
 } from 'payload';
 
-const read: Access = ({ req }) =>
-  Boolean(req.user && req.user.role !== 'support');
+const read: Access = staff;
 const manage: Access = ({ req }) => req.user?.role === 'admin';
 const relations = (value: any) =>
   typeof value === 'object' ? value?.id : value;
@@ -330,8 +330,8 @@ materials.hooks = {
         };
       const role = req.user?.role;
       const author = ['admin', 'author'].includes(role);
-      const reviewer = ['admin', 'reviewer'].includes(role);
-      const publisher = ['admin', 'publisher'].includes(role);
+      const reviewer = ['admin', 'author'].includes(role);
+      const publisher = ['admin'].includes(role);
       const action = req.context.restoring ? 'save' : data.action || 'save';
       const stage = create ? 'draft' : old.stage || old.visibility;
       if (!create && !req.context.restoring && data.revision !== old.revision)
@@ -452,10 +452,20 @@ const pages = base(
   ],
   ['title', 'slug', 'layout', '_status'],
 );
+pages.access!.update = pages.access!.create = ({ req, data }) =>
+  req.user?.role === 'admin' ||
+  (staff({ req }) &&
+    (!data ||
+      (data._status === 'draft' && String(req.query.draft) === 'true')));
 pages.versions = { maxPerDoc: 50, drafts: true };
 pages.hooks = {
   beforeChange: [
-    ({ data }) => {
+    ({ req, data }) => {
+      if (
+        req.user?.role !== 'admin' &&
+        (data._status !== 'draft' || String(req.query.draft) !== 'true')
+      )
+        throw new APIError('Only administrators can publish pages.', 403);
       const choices = data.sample?.choices ?? [];
       if (
         data._status === 'published' &&

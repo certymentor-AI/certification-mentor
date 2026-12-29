@@ -24,7 +24,7 @@ const admin = {
 const reviewer = {
   ...admin,
   id: 500002,
-  role: 'reviewer',
+  role: 'author',
   email: 'reviewer@example.invalid',
 };
 const uid = randomUUID();

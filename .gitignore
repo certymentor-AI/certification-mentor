@@ -41,3 +41,8 @@ apps/frontend/src/features/bomma/assets/originals/
 .env.development.local
 .env.test.local
 .env.production.local
+
+*.key
+*.enc
+*.dump
+*.eml

@@ -4,7 +4,7 @@ import {
   type PayloadRequest,
   type Field,
 } from 'payload';
-import { TOTP } from 'otpauth';
+import { verifyStaff } from './staff';
 
 const admin = ({ req }: { req: PayloadRequest }) => req.user?.role === 'admin';
 const deny = () => false;
@@ -38,12 +38,17 @@ export const auditEvents: CollectionConfig = {
 };
 
 async function staffCount(req: PayloadRequest) {
-  return (await req.payload.count({ collection: 'users', req })).totalDocs;
+  return (
+    await req.payload.count({
+      collection: 'users',
+      where: { active: { equals: true } },
+      req,
+    })
+  ).totalDocs;
 }
 
 export async function soloPolicy(req: PayloadRequest) {
-  if (!admin({ req }) || (process.env.CMS_SOLO_TOTP_SECRET?.length ?? 0) < 32)
-    return null;
+  if (!admin({ req })) return null;
   const {
     docs: [latest],
   } = await req.payload.find({
@@ -134,23 +139,9 @@ export const policies: CollectionConfig = {
           expiry > now + 30 * 86400000
         )
           throw new APIError('Choose an expiry within the next 30 days.', 400);
-        const secret = process.env.CMS_SOLO_TOTP_SECRET;
-        if (!secret || secret.length < 32 || (await staffCount(req)) !== 1)
-          throw new APIError(
-            'Requires one staff account and an enrolled authenticator.',
-            403,
-          );
-        const token = data.verificationCode;
-        if (
-          typeof token !== 'string' ||
-          !/^\d{6}$/.test(token) ||
-          new TOTP({ secret }).validate({
-            token,
-            timestamp: now,
-            window: 0,
-          }) !== 0
-        )
-          throw new APIError('Fresh authenticator code required.', 403);
+        if ((await staffCount(req)) !== 1)
+          throw new APIError('Requires one active staff account.', 403);
+        await verifyStaff(req, actor, String(data.verificationCode ?? ''));
         return {
           enabled: true,
           actor,
@@ -254,7 +245,8 @@ export function audited(collection: CollectionConfig): CollectionConfig {
           });
           if (
             slug === 'users' &&
-            operation === 'create' &&
+            (operation === 'create' || !previousDoc?.active) &&
+            doc.active &&
             req.user &&
             (await staffCount(req)) > 1
           ) {
@@ -263,7 +255,7 @@ export function audited(collection: CollectionConfig): CollectionConfig {
               req,
               data: {
                 enabled: false,
-                reason: 'Additional staff account created',
+                reason: 'Additional staff account activated',
               },
             });
           }
