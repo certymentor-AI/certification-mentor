@@ -106,6 +106,8 @@ export function Editor() {
     return () => window.removeEventListener('beforeunload', warn);
   }, [dirty]);
   const stage = doc.stage || doc.visibility || 'draft';
+  const compareRelease =
+    question && ['review', 'approved'].includes(stage) && doc.live;
   const role = user?.role;
   const write = [
     'admin',
@@ -356,6 +358,24 @@ export function Editor() {
           Waiting for a different reviewer to approve this revision.
         </p>
       )}
+      {compareRelease && (
+        <section className="cm-panel cm-stack">
+          <a href="/admin?queue=1&filter=questions">Question review queue</a>
+          <p>
+            Published · {doc.live.taskStatement} · {doc.live.topic}
+          </p>
+          <p>
+            Proposed · {doc.taskStatement} · {doc.topic}
+          </p>
+          {doc.live.answer.join(', ') !== doc.answer.join(', ') && (
+            <p>
+              Answer change · {doc.live.answer.join(', ')} to{' '}
+              {doc.answer.join(', ')}
+            </p>
+          )}
+          {doc.note && <p>{doc.note}</p>}
+        </section>
+      )}
       {doc.needsMappingReview && doc.taskStatement && (
         <p className="cm-warning">
           Task {doc.taskStatement} does not match this domain. Verify the
@@ -586,7 +606,7 @@ export function Editor() {
             )}
           </fieldset>
           <section className="cm-panel cm-stack">
-            {doc.note && <p>Previous note · {doc.note}</p>}
+            {!compareRelease && doc.note && <p>Previous note · {doc.note}</p>}
             <label>
               Editorial note
               <textarea

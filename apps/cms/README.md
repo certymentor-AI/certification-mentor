@@ -24,6 +24,12 @@ Setup appends missing local values and keeps existing tokens. The seed command v
 
 Use `pnpm --filter cms dev:cms` for development, `pnpm --filter cms typecheck` and `pnpm --filter cms test` for checks. Before deploying beyond localhost, prepare PostgreSQL migrations, email delivery and backups. Email delivery is disabled locally and Payload logs messages to the server console.
 
+## CLF-C02 curriculum review
+
+After seeding, run `pnpm --filter cms exec payload run review-clf-c02.ts` to restore missing task 2.2 in existing installations and submit the 36 original assignments for independent review. The command uses a single transaction and skips previously edited questions. It preserves published questions and rewards. The proposed revision of q276 includes an answer correction. Check q464's retrieval assumptions before approval.
+
+Open **Review queue → Questions**. Compare the proposed task and topic with the published version, check the answer and source, then approve or return with a note. Publishers release approved revisions.
+
 ## Content model
 
 For an existing Payload installation, stop the CMS and back up PostgreSQL before running the seed command in development. The initial model upgrade links previously unassigned questions and their revisions to CLF-C02. It preserves the published JSON and flags inconsistent task mappings. Rerunning the seed skips existing catalog entries, materials, pages and question codes.

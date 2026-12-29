@@ -15,7 +15,7 @@ test('all manifest questions can be edited, invalid answers and unsafe citations
   assert.ok(items.length);
   for (const { working } of items)
     assert.equal(
-      validate(working, working.id, working, domains).id,
+      validate(working, working.id, undefined, domains).id,
       working.id,
     );
   for (const patch of [

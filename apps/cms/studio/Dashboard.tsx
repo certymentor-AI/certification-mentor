@@ -22,12 +22,14 @@ export async function Dashboard({
     count('study-materials', pending),
   ]);
   if (searchParams.queue) {
-    const filter =
-      searchParams.filter === 'materials'
-        ? 'materials'
-        : searchParams.filter === 'questions'
-          ? 'questions'
-          : 'mapping';
+    const requested = searchParams.filter;
+    const filter = ['mapping', 'questions', 'materials'].includes(requested)
+      ? requested
+      : flagged
+        ? 'mapping'
+        : materialReview && !inReview
+          ? 'materials'
+          : 'questions';
     const collection = filter === 'materials' ? 'study-materials' : 'questions';
     const result = await payload.find({
       ...base,
@@ -78,9 +80,13 @@ export async function Dashboard({
                       doc.domain +
                       ' · Check task ' +
                       doc.taskStatement
-                    : doc.stage}
+                    : ' · ' + doc.stage}
+                  {filter === 'questions' && ' · Task ' + doc.taskStatement}
                 </small>
                 {doc.text || doc.title}
+                {filter === 'questions' && doc.note && (
+                  <small>{doc.note}</small>
+                )}
               </span>
               <ArrowRight size={18} aria-hidden="true" />
             </a>

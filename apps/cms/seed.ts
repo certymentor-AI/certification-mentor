@@ -17,7 +17,7 @@ try {
   let count = 0;
   for (const { id, ...data } of manifest.practiceQuestions) {
     if (existing.has(id)) continue;
-    validate(data, id, data, getDomains(manifest.taxonomy));
+    validate(data, id, undefined, getDomains(manifest.taxonomy));
     await payload.create({
       collection: 'questions',
       context: { initialImport: true },
