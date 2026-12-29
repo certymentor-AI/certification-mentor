@@ -1,9 +1,10 @@
 'use client';
-import { LogOut, Moon, Sun, X } from 'lucide-react';
+import { LogOut, X } from 'lucide-react';
 import { useEffect } from 'react';
-import { useAuth, useNav, useTheme } from '@payloadcms/ui';
+import { useAuth, useNav } from '@payloadcms/ui';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Icon, Mark } from './Icons';
+import { AppearanceSettings } from './AppearanceSettings';
 
 const groups = [
   [
@@ -28,7 +29,6 @@ const groups = [
 export function Navigation() {
   const { user } = useAuth();
   const { navOpen, navRef, hydrated, setNavOpen } = useNav();
-  const { theme, setTheme } = useTheme();
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 1100px)');
     const open = () => {
@@ -98,17 +98,7 @@ export function Navigation() {
               <span>{user?.email?.[0]?.toUpperCase()}</span>
               {user?.role}
             </a>
-            <button
-              aria-label="Switch theme"
-              title="Switch theme"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            >
-              {theme === 'dark' ? (
-                <Sun size={19} aria-hidden="true" />
-              ) : (
-                <Moon size={19} aria-hidden="true" />
-              )}
-            </button>
+            <AppearanceSettings />
             <a href="/admin/logout" aria-label="Sign out" title="Sign out">
               <LogOut size={18} aria-hidden="true" />
             </a>
