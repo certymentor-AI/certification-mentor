@@ -45,6 +45,7 @@ async function api(
     },
     body: JSON.stringify(body),
   });
+  if (path === 'users/login' && deny) assert.ok(!res.headers.has('set-cookie'));
   const json = await res.json();
   assert.ok(
     deny ? [401, 403, 409].includes(res.status) : res.ok,
@@ -67,10 +68,22 @@ try {
   });
   const login = (body: object, deny = false) =>
     api('users/login', '', body, 'POST', deny);
+  async function challenge(next: string) {
+    const reply = await login({ ...a, checkFactor: true }, true);
+    assert.equal(reply.errors[0].data.next, next);
+    assert.ok(!reply.token);
+  }
+  const denied = await login(
+    { ...a, password: rand(), checkFactor: true },
+    true,
+  );
+  assert.ok(!denied.errors[0].data?.next && !denied.token);
+  await challenge('setup');
   await login(a, true);
   const setup = enroll();
   const A = (await login({ ...a, ...setup })).token;
   assert.ok(A);
+  await challenge('verify');
   await login({ ...a, otp: setup.otp }, true);
   await login({ ...a, otp: setup.recoveryCodes[0] });
   await login({ ...a, otp: setup.recoveryCodes[0] }, true);
@@ -153,6 +166,7 @@ try {
   }
   await api('audit-events', A, undefined, 'GET', true);
   await login({ ...a, ...enroll() }, true);
+  await challenge('reset');
   const B = (await login({ ...a, ...enroll(), resetTicket })).token;
   await login({ ...a, ...enroll(), resetTicket }, true);
   const logs = await api(

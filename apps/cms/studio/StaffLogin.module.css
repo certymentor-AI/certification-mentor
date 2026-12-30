@@ -1,0 +1,107 @@
+.page {
+  min-height: 100dvh;
+  background: var(--cm-bg);
+  display: grid;
+  place-items: center;
+  padding: 20px 12px;
+  color: var(--cm-ink);
+}
+.card {
+  width: min(100%, 436px);
+  min-width: 0;
+  background: var(--cm-card);
+  border: 1px solid var(--cm-line);
+  border-radius: 20px;
+  padding: clamp(18px, 5vw, 32px);
+  box-shadow: var(--cm-shadow);
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+}
+.brand span {
+  background: #245adc;
+  color: white;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+}
+.card h1 {
+  font-size: 25px;
+  line-height: 1.2;
+  margin: 20px 0 6px;
+  letter-spacing: -0.6px;
+}
+.card p {
+  color: var(--cm-sub);
+  margin: 0;
+}
+.card form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+.card input:not([type='checkbox']) {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--cm-line);
+  border-radius: 9px;
+  background: var(--cm-field);
+  color: inherit;
+  font-size: 16px;
+  margin-top: 5px;
+}
+.card button,
+.card summary {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 550;
+}
+.card canvas {
+  margin: auto;
+  border-radius: 10px;
+  max-width: 100%;
+  height: auto !important;
+}
+.card pre,
+.card code {
+  font-size: clamp(11px, 3.35vw, 15px);
+  padding: 10px;
+  background: var(--cm-bg);
+  border-radius: 10px;
+  display: block;
+  overflow: auto;
+  margin: 0;
+  line-height: 1.8;
+}
+.primary {
+  border: none;
+  border-radius: 9px;
+  background: #245adc;
+  color: white;
+  padding: 13px;
+}
+.link,
+.card summary {
+  background: none;
+  color: var(--cm-blue);
+  border: none;
+  padding: 2px;
+  font-size: 14px !important;
+}
+.card [role='alert'] {
+  color: var(--theme-error-600);
+}
+.card button:disabled {
+  opacity: 0.65;
+}

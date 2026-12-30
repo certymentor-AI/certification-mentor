@@ -462,6 +462,11 @@ pages.hooks = {
   beforeChange: [
     ({ req, data }) => {
       if (
+        !(
+          req.payloadAPI === 'local' &&
+          !req.user &&
+          req.context.initialImport
+        ) &&
         req.user?.role !== 'admin' &&
         (data._status !== 'draft' || String(req.query.draft) !== 'true')
       )

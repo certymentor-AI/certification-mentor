@@ -76,9 +76,19 @@ export async function verifyStaff(
   token: string,
   login = false,
 ) {
-  limit(id);
   const row = await factor(req, id);
   const input = req.data ?? {};
+  // Payload checks the password before this hook. Reject the preliminary
+  // login so no session is issued until the second factor succeeds.
+  if (login && input.checkFactor === true) {
+    throw new APIError(
+      'Staff verification required.',
+      401,
+      { next: row?.sealed ? 'verify' : row?.resetHash ? 'reset' : 'setup' },
+      true,
+    );
+  }
+  limit(id);
   let action = 'MFA verified';
   const values: Record<string, unknown> = { staff: id };
   if (row?.sealed && input.enrollSecret) throw invalid();

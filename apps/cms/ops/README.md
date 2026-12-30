@@ -15,7 +15,7 @@ pnpm.cmd run build
 pnpm.cmd start
 ```
 
-3. At http://127.0.0.1:3002/admin/login choose **Set up authenticator**, enter email and password and leave the reset ticket blank. Enter the setup key as a time-based account in your authenticator. Save the ten recovery codes separately, confirm and enter the current six digits. First enrollment relies on the existing password, so complete it privately before opening access. For subsequent sign-ins use a fresh code or one unused recovery code. A failed setup requires saving the codes for the setup that actually succeeds.
+3. At http://127.0.0.1:3002/admin/login enter email and password, then choose **Continue**. The first time, scan the QR code or enter the time-based key manually. Enter the six digits from your phone and choose **Verify and connect**. Save all ten recovery codes privately, confirm, then open the dashboard. First enrollment relies on the existing password, so complete it privately before opening access. For subsequent sign-ins use a fresh code or one unused recovery code. A failed setup requires saving the codes for the setup that actually succeeds.
 4. Create an Editor under Users. Use a separate browser profile to enroll it. Try creating a disposable question as Editor, submit it and confirm self-approval fails. Approve as Admin, leave it held. Reverse the roles with another draft. Verify Editor cannot manage staff or clear a hold. Check Audit as Admin. Do not lift any existing holds.
 
 ## If both the device and recovery codes are lost
@@ -31,7 +31,7 @@ try { pnpm.cmd exec payload run ops/reset-staff.ts }
 finally { Remove-Item Env:CM_RESET_ID,Env:CM_RESET_REASON,Env:NODE_ENV }
 ```
 
-Use the single-use ticket within 15 minutes on **Set up authenticator** with the password and a newly configured authenticator. An expired ticket requires repeating the command. Existing sessions, old factors and recovery codes are revoked. An admin reset disables solo approval. Check Audit for **Server MFA reset** with server operator, host, target and reason, then **Authenticator enrolled**. Close the terminal. If the vault or server was compromised, isolate it and rotate affected credentials before restoring service.
+Use the single-use ticket within 15 minutes on **Reset your authenticator** after entering the password. Scan the new QR code, verify it and save the replacement codes. An expired ticket requires repeating the command. Existing sessions, old factors and recovery codes are revoked. An admin reset disables solo approval. Check Audit for **Server MFA reset** with server operator, host, target and reason, then **Authenticator enrolled**. Close the terminal. If the vault or server was compromised, isolate it and rotate affected credentials before restoring service.
 
 ## Local backup drill
 

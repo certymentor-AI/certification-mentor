@@ -13,6 +13,16 @@ const payload = await getPayload({ config });
 const secret = new Secret({ size: 20 });
 import { encrypt, key } from '../ops/keys.mjs';
 try {
+  if (!(await payload.count({ collection: 'users' })).totalDocs) {
+    await payload.create({
+      collection: 'users',
+      data: {
+        role: 'admin',
+        email: randomUUID() + '@example.invalid',
+        password: randomBytes(32).toString('hex'),
+      },
+    });
+  }
   const { docs } = await payload.find({ collection: 'users', limit: 2 });
   assert.equal(docs.length, 1, 'Use a disposable copy with one admin.');
   const admin = { ...docs[0], collection: 'users' };
