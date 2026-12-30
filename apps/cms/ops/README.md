@@ -18,6 +18,10 @@ pnpm.cmd start
 3. At http://127.0.0.1:3002/admin/login enter email and password, then choose **Continue**. The first time, scan the QR code or enter the time-based key manually. Enter the six digits from your phone and choose **Verify and connect**. Save all ten recovery codes privately, confirm, then open the dashboard. First enrollment relies on the existing password, so complete it privately before opening access. For subsequent sign-ins use a fresh code or one unused recovery code. A failed setup requires saving the codes for the setup that actually succeeds.
 4. Create an Editor under Users. Use a separate browser profile to enroll it. Try creating a disposable question as Editor, submit it and confirm self-approval fails. Approve as Admin, leave it held. Reverse the roles with another draft. Verify Editor cannot manage staff or clear a hold. Check Audit as Admin. Do not lift any existing holds.
 
+## If a sign-in code fails
+
+Use the CertyMentor CMS entry from the setup you completed. Check automatic time on the phone and server. Wait for a new six-digit code and enter it promptly. A returning login allows the previous unused code only during the first five seconds of a new 30-second interval. Enrollment and solo approval require the current code. A code already accepted cannot be used again. If needed, use **Use a recovery code**. Do not share screenshots of the setup page or codes.
+
 ## If both the device and recovery codes are lost
 
 Verify identity outside the CMS. Use server shell access with the CMS database credentials and runtime keys. Confirm the numeric user ID in Users or with the read-only command below. This operation leaves the account password unchanged. Use a private terminal with recording disabled. No web reset endpoint exists for MFA.

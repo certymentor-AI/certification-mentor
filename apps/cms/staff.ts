@@ -1,6 +1,6 @@
 import { APIError, type CollectionConfig, type PayloadRequest } from 'payload';
 import { createHash, randomBytes } from 'node:crypto';
-import { TOTP } from 'otpauth';
+import { acceptedStep } from './staff-totp.js';
 import { decrypt, encrypt, key } from './ops/keys.mjs';
 
 const deny = () => false;
@@ -59,15 +59,20 @@ async function log(
     data: { actor, action, target: 'users/' + id, reason },
   });
 }
-function verify(secret: string, token: string, previous: number) {
-  const timestamp = Date.now();
-  const step = Math.floor(timestamp / 30000);
-  if (
-    !/^\d{6}$/.test(token) ||
-    step <= previous ||
-    new TOTP({ secret }).validate({ token, timestamp, window: 0 }) !== 0
-  )
-    throw invalid();
+function verify(
+  secret: string,
+  token: string,
+  previous: number,
+  returningLogin = false,
+) {
+  const step = acceptedStep(
+    secret,
+    token,
+    previous,
+    Date.now(),
+    returningLogin,
+  );
+  if (step === null) throw invalid();
   return step;
 }
 export async function verifyStaff(
@@ -135,7 +140,7 @@ export async function verifyStaff(
       key('mfa'),
       'staff:' + id,
     ).toString();
-    values.lastStep = verify(secret, token, row.lastStep);
+    values.lastStep = verify(secret, token, row.lastStep, login);
   }
   const args = { collection: 'staff-factors', req, data: values };
   if (row) await req.payload.update({ ...args, id: row.id });
