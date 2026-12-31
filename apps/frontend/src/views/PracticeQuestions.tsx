@@ -79,6 +79,12 @@ export default function PracticeQuestions() {
     const mode = searchParams.get('mode') || 'standard'; // 'standard' | 'weakness' | 'exam'
     const targetQ = searchParams.get('q');
 
+    if (cert.id === 'aif-c01' && !cert.manifest.practiceQuestions.length) {
+        return <div className="page page--narrow"><div className="empty-state">
+            <h2>Practice questions are under review</h2>
+            <Link to={certRoute(cert.id, '/learn')} className="btn btn--primary">Browse curriculum</Link>
+        </div></div>;
+    }
     return (
         <PracticeSession
             key={`${cert.id}:${mode}:${targetQ || ''}`}

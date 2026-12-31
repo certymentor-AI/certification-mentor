@@ -116,8 +116,7 @@ function DashboardContent({ cert }: { cert: ReturnType<typeof useCertification> 
                     ) : (
                         <>
                             Work through the {domains.length} official {cert.code} exam domains, study guides,
-                            and architecture diagrams, or test yourself with the{' '}
-                            <strong>{simQuestions.length}-question</strong> wider practice simulator.
+                            and architecture diagrams.
                         </>
                     )}
                 </p>
@@ -237,10 +236,10 @@ function DashboardContent({ cert }: { cert: ReturnType<typeof useCertification> 
                 ) : totals.practiceEligible === 0 ? (
                     <div className="next-step panel">
                         <div className="next-step__body">
-                            <p className="eyebrow">Study guides &amp; wider practice ready</p>
-                            <h3 className="next-step__title">Explore {cert.code} domains, diagrams &amp; simulator</h3>
+                            <p className="eyebrow">Study guides available</p>
+                            <h3 className="next-step__title">Explore {cert.code} domains and diagrams</h3>
                             <p className="next-step__meta">
-                                All {totals.totalQuestions} {cert.code} questions are staged as pending independent review. Read domain guides or drill them in the wider-pool simulator.
+                                All {totals.totalQuestions} {cert.code} questions are staged as pending independent review. Start with the domain guides while review is in progress.
                             </p>
                         </div>
                         <Link to={certRoute(cert.id, '/learn')} className="btn btn--primary next-step__cta">
@@ -254,7 +253,7 @@ function DashboardContent({ cert }: { cert: ReturnType<typeof useCertification> 
                             <h3 className="next-step__title">Every verified question has been attempted</h3>
                             <p className="next-step__meta">
                                 Nothing is owed a retry. Reopen any topic to revisit explanations, or
-                                start the simulator to work the wider question bank.
+                                start a simulator session.
                             </p>
                         </div>
                         <Link to={certRoute(cert.id, '/learn')} className="btn btn--secondary next-step__cta">
@@ -352,7 +351,7 @@ function DashboardContent({ cert }: { cert: ReturnType<typeof useCertification> 
                     {learning.attempted === 0
                         ? totals.practiceEligible > 0
                             ? 'No curriculum practice recorded yet. Open a domain below to start — every number on this page is a real question you have answered, and nothing is extrapolated.'
-                            : 'No verified curriculum drills are published for this certification yet. Review the domains and study sheets below, or practice with the wider simulator pool.'
+                            : 'No verified curriculum drills are published for this certification yet. Review the domains and study sheets below.'
                         : `${learning.attempted} of ${totals.practiceEligible} verified questions attempted. These totals come from your own graded answers; nothing is extrapolated.`}
                 </p>
 
@@ -441,12 +440,14 @@ function DashboardContent({ cert }: { cert: ReturnType<typeof useCertification> 
             <section id="practice-questions" className="dash-section" aria-labelledby="sim-heading">
                 <div className="section-head">
                     <div>
-                        <p className="eyebrow">Optional · wider practice</p>
+                        <p className="eyebrow">Optional practice</p>
                         <h2 id="sim-heading">Exam simulator</h2>
                     </div>
                 </div>
 
+                {!simQuestions.length ? <p>Practice questions are under review.</p> :
                 <div className="panel sim-panel">
+                    {cert.id === 'aif-c01' ? <p>{simQuestions.length} published questions available.</p> :
                     <div className="callout callout--warning">
                         <i className="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
                         <p>
@@ -456,7 +457,7 @@ function DashboardContent({ cert }: { cert: ReturnType<typeof useCertification> 
                             uses the {totals.practiceEligible} verified questions. Results from the two
                             are stored separately.
                         </p>
-                    </div>
+                    </div>}
 
                     <div className="stat-row sim-stats">
                         <div className="stat">
@@ -498,7 +499,7 @@ function DashboardContent({ cert }: { cert: ReturnType<typeof useCertification> 
                             </button>
                         )}
                     </div>
-                </div>
+                </div>}
             </section>
 
             {/* -------------------------------------------------------- Diagrams */}

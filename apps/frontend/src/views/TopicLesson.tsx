@@ -321,8 +321,8 @@ export default function TopicLesson() {
                         </p>
                         <div className="empty-state__actions">
                             <Link to={certRoute(cert.id, '/learn')} className="btn btn--primary">Back to curriculum</Link>
-                            <Link to={certRoute(cert.id, '/practice-questions')} className="btn btn--secondary">Open wider-pool simulator</Link>
-                            <Link to={certRoute(cert.id, '/flashcards')} className="btn btn--ghost">Review flashcards</Link>
+                            {cert.normalizedQuestions.length > 0 && <Link to={certRoute(cert.id, '/practice-questions')} className="btn btn--secondary">Open simulator</Link>}
+                            {cert.normalizedQuestions.length > 0 && <Link to={certRoute(cert.id, '/flashcards')} className="btn btn--ghost">Review flashcards</Link>}
                         </div>
                     </div>
                 ) : (

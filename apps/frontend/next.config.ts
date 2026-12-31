@@ -32,7 +32,8 @@ const config: NextConfig = {
         return {
             fallback: [
                 '/certifications',
-                '/aws/clf-c02',
+                '/aws/clf-c02/:path*',
+                '/aws/aif-c01/:path*',
                 '/learn',
                 '/learn/:domain/:topic',
                 '/practice-questions',

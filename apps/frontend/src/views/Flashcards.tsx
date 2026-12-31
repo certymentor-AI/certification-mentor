@@ -300,6 +300,12 @@ const DECK_SIZE = 50;
 
 export default function Flashcards() {
     const cert = useCertification();
+    if (cert.id === 'aif-c01' && !cert.manifest.practiceQuestions.length) {
+        return <div className="page page--narrow"><div className="empty-state">
+            <h2>Flashcards are under review</h2>
+            <Link to={certRoute(cert.id, '/learn')} className="btn btn--primary">Browse curriculum</Link>
+        </div></div>;
+    }
     return <FlashcardsSession key={cert.id} certId={cert.id} />;
 }
 

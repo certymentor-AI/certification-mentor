@@ -5,8 +5,7 @@ import clfNormalized from '../data/aws/clf-c02/questions.normalized.json';
 
 import aifCheatSheets from '../data/aws/aif-c01/cheat-sheets.json';
 import aifManifest from '../data/aws/aif-c01/learning-manifest.json';
-import aifDomains from '../data/aws/aif-c01/question-domains.json';
-import aifNormalized from '../data/aws/aif-c01/questions.normalized.json';
+import published from '../data/aws/aif-c01/published.json';
 
 export type CertificationId = 'clf-c02' | 'aif-c01';
 
@@ -126,6 +125,36 @@ export interface CertificationConfig {
     normalizedQuestions: NormalizedQuestionRecord[];
 }
 
+// The import manifest supplies the study outline. Only CMS live snapshots supply answers.
+export function publishedCurriculum(base: LearningManifestData, questions: CertificationQuestion[]): LearningManifestData {
+    const domains = base.taxonomy.domains.map(domain => {
+        const inDomain = questions.filter(q => q.domain === domain.number);
+        const topics = domain.topics.map(topic => {
+            const items = inDomain.filter(q => q.topic === topic.name);
+            return {
+                ...topic,
+                questionIds: items.map(q => q.id),
+                verifiedCount: items.length,
+                unverifiedCount: Math.max(0, (topic.unverifiedCount ?? 0) - items.length),
+                sourceUrls: [...new Set([...topic.sourceUrls, ...items.flatMap(q => q.citation ? [q.citation.url] : [])])],
+            };
+        });
+        return { ...domain, topics, unverifiedCount: topics.reduce((sum, t) => sum + t.unverifiedCount, 0) };
+    });
+    const pending = domains.reduce((sum, d) => sum + d.unverifiedCount, 0);
+    return {
+        ...base,
+        taxonomy: { ...base.taxonomy, domains },
+        practiceQuestions: questions,
+        totals: {
+            totalQuestions: pending + questions.length,
+            practiceEligible: questions.length,
+            excluded: { 'needs-review': pending, blocked: 0, unsupported: 0 },
+        },
+    };
+}
+
+const live = published as CertificationQuestion[];
 const REGISTRY: Record<CertificationId, CertificationConfig> = {
     'clf-c02': {
         id: 'clf-c02',
@@ -174,10 +203,13 @@ const REGISTRY: Record<CertificationId, CertificationConfig> = {
             prerequisites: 'No formal prerequisites',
             questionTypes: 'Multiple choice, multiple response, ordering and matching',
         },
-        manifest: aifManifest as unknown as LearningManifestData,
+        manifest: publishedCurriculum(aifManifest as unknown as LearningManifestData, live),
         cheatSheets: aifCheatSheets as CheatSheetEntry[],
-        domainsById: aifDomains as Record<string, number>,
-        normalizedQuestions: aifNormalized as NormalizedQuestionRecord[],
+        domainsById: Object.fromEntries(live.map(q => [q.id, q.domain])),
+        normalizedQuestions: live.map(q => ({
+            ...q, explanation: q.explanation.whyCorrect || q.explanation.summary,
+            quality: { status: 'clean', issues: [] },
+        })),
     },
 };
 

@@ -8,6 +8,14 @@ Next.js serves the study workspace. The browser stores learner progress. Node sc
 
 See the [CMS setup](apps/cms/README.md) for the question editor and the [backend design and setup](docs/BACKEND.md) for the optional NestJS API. The browser still uses local storage until a sync client is configured.
 
+## AWS AI Practitioner (AIF-C01)
+
+Open `/aws/aif-c01` in the shared frontend. Study guides and diagrams are available before publication. The simulator, flashcards and curriculum exercises use only the published CMS snapshot.
+
+1. Configure the [CMS](apps/cms/README.md) and run `pnpm --filter cms seed`. Missing AI questions enter as drafts. Their stable CMS codes start at q8000000001 to avoid conflicts with Cloud Practitioner. Existing records retain their editorial changes.
+2. Check citations, explanations, task mappings and answers in the CMS. Submit for independent review and publish approved questions.
+3. After publishing or withdrawing questions, run `pnpm --filter cms export:aif` and rebuild the frontend. This replaces `apps/frontend/src/data/aws/aif-c01/published.json` with live snapshots only. Question generation by itself cannot publish draft answers.
+
 ## Features
 
 - **Dashboard** — exam progress, per-domain coverage, "what to study next", and the Well-Architected architecture gallery.

@@ -10,6 +10,7 @@
     "test": "node --test test/*.test.js",
     "typecheck": "tsc --noEmit",
     "payload": "payload",
+    "export:aif": "payload run export-aif.ts",
     "seed": "payload run seed.ts"
   },
   "dependencies": {

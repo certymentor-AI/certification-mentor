@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import Learn from '../../views/Learn';
@@ -8,6 +8,9 @@ import Dashboard from '../../views/Dashboard';
 import PracticeQuestions from '../../views/PracticeQuestions';
 import Flashcards from '../../views/Flashcards';
 import { getDomains } from '../curriculum';
+
+// Exercise the pre-publication UI independently of future CMS exports.
+vi.mock('../../data/aws/aif-c01/published.json', () => ({ default: [] }));
 
 function renderAt(path: string) {
     return renderToStaticMarkup(
@@ -113,10 +116,10 @@ describe('pages render', () => {
         expect(lesson).toContain('No verified questions for this topic yet');
 
         const sim = renderAt('/aws/aif-c01/practice-questions');
-        expect(sim).toContain('Wider pool');
+        expect(sim).toContain('Practice questions are under review');
         expect(sim).not.toContain('answer-reveal');
 
         const cards = renderAt('/aws/aif-c01/flashcards');
-        expect(cards).toContain('Flashcards');
+        expect(cards).toContain('Flashcards are under review');
     });
 });

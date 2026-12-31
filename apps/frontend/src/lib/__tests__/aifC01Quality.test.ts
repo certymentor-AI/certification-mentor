@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync } from 'node:fs';
 import manifest from '../../data/aws/aif-c01/learning-manifest.json';
+import published from '../../data/aws/aif-c01/published.json';
+import { getAnyQuestionById } from '../questionEligibility';
 import normalized from '../../data/aws/aif-c01/questions.normalized.json';
 import cheatSheets from '../../data/aws/aif-c01/cheat-sheets.json';
 import domains from '../../data/aws/aif-c01/question-domains.json';
@@ -22,23 +24,16 @@ describe('AIF-C01 certification integration & quality checks', () => {
         for (const item of report.items) {
             expect(item.status).toBe('needs-review');
         }
-        const totals = getTotals('aif-c01');
-        expect(totals.totalQuestions).toBe(100);
-        expect(totals.practiceEligible).toBe(0);
-        expect(totals.excluded['needs-review']).toBe(100);
-        expect(manifest.practiceQuestions).toHaveLength(0);
-        expect(getCurriculumQuestions('aif-c01')).toHaveLength(0);
     });
 
-    it('keeps all 100 questions available in the wider simulator pool with isVerified: false', () => {
-        const sim = getSimulatorQuestions('aif-c01');
-        expect(sim).toHaveLength(100);
+    it('exposes only published AI records across learner surfaces', () => {
+        const ids = (published as { id: string }[]).map(q => q.id);
+        expect(getTotals('aif-c01').practiceEligible).toBe(ids.length);
+        expect(manifest.practiceQuestions).toHaveLength(0);
+        expect(getCurriculumQuestions('aif-c01').map(q => q.id)).toEqual(ids);
+        expect(getSimulatorQuestions('aif-c01').map(q => q.id)).toEqual(ids);
         expect(Object.keys(domains)).toHaveLength(100);
-        for (const q of sim) {
-            expect(q.isVerified).toBe(false);
-            expect(q.options.length).toBeGreaterThanOrEqual(4);
-            expect(q.answer.length).toBeGreaterThanOrEqual(1);
-        }
+        for (const draft of normalized) expect(getAnyQuestionById(draft.id, 'aif-c01')).toBeNull();
     });
 
     it('maintains a balanced answer distribution across all 100 questions', () => {

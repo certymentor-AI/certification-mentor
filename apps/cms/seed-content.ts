@@ -1,5 +1,6 @@
 import { sql } from '@payloadcms/db-postgres';
 import type { Payload } from 'payload';
+import aiManifest from '../frontend/src/data/aws/aif-c01/learning-manifest.json';
 import catalog from '../frontend/src/data/certifications.json';
 import manifest from '../frontend/src/data/aws/clf-c02/learning-manifest.json';
 import sheets from '../frontend/src/data/aws/clf-c02/cheat-sheets.json';
@@ -39,6 +40,24 @@ export async function seedContent(payload: Payload) {
         availability: row.path ? 'available' : 'planned',
       }),
     );
+  }
+  // Each exam owns its domain numbers and topic slugs.
+  const ai = exams.get('AIF-C01')!;
+  for (const domain of aiManifest.taxonomy.domains) {
+    const topics = [];
+    for (const { slug, name } of domain.topics) {
+      topics.push(await ensure('topics', 'key', ai + ':' + slug, {
+        certification: ai, slug, name,
+      }));
+    }
+    await ensure('domains', 'key', ai + ':' + domain.number, {
+      certification: ai,
+      number: domain.number,
+      name: domain.name,
+      weightPercent: domain.weightPercent,
+      topics,
+      tasks: domain.taskStatements.map(({ id, statement }) => ({ code: id, statement })),
+    });
   }
   const certification = exams.get('CLF-C02')!;
   const topics = new Map<string, number>();
@@ -170,5 +189,5 @@ export async function seedContent(payload: Payload) {
  version_needs_mapping_review=concat(version_domain,':',version_task_statement) NOT IN (${pairs})
  WHERE version_certification_id IS NULL AND version_editor='manifest'`);
   });
-  return certification;
+  return { certification, ai };
 }
