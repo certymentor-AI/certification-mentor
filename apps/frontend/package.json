@@ -8,6 +8,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "build": "next build && node scripts/build-worker.mjs",
     "lint": "eslint .",
+    "smoke": "node --test scripts/production-smoke.mjs",
     "preview": "next start",
     "test": "vitest run",
     "questions:audit": "node ../../scripts/question-data/auditQuestions.mjs",

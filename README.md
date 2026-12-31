@@ -8,6 +8,12 @@ Next.js serves the study workspace. The browser stores learner progress. Node sc
 
 See the [CMS setup](apps/cms/README.md) for the question editor and the [backend design and setup](docs/BACKEND.md) for the optional NestJS API. The browser still uses local storage until a sync client is configured.
 
+## Smoke tests
+
+Run `pnpm smoke` from the repository root after installing dependencies. This runs the CMS and frontend tests, builds the production frontend and checks the built app on an ephemeral loopback port. The HTTP checks cover both courses, deep links, JavaScript assets, study guides, diagrams and service worker precache entries. The CMS lifecycle test uses in-memory records and does not connect to a database.
+
+To repeat just the HTTP checks against an existing production build, run `pnpm --filter frontend smoke`.
+
 ## AWS AI Practitioner (AIF-C01)
 
 Open `/aws/aif-c01` in the shared frontend. Study guides and diagrams are available before publication. The simulator, flashcards and curriculum exercises use only the published CMS snapshot.

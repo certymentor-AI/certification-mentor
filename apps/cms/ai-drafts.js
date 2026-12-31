@@ -15,3 +15,10 @@ export function aiDrafts() {
     return validate(question, code, undefined, taxonomy);
   });
 }
+
+export function publishedAiQuestions(docs) {
+  const taxonomy = getDomains(manifest.taxonomy);
+  return docs.filter(doc => doc.live).map(doc =>
+    validate(doc.live, doc.code, undefined, taxonomy),
+  );
+}

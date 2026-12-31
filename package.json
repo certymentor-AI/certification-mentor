@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
+    "smoke": "pnpm --filter cms test && pnpm --filter frontend test && pnpm --filter frontend build && pnpm --filter frontend smoke",
     "start": "pnpm --filter frontend start",
     "lint": "turbo run lint",
     "test": "turbo run test",
