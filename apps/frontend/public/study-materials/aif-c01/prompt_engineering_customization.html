@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Domain 3: Prompt Engineering &amp; FM Customization</title>
+</head>
+<body>
+  <h1>Domain 3: Prompt Engineering &amp; FM Customization</h1>
+  <p>Know how to select prompt techniques, avoid prompt security attacks, tune inference parameters, and choose the most cost-effective customization method.</p>
+
+  <div class="pillar">
+    <h2>Prompt Engineering Techniques &amp; Constructs</h2>
+    <ul>
+      <li><strong>Zero-shot prompting:</strong> Direct instruction with zero examples; fast and token-efficient for straightforward tasks.</li>
+      <li><strong>Single-shot / Few-shot prompting:</strong> Including 1 or a few input-output examples inside the prompt to enforce formatting or classification behavior.</li>
+      <li><strong>Chain-of-thought (CoT) prompting:</strong> Instructing the model to think step-by-step for multi-step math, logic, and reasoning tasks.</li>
+      <li><strong>Prompt templates:</strong> Reusable parameterized prompts with variable placeholders managed in Bedrock Prompt Management.</li>
+      <li><strong>Negative prompts:</strong> Specifying concepts, styles, or artifacts to exclude (especially in image diffusion models).</li>
+      <li><strong>Inference parameters:</strong> <span class="highlight">Temperature</span> (randomness vs. determinism), Top-P / Top-K (token sampling pool), Max output tokens, and Stop sequences.</li>
+    </ul>
+  </div>
+
+  <div class="pillar">
+    <h2>Prompt Risks &amp; Limitations</h2>
+    <div class="important">
+      <strong>Four Exam-Guide Prompt Risks:</strong>
+      <ul>
+        <li><strong>Prompt exposure:</strong> Leaking confidential system instructions or secrets embedded in prompts.</li>
+        <li><strong>Prompt poisoning:</strong> Corrupting prompts or retrieved RAG data with malicious instructions.</li>
+        <li><strong>Prompt hijacking / injection:</strong> User input overriding system instructions ("Ignore previous rules...").</li>
+        <li><strong>Jailbreaking:</strong> Crafting adversarial prompts to bypass safety filters and produce restricted content.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <h2>FM Customization &amp; Training Ladder (Lowest to Highest Cost)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Weights Changed?</th>
+          <th>Best Use Case &amp; Data</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Prompt Engineering + Caching</strong></td>
+          <td>No</td>
+          <td>Clear instructions, few-shot format guidance; lowest cost &amp; fastest iteration.</td>
+        </tr>
+        <tr>
+          <td><strong>2. RAG (Knowledge Bases)</strong></td>
+          <td>No</td>
+          <td>Dynamic, proprietary facts &amp; citations without retraining.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Instruction Fine-Tuning</strong></td>
+          <td>Yes</td>
+          <td>Curated labeled prompt-completion pairs to adapt tone, style, or specialized tasks.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Model Distillation</strong></td>
+          <td>Yes (Student)</td>
+          <td>Transferring knowledge from a large teacher FM into a small, fast, cheap student FM.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Continued Pre-Training</strong></td>
+          <td>Yes</td>
+          <td>Massive <em>unlabeled</em> domain corpus (e.g., genomics/legal texts) to teach deep vocabulary.</td>
+        </tr>
+        <tr>
+          <td><strong>6. Pre-Training from Scratch</strong></td>
+          <td>Yes (All)</td>
+          <td>Training a brand-new FM on trillions of tokens; highest cost and rarely needed.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Alignment with RLHF:</strong> Reinforcement Learning from Human Feedback uses human preference rankings and a reward model to make models helpful, honest, and harmless. Before fine-tuning, ensure <span class="highlight">data curation, governance, representativeness, balanced size, and PII removal</span>.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "certification": "aif-c01",
+  "totalQuestions": 100,
+  "cleanQuestions": 100,
+  "needsReview": 0,
+  "questionsWithRecoveredOptions": 0,
+  "questionsWithNormalizedAnswers": 100,
+  "invalidAnswers": 0,
+  "emptyOptions": 0,
+  "duplicateIds": 0,
+  "duplicateTexts": 0,
+  "answerDistribution": {
+    "singleTotal": 78,
+    "single": {
+      "A": 20,
+      "B": 20,
+      "C": 19,
+      "D": 19,
+      "E": 0
+    },
+    "maxSingleShare": 0.2564,
+    "minSingleShare": 0.2436,
+    "multiTotal": 22,
+    "multi": {
+      "AB": 3,
+      "AC": 3,
+      "AD": 2,
+      "AE": 2,
+      "BC": 2,
+      "BD": 2,
+      "BE": 2,
+      "CD": 2,
+      "CE": 2,
+      "DE": 2
+    },
+    "uniqueMultiCombinations": 10,
+    "maxMultiPairShare": 0.1364,
+    "balanced": true,
+    "qualityIssues": []
+  },
+  "reviewItems": []
+}

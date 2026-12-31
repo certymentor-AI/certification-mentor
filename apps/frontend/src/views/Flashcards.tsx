@@ -4,6 +4,9 @@ import { useState, useEffect, useCallback } from 'react';
 // such as <motion.div>, so the import looks unused to the linter.
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { certRoute, type CertificationId } from '../lib/certifications';
+import { useCertification } from '../lib/useCertification';
+import { shuffleQuestionOptions } from '../lib/answers';
 import { getSimulatorQuestions } from '../lib/questionEligibility';
 import confetti from 'canvas-confetti';
 import './Flashcards.css';
@@ -296,8 +299,23 @@ const Card = ({ data, onSwipe, active, index }: {
 const DECK_SIZE = 50;
 
 export default function Flashcards() {
-    // Only use 50 randomly pulled questions to keep session short
-    const [deck, setDeck] = useState(() => [...getSimulatorQuestions()].sort(() => 0.5 - Math.random()).slice(0, DECK_SIZE));
+    const cert = useCertification();
+    if (cert.id === 'aif-c01' && !cert.manifest.practiceQuestions.length) {
+        return <div className="page page--narrow"><div className="empty-state">
+            <h2>Flashcards are under review</h2>
+            <Link to={certRoute(cert.id, '/learn')} className="btn btn--primary">Browse curriculum</Link>
+        </div></div>;
+    }
+    return <FlashcardsSession key={cert.id} certId={cert.id} />;
+}
+
+function FlashcardsSession({ certId }: { certId: CertificationId }) {
+    const [deck, setDeck] = useState(() =>
+        [...getSimulatorQuestions(certId)]
+            .sort(() => 0.5 - Math.random())
+            .slice(0, DECK_SIZE)
+            .map((q) => shuffleQuestionOptions(q)),
+    );
     const [score, setScore] = useState(0);
 
     const handleSwipe = useCallback((direction: string) => {
@@ -348,8 +366,8 @@ export default function Flashcards() {
                     </div>
 
                     <div className="practice-actions">
-                        <Link to="/aws/clf-c02" className="btn btn--primary">Return to dashboard</Link>
-                        <Link to="/learn" className="btn btn--secondary">Browse curriculum</Link>
+                        <Link to={certRoute(certId, '')} className="btn btn--primary">Return to dashboard</Link>
+                        <Link to={certRoute(certId, '/learn')} className="btn btn--secondary">Browse curriculum</Link>
                     </div>
                 </div>
             </div>

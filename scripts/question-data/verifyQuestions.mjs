@@ -3,22 +3,24 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+import { getProjectDirectory, resolveCertConfig } from './certConfig.mjs';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
-const projectDirectory = path.resolve(scriptDirectory, '../..');
+const projectDirectory = getProjectDirectory();
+const cert = resolveCertConfig(process.argv.slice(2));
 
 const paths = {
     questions: [
-        path.join(projectDirectory, 'src', 'data', 'questions.enriched.json'),
-        path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.enriched.json'),
+        path.join(cert.dataDir, 'questions.enriched.json'),
+        ...(cert.id === 'clf-c02' ? [path.join(projectDirectory, 'src', 'data', 'questions.enriched.json')] : []),
     ],
-    enrichmentQualityReport: path.join(scriptDirectory, 'enrichment-quality-report.json'),
-    questionReviewReport: path.join(scriptDirectory, 'question-review-report.json'),
-    sourceRegistry: path.join(scriptDirectory, 'verification-sources.json'),
-    state: path.join(scriptDirectory, 'factual-verification-state.json'),
+    enrichmentQualityReport: cert.enrichmentQualityReportPath,
+    questionReviewReport: cert.reviewReportPath,
+    sourceRegistry: cert.sourceRegistryPath,
+    state: cert.verificationStatePath,
     sourceCacheDirectory: path.join(scriptDirectory, 'source-cache'),
-    reportJson: path.join(scriptDirectory, 'factual-verification-report.json'),
-    reportMarkdown: path.join(scriptDirectory, 'factual-verification-report.md'),
+    reportJson: cert.verificationReportPath,
+    reportMarkdown: cert.verificationReportMarkdownPath,
 };
 
 const REPORT_VERSION = '1.0.0';
@@ -106,6 +108,7 @@ function parseArguments(argv) {
             return value;
         };
         switch (argument) {
+            case '--cert': next(); break;
             case '--batch-size': options.batchSize = Number(next()); break;
             case '--batch': options.batch = Number(next()); break;
             case '--all': options.all = true; break;
@@ -117,6 +120,7 @@ function parseArguments(argv) {
             case '--validate-only': options.validateOnly = true; break;
             case '--help': case '-h': options.help = true; break;
             default:
+                if (argument.startsWith('--cert=')) break;
                 if (argument.startsWith('--')) throw new Error(`unknown option ${argument}`);
         }
     }

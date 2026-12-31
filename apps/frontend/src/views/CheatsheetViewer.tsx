@@ -1,31 +1,27 @@
 import { getCheatSheet } from '../lib/curriculum';
+import { certRoute } from '../lib/certifications';
+import { useCertification } from '../lib/useCertification';
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import './CheatsheetViewer.css';
 
 /**
- * Cheat-sheet reader.
+ * Certification-scoped cheat-sheet reader.
  *
  * The source files are standalone HTML documents with their own inline
  * <style> blocks. Those are stripped and the page body is injected so the
  * sheet inherits the app's tokens and therefore follows the active theme.
- *
- * Fetching is cancellable: navigating between sheets mid-load must not let a
- * slow earlier response overwrite a newer one.
  */
 export default function CheatsheetViewer() {
     const { id } = useParams();
-    const sheet = getCheatSheet(id);
+    const cert = useCertification();
+    const sheet = getCheatSheet(id, cert.id);
+    const cacheKey = `${cert.id}:${id}`;
 
-    // One state object keyed by the route param, so switching sheets always
-    // restarts from "loading" instead of briefly showing the previous sheet.
-    const [state, setState] = useState({ id, status: sheet ? 'loading' : 'error', html: '' });
+    const [state, setState] = useState({ key: cacheKey, status: sheet ? 'loading' : 'error', html: '' });
 
-    // Reset during render when the route changes (React's sanctioned
-    // adjust-state-during-render pattern, rather than an effect that
-    // synchronously sets state).
-    if (state.id !== id) {
-        setState({ id, status: sheet ? 'loading' : 'error', html: '' });
+    if (state.key !== cacheKey) {
+        setState({ key: cacheKey, status: sheet ? 'loading' : 'error', html: '' });
     }
 
     useEffect(() => {
@@ -34,7 +30,7 @@ export default function CheatsheetViewer() {
 
         window.scrollTo(0, 0);
 
-        fetch(`/study-materials/${sheet.id}`)
+        fetch(`${cert.studyMaterialsBasePath}/${sheet.id}`)
             .then((res) => {
                 if (!res.ok) throw new Error('File not found');
                 return res.text();
@@ -43,24 +39,24 @@ export default function CheatsheetViewer() {
                 if (cancelled) return;
                 const doc = new DOMParser().parseFromString(html, 'text/html');
                 doc.querySelectorAll('style').forEach((node) => node.remove());
-                setState({ id, status: 'ready', html: doc.body.innerHTML });
+                setState({ key: cacheKey, status: 'ready', html: doc.body.innerHTML });
             })
             .catch((err) => {
                 if (cancelled) return;
                 console.error(err);
-                setState({ id, status: 'error', html: '' });
+                setState({ key: cacheKey, status: 'error', html: '' });
             });
 
         return () => {
             cancelled = true;
         };
-    }, [id, sheet]);
+    }, [cacheKey, cert.studyMaterialsBasePath, sheet]);
 
     return (
         <div className="page">
             <div className="viewer">
                 <div className="viewer__bar">
-                    <Link to="/aws/clf-c02#cheatsheets" className="btn btn--ghost btn--sm">
+                    <Link to={certRoute(cert.id, '#cheatsheets')} className="btn btn--ghost btn--sm">
                         <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
                         All cheat sheets
                     </Link>
@@ -90,8 +86,8 @@ export default function CheatsheetViewer() {
                             removed from the build.
                         </p>
                         <div className="empty-state__actions">
-                            <Link to="/aws/clf-c02" className="btn btn--primary">Back to dashboard</Link>
-                            <Link to="/learn" className="btn btn--secondary">Browse curriculum</Link>
+                            <Link to={certRoute(cert.id, '')} className="btn btn--primary">Back to dashboard</Link>
+                            <Link to={certRoute(cert.id, '/learn')} className="btn btn--secondary">Browse curriculum</Link>
                         </div>
                     </div>
                 )}

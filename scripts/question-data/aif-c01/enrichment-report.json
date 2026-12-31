@@ -1,0 +1,37 @@
+{
+  "totalQuestions": 100,
+  "enriched": 100,
+  "blocked": 0,
+  "errors": [],
+  "domains": {
+    "Fundamentals of AI and ML": 20,
+    "Fundamentals of Generative AI": 24,
+    "Applications of Foundation Models": 28,
+    "Guidelines for Responsible AI": 14,
+    "Security, Compliance, and Governance for AI Solutions": 14
+  },
+  "topics": {
+    "AI & ML Concepts and Learning Types": 6,
+    "AWS Managed AI Services": 6,
+    "AI/ML Development Lifecycle & MLOps": 5,
+    "Practical AI Use Cases & Model Fit": 3,
+    "Generative AI & LLM Fundamentals": 8,
+    "AWS GenAI Services & Infrastructure": 7,
+    "Agentic AI & Multi-Agent Patterns": 5,
+    "GenAI Business Value & Token Pricing": 4,
+    "Amazon Bedrock & RAG Architecture": 9,
+    "Prompt Engineering & Prompt Risks": 7,
+    "FM Training, Fine-Tuning & Customization": 6,
+    "FM Evaluation & Inference Optimization": 6,
+    "Responsible AI Principles & Bias Mitigation": 8,
+    "Transparent & Explainable AI": 6,
+    "Securing AI Systems & Data Privacy": 8,
+    "AI Governance, Auditing & Compliance": 6
+  },
+  "difficulty": {
+    "easy": 42,
+    "medium": 51,
+    "hard": 7
+  },
+  "blockedQuestionIds": []
+}

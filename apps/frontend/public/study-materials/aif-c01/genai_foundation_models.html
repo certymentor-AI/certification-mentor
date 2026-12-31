@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Domain 2: Fundamentals of Generative AI (24%)</title>
+</head>
+<body>
+  <h1>Domain 2: Fundamentals of Generative AI (24%)</h1>
+  <p>Domain 2 focuses on how foundation models, Large Language Models (LLMs), embeddings, diffusion models, and agentic AI work—plus their business capabilities, limitations, and AWS GenAI infrastructure.</p>
+
+  <div class="pillar">
+    <h2>Core Generative AI Concepts</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Concept</th>
+          <th>Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Generative AI vs. Traditional AI</strong></td>
+          <td>Generative AI creates new text, images, code, audio, or video; traditional predictive AI classifies or predicts numeric values.</td>
+        </tr>
+        <tr>
+          <td><strong>Foundation Model (FM)</strong></td>
+          <td>Large-scale model pre-trained on broad data and adaptable to many downstream tasks.</td>
+        </tr>
+        <tr>
+          <td><strong>Large Language Model (LLM)</strong></td>
+          <td>Transformer-based foundation model specialized in understanding and generating human language and code.</td>
+        </tr>
+        <tr>
+          <td><strong>Transformer Architecture</strong></td>
+          <td>Neural network using <span class="highlight">self-attention</span> to process tokens in parallel and capture long-range context.</td>
+        </tr>
+        <tr>
+          <td><strong>Token</strong></td>
+          <td>Small unit of text (word, subword, or character sequence) processed by an LLM; determines context limits and token-based pricing.</td>
+        </tr>
+        <tr>
+          <td><strong>Embedding</strong></td>
+          <td>Numerical vector representation of text, images, or audio capturing semantic meaning.</td>
+        </tr>
+        <tr>
+          <td><strong>Vector Database</strong></td>
+          <td>Stores embeddings and performs fast similarity search (e.g., cosine similarity) for RAG.</td>
+        </tr>
+        <tr>
+          <td><strong>Context Window</strong></td>
+          <td>Maximum token budget (input prompt + retrieved context + output completion) a model handles in one call.</td>
+        </tr>
+        <tr>
+          <td><strong>Temperature</strong></td>
+          <td>Sampling parameter controlling randomness: low (~0) = deterministic &amp; factual; high (~1) = creative &amp; diverse.</td>
+        </tr>
+        <tr>
+          <td><strong>Hallucination</strong></td>
+          <td>Model generates plausible-sounding but factually incorrect or unsupported claims.</td>
+        </tr>
+        <tr>
+          <td><strong>Multimodal AI</strong></td>
+          <td>Processes and/or generates multiple data modalities (text, images, audio, video).</td>
+        </tr>
+        <tr>
+          <td><strong>Diffusion Models</strong></td>
+          <td>Generative models for images, audio, and video that iteratively remove noise from random distributions.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pillar">
+    <h2>Agentic AI &amp; Model Context Protocol (MCP)</h2>
+    <ul>
+      <li><strong>AI Agents:</strong> Combine FM reasoning with <span class="highlight">planning, memory management, tool usage, and workflow orchestration</span> to execute multi-step tasks autonomously.</li>
+      <li><strong>Multi-Agent Patterns:</strong> Supervisor/orchestrator agents coordinate specialized worker agents (e.g., research, billing, booking agents).</li>
+      <li><strong>Model Context Protocol (MCP):</strong> Open standard connecting AI agents and applications to external tools, APIs, and data sources consistently.</li>
+      <li><strong>Context Engineering:</strong> Designing and curating the system prompt, memory, tools, and retrieved context supplied inside the prompt window.</li>
+    </ul>
+  </div>
+
+  <div class="pillar">
+    <h2>Capabilities, Limitations &amp; AWS GenAI Services</h2>
+    <div class="connection">
+      <div class="connection-card">
+        <h4>Advantages vs. Limitations</h4>
+        <ul>
+          <li><strong>Advantages:</strong> Adaptability across tasks, responsiveness, natural conversation, rapid content/code generation, faster time-to-market.</li>
+          <li><strong>Limitations:</strong> Hallucinations, nondeterminism, limited interpretability, context window limits, compute/token cost.</li>
+        </ul>
+      </div>
+      <div class="connection-card">
+        <h4>AWS GenAI Ecosystem</h4>
+        <ul>
+          <li><strong>Amazon Bedrock:</strong> Serverless API for leading FMs, Knowledge Bases, Guardrails, Agents, &amp; Bedrock AgentCore.</li>
+          <li><strong>Amazon SageMaker AI &amp; JumpStart:</strong> Open-weight FM hub with full ML lifecycle and infrastructure control.</li>
+          <li><strong>Amazon Q Business &amp; Q Developer:</strong> Turnkey enterprise knowledge assistant &amp; AI software coding assistant.</li>
+          <li><strong>Developer &amp; Prototyping Tools:</strong> PartyRock (no-code playground), Kiro, Strands Agents, Amazon Quick.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="important">
+    <strong>Token-Based Pricing vs. Provisioned Throughput:</strong> On-Demand pricing bills per input and output token (ideal for variable/spiky traffic). Provisioned Throughput reserves dedicated model units for consistent high-volume workloads or custom fine-tuned models.
+  </div>
+</body>
+</html>

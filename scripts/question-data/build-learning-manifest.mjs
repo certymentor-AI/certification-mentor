@@ -1,17 +1,17 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { getProjectDirectory, resolveCertConfig } from './certConfig.mjs';
 
-const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
-const projectDirectory = path.resolve(scriptDirectory, '../..');
+const cert = resolveCertConfig(process.argv.slice(2));
+const projectDirectory = getProjectDirectory();
 
 const paths = {
     questions: [
-        path.join(projectDirectory, 'src', 'data', 'questions.enriched.json'),
-        path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.enriched.json'),
+        path.join(cert.dataDir, 'questions.enriched.json'),
+        ...(cert.id === 'clf-c02' ? [path.join(projectDirectory, 'src', 'data', 'questions.enriched.json')] : []),
     ],
-    verificationReport: path.join(scriptDirectory, 'factual-verification-report.json'),
-    output: path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'learning-manifest.json'),
+    verificationReport: cert.verificationReportPath,
+    output: path.join(cert.dataDir, 'learning-manifest.json'),
 };
 
 /**
@@ -40,7 +40,7 @@ const REPORT_STATUSES = new Set(['verified', 'needs-review', 'unsupported', 'blo
 // interactive architecture diagram components already in the app. Reuse only;
 // nothing here invents new teaching content.
 const TOPIC_MATERIALS = JSON.parse(await fs.readFile(
-    path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'topic-materials.json'),
+    path.join(cert.dataDir, 'topic-materials.json'),
     'utf8',
 ));
 
@@ -202,19 +202,53 @@ async function main() {
         }
     }
 
-    for (const domain of curriculum) {
-        domain.topics.sort((a, b) => b.verifiedCount - a.verifiedCount);
-        for (const topic of domain.topics) topic.sourceUrls = topic.sourceUrls.slice(0, 8);
-    }
-
-    // Unverified (not-yet-checked) counts per domain, so the UI can show the
-    // gap honestly without ever presenting unverified items as content.
+    // Unverified (not-yet-checked) counts per domain, and ensure topics whose
+    // questions are all still pending review remain discoverable for study
+    // materials and official AWS links without inflating verifiedCount.
     const unverifiedByDomain = {};
     for (const item of report.items) {
         if (item.status === 'verified') continue;
         const number = item.officialDomain?.number;
         if (!number) continue;
         unverifiedByDomain[number] = (unverifiedByDomain[number] ?? 0) + 1;
+
+        const question = questionById.get(item.id);
+        const topicName = typeof question?.topic === 'string' && question.topic.trim()
+            ? question.topic.trim()
+            : typeof item.topic === 'string' && item.topic.trim()
+                ? item.topic.trim()
+                : null;
+        if (!topicName || item.status === 'blocked') continue;
+
+        const key = topicKey(number, topicName);
+        let topic = topicsByKey.get(key);
+        if (!topic) {
+            const domain = curriculum.find((entry) => entry.number === number);
+            topic = {
+                slug: slugify(topicName),
+                name: topicName,
+                domain: number,
+                verifiedCount: 0,
+                unverifiedCount: 0,
+                materials: TOPIC_MATERIALS[topicName] ?? { cheatsheets: [], diagram: null },
+                sourceUrls: [],
+                questionIds: [],
+            };
+            topicsByKey.set(key, topic);
+            domain?.topics.push(topic);
+        }
+        if (topic.verifiedCount === 0) {
+            topic.unverifiedCount = (topic.unverifiedCount ?? 0) + 1;
+            for (const ev of item.evidence ?? []) {
+                if (ev.sourceUrl && !topic.sourceUrls.includes(ev.sourceUrl)) {
+                    topic.sourceUrls.push(ev.sourceUrl);
+                }
+            }
+        }
+    }
+    for (const domain of curriculum) {
+        domain.topics.sort((a, b) => b.verifiedCount - a.verifiedCount || a.name.localeCompare(b.name));
+        for (const topic of domain.topics) topic.sourceUrls = topic.sourceUrls.slice(0, 8);
     }
     for (const domain of curriculum) {
         domain.unverifiedCount = unverifiedByDomain[domain.number] ?? 0;
@@ -231,7 +265,7 @@ async function main() {
         },
         eligibilityRule: 'Only questions with verification status "verified" are included as practice content. Blocked and needs-review questions are excluded and counted separately; they are never presented as verified.',
         taxonomy: {
-            basis: report.taxonomy?.basis ?? 'Official AWS CLF-C02 exam guide',
+            basis: report.taxonomy?.basis ?? cert.examGuideBasis,
             examGuideUrl: report.verificationSources?.officialExamGuide?.url ?? null,
             domains: curriculum,
         },

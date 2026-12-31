@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { topicProgress, domainProgress, suggestNextStep } from '../nextStep';
-import { recordAnswer, resetAllProgress, STORAGE_KEY, PROGRESS_VERSION } from '../progress';
+import { recordAnswer, resetAllProgress, getProgressKey, PROGRESS_VERSION } from '../progress';
 import { getDomains, getTopics } from '../curriculum';
 
 /** Minimal in-memory localStorage stand-in. */
@@ -200,7 +200,7 @@ describe('suggestNextStep', () => {
         const { domain, topic } = firstPractisedTopic();
         recordAnswer({ domain: domain.number, slug: topic.slug, questionId: 'q-a' }, false, storage);
         suggestNextStep(storage);
-        expect(storage.getItem(STORAGE_KEY)).toContain('"version":1');
+        expect(storage.getItem(getProgressKey('clf-c02'))).toContain('"version":1');
         expect(getTopics(domain.number).map((t) => t.slug)).toContain(topic.slug);
     });
 });

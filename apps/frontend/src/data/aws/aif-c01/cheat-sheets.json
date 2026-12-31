@@ -1,0 +1,79 @@
+[
+  {
+    "domain": 1,
+    "id": "ai_ml_fundamentals.html",
+    "title": "Domain 1: AI & ML (20%)",
+    "desc": "Supervised, unsupervised, RL, metrics & ML lifecycle",
+    "category": "domains"
+  },
+  {
+    "domain": 2,
+    "id": "genai_foundation_models.html",
+    "title": "Domain 2: GenAI (24%)",
+    "desc": "LLMs, tokens, embeddings, transformers, diffusion & MCP",
+    "category": "domains"
+  },
+  {
+    "domain": 3,
+    "id": "amazon_bedrock_rag.html",
+    "title": "Domain 3: Bedrock & RAG (28%)",
+    "desc": "Bedrock features, Knowledge Bases, Agents & providers",
+    "category": "domains"
+  },
+  {
+    "domain": 3,
+    "id": "prompt_engineering_customization.html",
+    "title": "Prompts & Fine-Tuning",
+    "desc": "Zero/few-shot, CoT, risks, distillation & RLHF",
+    "category": "domains"
+  },
+  {
+    "domain": 3,
+    "id": "fm_evaluation_metrics.html",
+    "title": "Evaluation & Metrics",
+    "desc": "ROUGE, BLEU, BERTScore, LLM-as-a-judge, F1 & Recall",
+    "category": "domains"
+  },
+  {
+    "domain": 4,
+    "id": "responsible_ai.html",
+    "title": "Domain 4: Responsible AI (14%)",
+    "desc": "Fairness, bias, Clarify, Model Cards, A2I & Guardrails",
+    "category": "domains"
+  },
+  {
+    "domain": 5,
+    "id": "ai_security_governance.html",
+    "title": "Domain 5: Security & Gov (14%)",
+    "desc": "IAM, KMS, PrivateLink, Macie, CloudTrail & Scoping Matrix",
+    "category": "domains"
+  },
+  {
+    "domain": 1,
+    "id": "aws_ai_services_checklist.html",
+    "title": "AWS AI Services Checklist",
+    "desc": "Complete in-scope AWS AI/ML & data services matrix",
+    "category": "reference"
+  },
+  {
+    "domain": 2,
+    "id": "comparisons_cheat_sheet.html",
+    "title": "Key Comparisons",
+    "desc": "RAG vs fine-tuning, Bedrock vs SageMaker & 14 more",
+    "category": "reference"
+  },
+  {
+    "domain": 1,
+    "id": "30_day_study_plan.html",
+    "title": "30-Day Study Plan",
+    "desc": "2 hr/day roadmap, timetable, 4-step prep & resources",
+    "category": "strategy"
+  },
+  {
+    "domain": 1,
+    "id": "exam_readiness_guide.html",
+    "title": "Exam Guide & Readiness",
+    "desc": "AIF-C01 rules, 65 Qs pattern & 11-point checklist",
+    "category": "strategy"
+  }
+]

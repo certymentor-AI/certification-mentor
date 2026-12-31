@@ -1,0 +1,112 @@
+{
+  "AI & ML Concepts and Learning Types": {
+    "cheatsheets": [
+      "ai_ml_fundamentals.html",
+      "comparisons_cheat_sheet.html"
+    ],
+    "diagram": "ml-taxonomy"
+  },
+  "AWS Managed AI Services": {
+    "cheatsheets": [
+      "aws_ai_services_checklist.html",
+      "comparisons_cheat_sheet.html"
+    ],
+    "diagram": null
+  },
+  "AI/ML Development Lifecycle & MLOps": {
+    "cheatsheets": [
+      "ai_ml_fundamentals.html",
+      "fm_evaluation_metrics.html"
+    ],
+    "diagram": "lifecycle"
+  },
+  "Practical AI Use Cases & Model Fit": {
+    "cheatsheets": [
+      "ai_ml_fundamentals.html",
+      "30_day_study_plan.html"
+    ],
+    "diagram": "ml-taxonomy"
+  },
+  "Generative AI & LLM Fundamentals": {
+    "cheatsheets": [
+      "genai_foundation_models.html",
+      "comparisons_cheat_sheet.html"
+    ],
+    "diagram": "rag"
+  },
+  "AWS GenAI Services & Infrastructure": {
+    "cheatsheets": [
+      "amazon_bedrock_rag.html",
+      "aws_ai_services_checklist.html"
+    ],
+    "diagram": "bedrock"
+  },
+  "Agentic AI & Multi-Agent Patterns": {
+    "cheatsheets": [
+      "genai_foundation_models.html",
+      "amazon_bedrock_rag.html"
+    ],
+    "diagram": "bedrock"
+  },
+  "GenAI Business Value & Token Pricing": {
+    "cheatsheets": [
+      "genai_foundation_models.html",
+      "exam_readiness_guide.html"
+    ],
+    "diagram": null
+  },
+  "Amazon Bedrock & RAG Architecture": {
+    "cheatsheets": [
+      "amazon_bedrock_rag.html",
+      "comparisons_cheat_sheet.html"
+    ],
+    "diagram": "rag"
+  },
+  "Prompt Engineering & Prompt Risks": {
+    "cheatsheets": [
+      "prompt_engineering_customization.html"
+    ],
+    "diagram": "bedrock"
+  },
+  "FM Training, Fine-Tuning & Customization": {
+    "cheatsheets": [
+      "prompt_engineering_customization.html",
+      "comparisons_cheat_sheet.html"
+    ],
+    "diagram": "lifecycle"
+  },
+  "FM Evaluation & Inference Optimization": {
+    "cheatsheets": [
+      "fm_evaluation_metrics.html",
+      "prompt_engineering_customization.html"
+    ],
+    "diagram": "lifecycle"
+  },
+  "Responsible AI Principles & Bias Mitigation": {
+    "cheatsheets": [
+      "responsible_ai.html"
+    ],
+    "diagram": "ai-security"
+  },
+  "Transparent & Explainable AI": {
+    "cheatsheets": [
+      "responsible_ai.html",
+      "exam_readiness_guide.html"
+    ],
+    "diagram": "ai-security"
+  },
+  "Securing AI Systems & Data Privacy": {
+    "cheatsheets": [
+      "ai_security_governance.html",
+      "comparisons_cheat_sheet.html"
+    ],
+    "diagram": "ai-security"
+  },
+  "AI Governance, Auditing & Compliance": {
+    "cheatsheets": [
+      "ai_security_governance.html",
+      "aws_ai_services_checklist.html"
+    ],
+    "diagram": "ai-security"
+  }
+}

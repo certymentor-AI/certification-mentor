@@ -3,8 +3,10 @@ import { Link, useLocation } from 'react-router-dom';
 import MissedByDomain from '../components/MissedByDomain';
 
 const ArchitectureGallery = lazy(() => import('../components/ArchitectureGallery'));
-import { cheatSheets, domainSummaries, TOTALS, EXAM_GUIDE_URL } from '../lib/curriculum';
-import { overallSummary, clearAllRetries, loadProgress } from '../lib/progress';
+import { certRoute } from '../lib/certifications';
+import { domainSummaries, getCheatSheets, getExamGuideUrl, getTotals } from '../lib/curriculum';
+import { useCertification } from '../lib/useCertification';
+import { overallSummary, clearAllRetries, loadProgress, readExamStats, resetExamStats } from '../lib/progress';
 import { getSimulatorQuestions } from '../lib/questionEligibility';
 import { suggestNextStep, domainProgress } from '../lib/nextStep';
 import { loadEconomy, getReadinessTier } from '../lib/economy';
@@ -28,31 +30,14 @@ const NEXT_STEP_COPY = {
     },
 };
 
-/** Read the legacy simulator stats, tolerating absent or corrupt values. */
-function readSimStats() {
-    const EMPTY = { totalAppeared: 0, correct: 0, incorrectIds: [] };
-    // Guarded so server-rendered output (tests) does not need a window.
-    if (typeof localStorage === 'undefined') return EMPTY;
-    try {
-        const saved = localStorage.getItem('aws_exam_stats');
-        if (!saved) return EMPTY;
-        const parsed = JSON.parse(saved);
-        if (!parsed || typeof parsed !== 'object') return EMPTY;
-        return {
-            totalAppeared: Number(parsed.totalAppeared) || 0,
-            correct: Number(parsed.correct) || 0,
-            incorrectIds: Array.isArray(parsed.incorrectIds) ? parsed.incorrectIds : [],
-        };
-    } catch {
-        return EMPTY;
-    }
+export default function Dashboard() {
+    const cert = useCertification();
+    return <DashboardContent key={cert.id} cert={cert} />;
 }
 
-export default function Dashboard() {
-    const [examStats, setExamStats] = useState(readSimStats);
+function DashboardContent({ cert }: { cert: ReturnType<typeof useCertification> }) {
+    const [examStats, setExamStats] = useState(() => readExamStats(undefined, cert.id));
     const [economy, setEconomy] = useState(loadEconomy);
-    // Re-render trigger only: bumped whenever storage changes so derived
-    // curriculum progress below is recomputed. The value itself is never read.
     const [, setProgressVersion] = useState(0);
     const [showSyllabus, setShowSyllabus] = useState(false);
     const [isArchitectureOpen, setIsArchitectureOpen] = useState(false);
@@ -61,7 +46,7 @@ export default function Dashboard() {
     // Re-read both simulator and curriculum progress when storage updates
     useEffect(() => {
         const refresh = () => {
-            setExamStats(readSimStats());
+            setExamStats(readExamStats(undefined, cert.id));
             setEconomy(loadEconomy());
             setProgressVersion((v) => v + 1);
         };
@@ -71,7 +56,7 @@ export default function Dashboard() {
             window.removeEventListener('storage', refresh);
             window.removeEventListener('certmentor:economy', refresh);
         };
-    }, []);
+    }, [cert.id]);
 
     // Navigating here with a hash (the nav "Cheat sheets" link) scrolls to
     // that section; otherwise land at the top of the workspace.
@@ -82,13 +67,16 @@ export default function Dashboard() {
         } else {
             window.scrollTo({ top: 0 });
         }
-    }, [location.hash]);
+    }, [location.hash, cert.id]);
 
-    const learning = overallSummary();
-    const nextStep = suggestNextStep();
-    const domainRows = domainProgress(loadProgress());
-    const domains = domainSummaries();
-    const simQuestions = getSimulatorQuestions();
+    const totals = getTotals(cert.id);
+    const examGuideUrl = getExamGuideUrl(cert.id);
+    const cheatSheets = getCheatSheets(cert.id);
+    const learning = overallSummary(undefined, cert.id);
+    const nextStep = suggestNextStep(undefined, cert.id);
+    const domainRows = domainProgress(loadProgress(undefined, cert.id), cert.id);
+    const domains = domainSummaries(cert.id);
+    const simQuestions = getSimulatorQuestions(cert.id);
     const tier = getReadinessTier(economy.lifetimeEarned);
 
     const simulatorAccuracy = examStats.totalAppeared > 0
@@ -97,15 +85,15 @@ export default function Dashboard() {
 
     const handleResetSimulator = () => {
         if (window.confirm('Reset simulator statistics? Curriculum practice is unaffected.')) {
-            localStorage.setItem('aws_exam_stats', JSON.stringify({ totalAppeared: 0, correct: 0, incorrectIds: [] }));
-            setExamStats({ totalAppeared: 0, correct: 0, incorrectIds: [] });
+            const fresh = resetExamStats(undefined, cert.id);
+            setExamStats(fresh);
             window.dispatchEvent(new Event('storage'));
         }
     };
 
     const handleClearAllRetries = () => {
         if (window.confirm('Clear all retry flags across curriculum topics? Your attempt history and first-try scores will remain intact.')) {
-            clearAllRetries();
+            clearAllRetries(undefined, cert.id);
             setProgressVersion((v) => v + 1);
         }
     };
@@ -116,16 +104,25 @@ export default function Dashboard() {
         <div className="dashboard page">
             {/* ---------------------------------------------------------- Header */}
             <header className="dash-head">
-                <p className="eyebrow">AWS Certified Cloud Practitioner · CLF-C02</p>
+                <p className="eyebrow">{cert.provider === 'Amazon Web Services' ? 'AWS' : cert.provider} Certified {cert.title} · {cert.code}</p>
                 <h1>Study workspace</h1>
                 <p className="dash-head__lede">
-                    Work through the four official exam domains, then practice the{' '}
-                    <strong>{TOTALS.practiceEligible}</strong> questions that have been fact-checked
-                    against official AWS documentation.
+                    {totals.practiceEligible > 0 ? (
+                        <>
+                            Work through the {domains.length} official exam domains, then practice the{' '}
+                            <strong>{totals.practiceEligible}</strong> questions that have been fact-checked
+                            against official AWS documentation.
+                        </>
+                    ) : (
+                        <>
+                            Work through the {domains.length} official {cert.code} exam domains, study guides,
+                            and architecture diagrams.
+                        </>
+                    )}
                 </p>
 
                 <div className="dash-head__actions">
-                    <Link to="/learn" className="btn btn--primary btn--lg">
+                    <Link to={certRoute(cert.id, '/learn')} className="btn btn--primary btn--lg">
                         Open Curriculum <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </Link>
                     <button
@@ -137,20 +134,31 @@ export default function Dashboard() {
                         <i className="fa-solid fa-list-check" aria-hidden="true"></i>
                         {showSyllabus ? 'Hide syllabus' : 'View syllabus'}
                     </button>
-                    <a
-                        href="/Practice_Questions.pdf"
-                        download="AWS_Cloud_Practitioner_Questions.pdf"
-                        className="btn btn--ghost"
-                    >
-                        <i className="fa-solid fa-file-pdf" aria-hidden="true"></i> Download PDF
-                    </a>
+                    {cert.id === 'clf-c02' ? (
+                        <a
+                            href="/Practice_Questions.pdf"
+                            download="AWS_Cloud_Practitioner_Questions.pdf"
+                            className="btn btn--ghost"
+                        >
+                            <i className="fa-solid fa-file-pdf" aria-hidden="true"></i> Download PDF
+                        </a>
+                    ) : (
+                        <Link
+                            to={certRoute(cert.id, '/cheatsheets/30_day_study_plan.html')}
+                            className="btn btn--ghost"
+                        >
+                            <i className="fa-solid fa-calendar-check" aria-hidden="true"></i> 30-Day Study Plan
+                        </Link>
+                    )}
                 </div>
 
                 {showSyllabus && (
                     <div className="panel syllabus-panel">
                         <div className="syllabus-panel__head">
                             <h2>Exam breakdown</h2>
-                            <p>65 questions · 90 minutes · passing score 700/1000</p>
+                            <p>
+                                {cert.examDetails.totalQuestions} questions · {cert.examDetails.durationMinutes} minutes · passing score {cert.examDetails.passingScore}
+                            </p>
                         </div>
                         <div className="table-responsive">
                             <table className="syllabus-table">
@@ -188,8 +196,8 @@ export default function Dashboard() {
                             </table>
                         </div>
                         <p className="syllabus-panel__foot">
-                            <a href={EXAM_GUIDE_URL} target="_blank" rel="noreferrer">
-                                AWS CLF-C02 exam guide <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            <a href={examGuideUrl} target="_blank" rel="noreferrer">
+                                AWS {cert.code} exam guide <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                             </a>
                         </p>
                     </div>
@@ -219,10 +227,23 @@ export default function Dashboard() {
                             </p>
                         </div>
                         <Link
-                            to={`/learn/${nextStep.domain.number}/${nextStep.topic.slug}`}
+                            to={certRoute(cert.id, `/learn/${nextStep.domain.number}/${nextStep.topic.slug}`)}
                             className="btn btn--primary next-step__cta"
                         >
                             <i className={copy.icon} aria-hidden="true"></i> {copy.action}
+                        </Link>
+                    </div>
+                ) : totals.practiceEligible === 0 ? (
+                    <div className="next-step panel">
+                        <div className="next-step__body">
+                            <p className="eyebrow">Study guides available</p>
+                            <h3 className="next-step__title">Explore {cert.code} domains and diagrams</h3>
+                            <p className="next-step__meta">
+                                All {totals.totalQuestions} {cert.code} questions are staged as pending independent review. Start with the domain guides while review is in progress.
+                            </p>
+                        </div>
+                        <Link to={certRoute(cert.id, '/learn')} className="btn btn--primary next-step__cta">
+                            <i className="fa-solid fa-book-open" aria-hidden="true"></i> Explore curriculum
                         </Link>
                     </div>
                 ) : (
@@ -232,10 +253,10 @@ export default function Dashboard() {
                             <h3 className="next-step__title">Every verified question has been attempted</h3>
                             <p className="next-step__meta">
                                 Nothing is owed a retry. Reopen any topic to revisit explanations, or
-                                start the simulator to work the wider question bank.
+                                start a simulator session.
                             </p>
                         </div>
-                        <Link to="/learn" className="btn btn--secondary next-step__cta">
+                        <Link to={certRoute(cert.id, '/learn')} className="btn btn--secondary next-step__cta">
                             Review curriculum
                         </Link>
                     </div>
@@ -328,8 +349,10 @@ export default function Dashboard() {
 
                 <p className="dash-note">
                     {learning.attempted === 0
-                        ? 'No curriculum practice recorded yet. Open a domain below to start — every number on this page is a real question you have answered, and nothing is extrapolated.'
-                        : `${learning.attempted} of ${TOTALS.practiceEligible} verified questions attempted. These totals come from your own graded answers; nothing is extrapolated.`}
+                        ? totals.practiceEligible > 0
+                            ? 'No curriculum practice recorded yet. Open a domain below to start — every number on this page is a real question you have answered, and nothing is extrapolated.'
+                            : 'No verified curriculum drills are published for this certification yet. Review the domains and study sheets below.'
+                        : `${learning.attempted} of ${totals.practiceEligible} verified questions attempted. These totals come from your own graded answers; nothing is extrapolated.`}
                 </p>
 
                 <ul className="domain-list">
@@ -341,7 +364,7 @@ export default function Dashboard() {
 
                         return (
                             <li key={domain.number}>
-                                <Link to="/learn" className="domain-row">
+                                <Link to={certRoute(cert.id, '/learn')} className="domain-row">
                                     <div className="domain-row__top">
                                         <span className="domain-row__name">{domain.label}</span>
                                         <span className="domain-row__weight">
@@ -368,9 +391,7 @@ export default function Dashboard() {
                                         </span>
                                         <span className="count-unverified">
                                             <i className="fa-regular fa-circle" aria-hidden="true"></i>{' '}
-                                            {domain.verified === 0
-                                                ? 'no verified content yet'
-                                                : `${domains.find((d) => d.number === domain.number)?.unverified ?? 0} not yet verified`}
+                                            {domains.find((d) => d.number === domain.number)?.unverified ?? 0} not yet verified
                                         </span>
                                         <span className="domain-row__arrow" aria-hidden="true">
                                             <i className="fa-solid fa-arrow-right"></i>
@@ -402,7 +423,7 @@ export default function Dashboard() {
                             <ul className="sheet-list">
                                 {cheatSheets.filter(sheet => sheet.domain === domain.number).map(sheet => (
                                     <li key={sheet.id}>
-                                        <Link to={`/cheatsheets/${sheet.id}`} className="sheet-row">
+                                        <Link to={certRoute(cert.id, `/cheatsheets/${sheet.id}`)} className="sheet-row">
                                             <span className="sheet-row__title">{sheet.title}</span>
                                             <span className="sheet-row__desc">{sheet.desc}</span>
                                             <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -419,22 +440,24 @@ export default function Dashboard() {
             <section id="practice-questions" className="dash-section" aria-labelledby="sim-heading">
                 <div className="section-head">
                     <div>
-                        <p className="eyebrow">Optional · wider practice</p>
+                        <p className="eyebrow">Optional practice</p>
                         <h2 id="sim-heading">Exam simulator</h2>
                     </div>
                 </div>
 
+                {!simQuestions.length ? <p>Practice questions are under review.</p> :
                 <div className="panel sim-panel">
+                    {cert.id === 'aif-c01' ? <p>{simQuestions.length} published questions available.</p> :
                     <div className="callout callout--warning">
                         <i className="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
                         <p>
                             The simulator draws on the full{' '}
                             <strong>{simQuestions.length}-question</strong> bank, including questions that have{' '}
                             <strong>not yet been fact-checked</strong>. Curriculum practice above only
-                            uses the {TOTALS.practiceEligible} verified questions. Results from the two
+                            uses the {totals.practiceEligible} verified questions. Results from the two
                             are stored separately.
                         </p>
-                    </div>
+                    </div>}
 
                     <div className="stat-row sim-stats">
                         <div className="stat">
@@ -456,17 +479,17 @@ export default function Dashboard() {
                     </div>
 
                     {examStats.incorrectIds?.length > 0 && (
-                        <MissedByDomain incorrectIds={examStats.incorrectIds} />
+                        <MissedByDomain incorrectIds={examStats.incorrectIds} certId={cert.id} />
                     )}
 
                     <div className="sim-actions">
-                        <Link to="/practice-questions?mode=standard" className="btn btn--secondary">
+                        <Link to={certRoute(cert.id, '/practice-questions?mode=standard')} className="btn btn--secondary">
                             {examStats.totalAppeared > 0 ? 'Resume simulator' : 'Start simulator'}
                         </Link>
-                        <Link to="/practice-questions?mode=exam" className="btn btn--ghost">
+                        <Link to={certRoute(cert.id, '/practice-questions?mode=exam')} className="btn btn--ghost">
                             <i className="fa-solid fa-stopwatch" aria-hidden="true"></i> Time-attack exam
                         </Link>
-                        <Link to="/practice-questions?mode=weakness" className="btn btn--ghost">
+                        <Link to={certRoute(cert.id, '/practice-questions?mode=weakness')} className="btn btn--ghost">
                             <i className="fa-solid fa-bullseye" aria-hidden="true"></i>{' '}
                             Retry weak areas ({examStats.incorrectIds.length})
                         </Link>
@@ -476,7 +499,7 @@ export default function Dashboard() {
                             </button>
                         )}
                     </div>
-                </div>
+                </div>}
             </section>
 
             {/* -------------------------------------------------------- Diagrams */}
@@ -497,7 +520,7 @@ export default function Dashboard() {
                 {isArchitectureOpen && (
                     <div className="diagram-panel">
                         <Suspense fallback={<div className="panel" style={{ textAlign: 'center', padding: '2rem' }}><i className="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Loading diagrams...</div>}>
-                            <ArchitectureGallery />
+                            <ArchitectureGallery certId={cert.id} />
                         </Suspense>
                     </div>
                 )}

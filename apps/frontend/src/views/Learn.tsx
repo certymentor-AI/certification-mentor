@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
-import { domainSummaries, TOTALS, EXAM_GUIDE_URL } from '../lib/curriculum';
+import { certRoute } from '../lib/certifications';
+import { domainSummaries, getExamGuideUrl, getTotals } from '../lib/curriculum';
+import { useCertification } from '../lib/useCertification';
 import './Learn.css';
 
 /**
- * Curriculum view organised by the four official CLF-C02 domains.
+ * Curriculum view organised by the active certification's official exam domains.
  *
  * Every number here counts real questions from the learning manifest:
  * "verified" questions have been checked against official AWS documentation,
@@ -12,20 +14,23 @@ import './Learn.css';
  * readiness percentage is shown anywhere on this page.
  */
 export default function Learn() {
-    const domains = domainSummaries();
-    const excludedTotal = TOTALS.excluded['needs-review']
-        + TOTALS.excluded.unsupported
-        + TOTALS.excluded.blocked;
+    const cert = useCertification();
+    const domains = domainSummaries(cert.id);
+    const totals = getTotals(cert.id);
+    const examGuideUrl = getExamGuideUrl(cert.id);
+    const excludedTotal = totals.excluded['needs-review']
+        + totals.excluded.unsupported
+        + totals.excluded.blocked;
 
     return (
         <div className="learn-page page">
             <header className="learn-header">
-                <p className="eyebrow">Study path</p>
-                <h1>CLF-C02 curriculum</h1>
+                <p className="eyebrow">Study path · {cert.fullName}</p>
+                <h1>{cert.code} curriculum</h1>
                 <p className="learn-sub">
-                    The four official exam domains, weighted as in the{' '}
-                    <a href={EXAM_GUIDE_URL} target="_blank" rel="noreferrer">
-                        AWS CLF-C02 exam guide
+                    The {domains.length} official exam domains, weighted as in the{' '}
+                    <a href={examGuideUrl} target="_blank" rel="noreferrer">
+                        AWS {cert.code} exam guide
                     </a>. Pick a topic to read the reference material and practise its
                     verified questions.
                 </p>
@@ -34,11 +39,11 @@ export default function Learn() {
             <div className="verification-note" role="note">
                 <i className="fa-solid fa-shield-halved" aria-hidden="true"></i>
                 <p>
-                    <strong>{TOTALS.practiceEligible}</strong> of {TOTALS.totalQuestions} questions
+                    <strong>{totals.practiceEligible}</strong> of {totals.totalQuestions} questions
                     are fact-checked against official AWS documentation and available as practice.{' '}
                     <strong>{excludedTotal}</strong> questions
-                    ({TOTALS.excluded.blocked} with unresolved answers) are{' '}
-                    <span className="em">not yet verified</span>: they are kept out of practice and
+                    {totals.excluded.blocked > 0 ? ` (${totals.excluded.blocked} with unresolved answers)` : ''} are{' '}
+                    <span className="em">not yet verified</span>: they are kept out of curriculum practice and
                     are never presented as verified content.
                 </p>
             </div>
@@ -81,26 +86,34 @@ export default function Learn() {
                             </tr>
                         </thead>
                         <tbody>
-                            {domain.topics.map((topic) => (
-                                <tr key={topic.slug}>
-                                    <td data-label="Topic">
-                                        {topic.verifiedCount > 0 ? (
-                                            <Link to={`/learn/${domain.number}/${topic.slug}`}>
-                                                <span>{topic.name}</span>
-                                                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                                            </Link>
-                                        ) : (
-                                            <span className="empty-topic">
-                                                <span>{topic.name}</span>
-                                                <span className="empty-note">— no verified questions yet</span>
-                                            </span>
-                                        )}
-                                    </td>
-                                    <td className="num num--count" data-label="Verified">
-                                        {topic.verifiedCount > 0 ? topic.verifiedCount : '—'}
-                                    </td>
-                                </tr>
-                            ))}
+                            {domain.topics.map((topic) => {
+                                const hasStudyContent = topic.verifiedCount > 0
+                                    || (topic.materials?.cheatsheets?.length ?? 0) > 0
+                                    || Boolean(topic.materials?.diagram);
+
+                                return (
+                                    <tr key={topic.slug}>
+                                        <td data-label="Topic">
+                                            {hasStudyContent ? (
+                                                <Link to={certRoute(cert.id, `/learn/${domain.number}/${topic.slug}`)}>
+                                                    <span>{topic.name}</span>
+                                                    <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                                </Link>
+                                            ) : (
+                                                <span className="empty-topic">
+                                                    <span>{topic.name}</span>
+                                                    <span className="empty-note">— no verified questions yet</span>
+                                                </span>
+                                            )}
+                                        </td>
+                                        <td className="num" data-label="Verified questions">
+                                            {topic.verifiedCount > 0
+                                                ? topic.verifiedCount
+                                                : `0 verified${topic.unverifiedCount ? ` · ${topic.unverifiedCount} pending` : ''}`}
+                                        </td>
+                                    </tr>
+                                );
+                            })}
                         </tbody>
                     </table>
                 </section>

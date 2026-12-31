@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Domain 3: Amazon Bedrock &amp; RAG Architecture (28%)</title>
+</head>
+<body>
+  <h1>Domain 3: Amazon Bedrock &amp; RAG Architecture (28%)</h1>
+  <p>Domain 3 is the <span class="highlight">highest-weighted domain (28%)</span> on AIF-C01. Master Amazon Bedrock features, FM selection criteria, vector stores, and Retrieval-Augmented Generation (RAG).</p>
+
+  <div class="pillar">
+    <h2>Amazon Bedrock Architecture Overview</h2>
+    <p><img src="/diagrams/bedrock-architecture.jpg" alt="AWS Bedrock Architecture Overview showing Foundational Models, AWS Bedrock Platform serverless managed service, Enterprise Applications, and supporting AWS Services (S3, Lambda, CloudWatch, IAM)" style="width:100%;max-width:820px;border-radius:10px;border:1px solid var(--border-subtle);margin:0.5rem 0;" /></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Bedrock Feature</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Foundation Models</strong></td>
+          <td>Serverless API access to pre-trained models across leading providers</td>
+        </tr>
+        <tr>
+          <td><strong>Knowledge Bases</strong></td>
+          <td>Managed end-to-end RAG (chunking, embedding, vector DB retrieval, citations)</td>
+        </tr>
+        <tr>
+          <td><strong>Guardrails</strong></td>
+          <td>Safety policies: content filters, denied topics, PII redaction, prompt attack &amp; contextual grounding checks</td>
+        </tr>
+        <tr>
+          <td><strong>Agents &amp; AgentCore</strong></td>
+          <td>Multi-step task automation using AWS Lambda action groups, APIs, and memory</td>
+        </tr>
+        <tr>
+          <td><strong>Fine-Tuning &amp; Distillation</strong></td>
+          <td>Customize supported models with labeled data or distill large teacher FMs into small student FMs</td>
+        </tr>
+        <tr>
+          <td><strong>Prompt Management</strong></td>
+          <td>Store, test, version, and share reusable prompt templates</td>
+        </tr>
+        <tr>
+          <td><strong>Model Evaluation</strong></td>
+          <td>Benchmark and compare FMs via automatic metrics, LLM-as-a-judge, or human reviewers</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pillar">
+    <h2>Model Providers on Amazon Bedrock</h2>
+    <ul>
+      <li><strong>Amazon Nova</strong> (and Amazon Titan) — AWS-built family spanning ultra-fast Micro/Lite, capable Pro, Canvas/Reel multimodal generation, and embeddings.</li>
+      <li><strong>Anthropic Claude</strong> — Strong reasoning, coding, long-context analysis, and safe enterprise chat.</li>
+      <li><strong>Meta Llama</strong> — Leading open-weight LLM family for broad language and reasoning tasks.</li>
+      <li><strong>Mistral AI</strong> — High-efficiency open and commercial models optimized for latency and multilingual reasoning.</li>
+      <li><strong>Cohere</strong> — Enterprise text generation, multilingual embeddings, and semantic reranking.</li>
+      <li><strong>AI21 Labs &amp; Stability AI</strong> — Specialized enterprise language and diffusion image-generation models.</li>
+    </ul>
+  </div>
+
+  <div class="pillar">
+    <h2>Retrieval-Augmented Generation (RAG) Pipeline</h2>
+    <p><img src="/diagrams/rag-pipeline.jpg" alt="RAG Pipeline Diagram: 1. Query -> 2. Embedding model -> 3. Vector DB -> 4. Retrieved contexts + Query -> LLM -> 5. Response" style="width:100%;max-width:820px;border-radius:10px;border:1px solid var(--border-subtle);margin:0.5rem 0;" /></p>
+    <ol>
+      <li><strong>User Query:</strong> User submits a natural-language question.</li>
+      <li><strong>Embedding Model:</strong> Converts the query into a numerical vector.</li>
+      <li><strong>Vector Database Search:</strong> Finds top-k semantically similar document chunks.</li>
+      <li><strong>Prompt Augmentation:</strong> Combines the original query + retrieved contexts into the LLM prompt.</li>
+      <li><strong>Grounded Response:</strong> LLM generates an accurate answer grounded in private, up-to-date data with citations.</li>
+    </ol>
+    <div class="use-case">
+      <strong>In-Scope AWS Vector Stores for RAG:</strong> Amazon OpenSearch Service (Serverless), Amazon Aurora (pgvector), Amazon RDS for PostgreSQL (pgvector), Amazon Neptune (GraphRAG), and Amazon DocumentDB.
+    </div>
+  </div>
+
+  <div class="exam-tip">
+    <h4>Choosing the Right Approach Quickly</h4>
+    <table>
+      <thead>
+        <tr><th>Requirement</th><th>Best Approach</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Add up-to-date company documents to answers</td><td><strong>RAG (Bedrock Knowledge Bases)</strong></td></tr>
+        <tr><td>Change model style, tone, or behavior using examples</td><td><strong>Fine-tuning</strong></td></tr>
+        <tr><td>Improve instructions without changing weights</td><td><strong>Prompt engineering</strong></td></tr>
+        <tr><td>Connect AI to external tools and API actions</td><td><strong>Bedrock Agents</strong></td></tr>
+        <tr><td>Add safety, PII, and grounding filters</td><td><strong>Bedrock Guardrails</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

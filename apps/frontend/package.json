@@ -8,6 +8,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "build": "next build && node scripts/build-worker.mjs",
     "lint": "eslint .",
+    "smoke": "node --test scripts/production-smoke.mjs",
     "preview": "next start",
     "test": "vitest run",
     "questions:audit": "node ../../scripts/question-data/auditQuestions.mjs",
@@ -15,6 +16,11 @@
     "questions:verify": "node ../../scripts/question-data/verifyQuestions.mjs",
     "questions:manifest": "node ../../scripts/question-data/build-learning-manifest.mjs",
     "questions:domains": "node ../../scripts/question-data/build-question-domains.mjs",
+    "questions:aif-c01:stage": "node ../../scripts/question-data/aif-c01/aif-c01-bank.mjs",
+    "questions:aif-c01:audit": "node ../../scripts/question-data/auditQuestions.mjs --cert aif-c01 --strict-distribution",
+    "questions:aif-c01:enrich": "node ../../scripts/question-data/enrichQuestions.mjs --cert aif-c01",
+    "questions:aif-c01:manifest": "node ../../scripts/question-data/build-learning-manifest.mjs --cert aif-c01",
+    "questions:aif-c01:domains": "node ../../scripts/question-data/build-question-domains.mjs --cert aif-c01",
     "start": "next start"
   },
   "dependencies": {

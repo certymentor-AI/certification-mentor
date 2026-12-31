@@ -1,12 +1,15 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
+import { getProjectDirectory, resolveCertConfig } from './certConfig.mjs';
 
-const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
-const projectDirectory = path.resolve(scriptDirectory, '../..');
-const sourcePath = path.join(scriptDirectory, 'questionsData.mjs');
-const normalizedPath = path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.normalized.json');
-const reportPath = path.join(scriptDirectory, 'question-data-report.json');
+const argv = process.argv.slice(2);
+const cert = resolveCertConfig(argv);
+const projectDirectory = getProjectDirectory();
+const sourcePath = cert.sourcePath;
+const normalizedPath = path.join(cert.dataDir, 'questions.normalized.json');
+const reportPath = cert.questionDataReportPath;
+const strictDistribution = argv.includes('--strict-distribution') || cert.id !== 'clf-c02';
 
 const validOptionIds = new Set(['A', 'B', 'C', 'D', 'E']);
 const embeddedOptionPattern = /^\s*[•*-]\s*([A-E])\.\s*(.+?)\s*$/i;
@@ -149,11 +152,72 @@ for (const question of normalizedQuestions) {
     delete question._normalizedAnswer;
 }
 
+function computeAnswerDistribution(questions) {
+    const single = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+    const multi = {};
+    let singleTotal = 0;
+    let multiTotal = 0;
+
+    for (const question of questions) {
+        const ans = Array.isArray(question.answer) ? [...question.answer].sort() : [];
+        if (ans.length === 0) continue;
+        if (ans.length === 1) {
+            singleTotal += 1;
+            const letter = ans[0];
+            single[letter] = (single[letter] ?? 0) + 1;
+        } else {
+            multiTotal += 1;
+            const key = ans.join('');
+            multi[key] = (multi[key] ?? 0) + 1;
+        }
+    }
+
+    const activeSingleLetters = ['A', 'B', 'C', 'D'].map((letter) => single[letter]);
+    const maxSingleCount = singleTotal > 0 ? Math.max(...activeSingleLetters, single.E) : 0;
+    const minSingleCount = singleTotal > 0 ? Math.min(...activeSingleLetters) : 0;
+    const maxSingleShare = singleTotal > 0 ? Number((maxSingleCount / singleTotal).toFixed(4)) : 0;
+    const minSingleShare = singleTotal > 0 ? Number((minSingleCount / singleTotal).toFixed(4)) : 0;
+
+    const multiValues = Object.values(multi);
+    const maxMultiPairShare = multiTotal > 0 ? Number((Math.max(...multiValues) / multiTotal).toFixed(4)) : 0;
+    const uniqueMultiCombinations = Object.keys(multi).length;
+
+    const qualityIssues = [];
+    if (singleTotal >= 20 && maxSingleShare > 0.35) {
+        qualityIssues.push(`single_answer_skewed_max_share:${maxSingleShare}`);
+    }
+    if (singleTotal >= 20 && minSingleShare < 0.15) {
+        qualityIssues.push(`single_answer_underrepresented_min_share:${minSingleShare}`);
+    }
+    if (multiTotal >= 10 && maxMultiPairShare > 0.35) {
+        qualityIssues.push(`multi_answer_skewed_max_share:${maxMultiPairShare}`);
+    }
+    if (multiTotal >= 10 && uniqueMultiCombinations < 4) {
+        qualityIssues.push(`multi_answer_low_variety:${uniqueMultiCombinations}`);
+    }
+
+    return {
+        singleTotal,
+        single,
+        maxSingleShare,
+        minSingleShare,
+        multiTotal,
+        multi,
+        uniqueMultiCombinations,
+        maxMultiPairShare,
+        balanced: qualityIssues.length === 0,
+        qualityIssues,
+    };
+}
+
 const reviewItems = normalizedQuestions
     .filter((question) => question.quality.status === 'needs-review')
     .map((question) => ({ id: question.id || null, reasons: question.quality.issues }));
 
+const answerDistribution = computeAnswerDistribution(normalizedQuestions);
+
 const report = {
+    certification: cert.id,
     totalQuestions: normalizedQuestions.length,
     cleanQuestions: normalizedQuestions.filter((question) => question.quality.status === 'clean').length,
     needsReview: reviewItems.length,
@@ -166,16 +230,24 @@ const report = {
     emptyOptions: normalizedQuestions.filter((question) => question.quality.issues.includes('empty_options')).length,
     duplicateIds: normalizedQuestions.filter((question) => question.quality.issues.includes('duplicate_question_id')).length,
     duplicateTexts: normalizedQuestions.filter((question) => question.quality.issues.includes('duplicate_question_text')).length,
+    answerDistribution,
     reviewItems,
 };
 
 await fs.mkdir(path.dirname(normalizedPath), { recursive: true });
+await fs.mkdir(path.dirname(reportPath), { recursive: true });
 await fs.writeFile(normalizedPath, JSON.stringify(normalizedQuestions, null, 2), 'utf8');
 await fs.writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 
 console.log(JSON.stringify({
+    certification: cert.id,
     normalizedPath: path.relative(projectDirectory, normalizedPath),
     reportPath: path.relative(projectDirectory, reportPath),
     ...report,
     reviewIds: reviewItems.map((item) => item.id),
 }, null, 2));
+
+if (strictDistribution && !answerDistribution.balanced) {
+    console.error(`Answer distribution quality check failed for ${cert.id}: ${answerDistribution.qualityIssues.join(', ')}`);
+    process.exitCode = 1;
+}

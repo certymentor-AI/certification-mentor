@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Domain 1: Fundamentals of AI and ML (20%)</title>
+</head>
+<body>
+  <h1>Domain 1: Fundamentals of AI and ML (20%)</h1>
+  <p>Domain 1 covers core artificial intelligence and machine learning concepts, practical business use cases, inference modes, and the end-to-end AI/ML development lifecycle.</p>
+
+  <div class="pillar">
+    <h2>AI, Machine Learning &amp; Deep Learning Hierarchy</h2>
+    <ul>
+      <li><strong>Artificial Intelligence (AI)</strong> — Broad discipline of building systems capable of performing tasks that typically require human intelligence (reasoning, perception, language, decision-making).</li>
+      <li><strong>Machine Learning (ML)</strong> — Subset of AI where algorithms learn patterns from historical data instead of relying on explicitly programmed rules.</li>
+      <li><strong>Deep Learning (DL)</strong> — Subset of ML using <span class="highlight">multilayer neural networks</span> (deep neural networks) to model complex unstructured data such as images, audio, and natural language.</li>
+      <li><strong>Generative AI (GenAI)</strong> — Subset of Deep Learning that creates new content (text, images, code, audio, video) rather than only predicting labels or numbers.</li>
+      <li><strong>Agentic AI</strong> — AI systems that combine foundation models with planning, memory, and external tools/APIs (e.g., via Model Context Protocol) to execute multi-step workflows autonomously.</li>
+    </ul>
+  </div>
+
+  <div class="pillar">
+    <h2>Machine Learning Paradigms (Visual Taxonomy)</h2>
+    <p><img src="/diagrams/ml-taxonomy.jpg" alt="Machine Learning Taxonomy showing Supervised Learning (Classification and Regression), Unsupervised Learning (Clustering), and Reinforcement Learning (Environment, Action, Feedback, State, Model Agent)" style="width:100%;max-width:820px;border-radius:10px;border:1px solid var(--border-subtle);margin:0.5rem 0;" /></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Concept</th>
+          <th>Meaning</th>
+          <th>Example Use Case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Supervised learning</strong></td>
+          <td>Learns from <span class="highlight">labeled data</span> (input-output pairs)</td>
+          <td>Fraud detection, churn prediction, house price estimation</td>
+        </tr>
+        <tr>
+          <td><strong>Unsupervised learning</strong></td>
+          <td>Finds patterns in <span class="highlight">unlabeled data</span></td>
+          <td>Customer segmentation, anomaly discovery</td>
+        </tr>
+        <tr>
+          <td><strong>Reinforcement learning</strong></td>
+          <td>Agent learns through <span class="highlight">rewards and penalties</span> via environment feedback</td>
+          <td>Robotics, game playing, dynamic routing</td>
+        </tr>
+        <tr>
+          <td><strong>Classification</strong></td>
+          <td>Supervised task that predicts discrete categories</td>
+          <td>Spam vs. not spam; medical diagnosis</td>
+        </tr>
+        <tr>
+          <td><strong>Regression</strong></td>
+          <td>Supervised task that predicts continuous numerical values</td>
+          <td>Forecasting revenue, energy demand, home prices</td>
+        </tr>
+        <tr>
+          <td><strong>Clustering</strong></td>
+          <td>Unsupervised task that groups similar data points</td>
+          <td>Grouping shoppers with similar purchasing habits</td>
+        </tr>
+        <tr>
+          <td><strong>Overfitting</strong></td>
+          <td>Model memorizes training data &amp; noise; fails on unseen test data</td>
+          <td>99% training accuracy, 58% validation accuracy</td>
+        </tr>
+        <tr>
+          <td><strong>Underfitting</strong></td>
+          <td>Model is too simple and fails to learn underlying patterns</td>
+          <td>Poor accuracy on both training and test sets</td>
+        </tr>
+        <tr>
+          <td><strong>Inference</strong></td>
+          <td>Using a trained model to make predictions on new data</td>
+          <td>Scoring a live loan application or overnight batch file</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pillar">
+    <h2>Data Types &amp; Inference Modes</h2>
+    <div class="connection">
+      <div class="connection-card">
+        <h4>Data Types in AI</h4>
+        <ul>
+          <li><strong>Structured data:</strong> Tabular rows/columns (SQL, CSV).</li>
+          <li><strong>Unstructured data:</strong> Text, images, audio, video, PDFs.</li>
+          <li><strong>Time-series data:</strong> Sequential timestamped metrics.</li>
+          <li><strong>Labeled vs. Unlabeled:</strong> Annotated ground truth vs. raw inputs.</li>
+        </ul>
+      </div>
+      <div class="connection-card">
+        <h4>Inference Types</h4>
+        <ul>
+          <li><strong>Real-time:</strong> Synchronous low-latency API responses.</li>
+          <li><strong>Batch:</strong> High-volume offline processing on stored datasets.</li>
+          <li><strong>Asynchronous:</strong> Queued requests for large payloads/longer runtimes.</li>
+          <li><strong>Serverless:</strong> Auto-scaling endpoints for intermittent traffic.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <h2>AI/ML Lifecycle, MLOps &amp; AWS Services</h2>
+    <ul>
+      <li><strong>Lifecycle stages:</strong> Business problem framing &rarr; Data collection &amp; EDA &rarr; Pre-processing &amp; feature engineering &rarr; Model training &amp; tuning &rarr; Evaluation &rarr; Deployment &rarr; Monitoring &amp; retraining.</li>
+      <li><strong>MLOps fundamentals:</strong> Experimentation tracking, repeatable pipelines, managing technical debt, production readiness, drift monitoring, and automated retraining.</li>
+      <li><strong>Core metrics:</strong> Technical metrics (Accuracy, Precision, Recall, F1 score, AUC) and Business metrics (Cost per user, development cost, customer feedback, ROI).</li>
+      <li><strong>AWS Services for Domain 1:</strong> Amazon SageMaker AI (Data Wrangler, Feature Store, Model Monitor), Amazon Rekognition, Amazon Comprehend, Amazon Textract, Amazon Transcribe, Amazon Polly, Amazon Lex.</li>
+    </ul>
+  </div>
+
+  <div class="exam-tip">
+    <h4>Exam Tip: When NOT to Use AI/ML</h4>
+    <p>Do not choose AI/ML when a problem requires a <span class="highlight">deterministic, exact rule-based calculation</span> (such as statutory payroll tax math) or when cost-benefit analysis shows simple deterministic code is cheaper and more reliable.</p>
+  </div>
+</body>
+</html>

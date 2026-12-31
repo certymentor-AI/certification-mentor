@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import confetti from 'canvas-confetti';
+import { certRoute, type CertificationId } from '../lib/certifications';
+import { useCertification } from '../lib/useCertification';
+import { shuffleQuestionOptions } from '../lib/answers';
 import { getSimulatorQuestions } from '../lib/questionEligibility';
+import { readExamStats, saveExamStats, resetExamStats } from '../lib/progress';
 import { emitBommaEvent } from '../features/bomma/engine/EventRegistry';
 import { BOMMA_EVENTS } from '../features/bomma/types';
 import { awardFirstTryCorrect, awardRetryCleared, awardSimulatorExamPass } from '../lib/economy';
@@ -43,37 +47,21 @@ function playSound(type: 'pop' | 'correct' | 'wrong') {
     }
 }
 
-/** Read persisted simulator stats, tolerating corrupt or absent storage. */
-function loadExamStats() {
-    try {
-        const raw = localStorage.getItem('aws_exam_stats');
-        if (!raw) return { totalAppeared: 0, correct: 0, incorrectIds: [] };
-        const parsed = JSON.parse(raw);
-        return {
-            totalAppeared: Number(parsed.totalAppeared) || 0,
-            correct: Number(parsed.correct) || 0,
-            incorrectIds: Array.isArray(parsed.incorrectIds) ? parsed.incorrectIds : [],
-        };
-    } catch {
-        return { totalAppeared: 0, correct: 0, incorrectIds: [] };
-    }
-}
-
 /**
  * Build the working set for a mode using normalized questions with recovered options.
  */
-function buildActiveSet(mode: string) {
-    const allQuestions = getSimulatorQuestions();
+function buildActiveSet(mode: string, certId: CertificationId) {
+    const allQuestions = getSimulatorQuestions(certId);
+    let selected = allQuestions;
     if (mode === 'weakness') {
-        const inc = loadExamStats().incorrectIds;
-        return allQuestions.filter((q) => inc.includes(q.id));
-    }
-    if (mode === 'exam') {
-        return [...allQuestions]
+        const inc = readExamStats(undefined, certId).incorrectIds;
+        selected = allQuestions.filter((q) => inc.includes(q.id));
+    } else if (mode === 'exam') {
+        selected = [...allQuestions]
             .sort(() => 0.5 - Math.random())
             .slice(0, EXAM_LENGTH);
     }
-    return allQuestions;
+    return selected.map((q) => shuffleQuestionOptions(q));
 }
 
 /** Exact set-match, handling both array and string answers reliably. */
@@ -86,16 +74,38 @@ function isSetCorrect(answerData: unknown, selectedIds: string[]) {
 }
 
 export default function PracticeQuestions() {
+    const cert = useCertification();
     const [searchParams] = useSearchParams();
     const mode = searchParams.get('mode') || 'standard'; // 'standard' | 'weakness' | 'exam'
     const targetQ = searchParams.get('q');
 
-    // Keyed by mode & targetQ so switching modes or selecting a question remounts with a fresh working set
-    return <PracticeSession key={`${mode}:${targetQ || ''}`} mode={mode} targetQuestionId={targetQ} />;
+    if (cert.id === 'aif-c01' && !cert.manifest.practiceQuestions.length) {
+        return <div className="page page--narrow"><div className="empty-state">
+            <h2>Practice questions are under review</h2>
+            <Link to={certRoute(cert.id, '/learn')} className="btn btn--primary">Browse curriculum</Link>
+        </div></div>;
+    }
+    return (
+        <PracticeSession
+            key={`${cert.id}:${mode}:${targetQ || ''}`}
+            certId={cert.id}
+            mode={mode}
+            targetQuestionId={targetQ}
+        />
+    );
 }
 
-function PracticeSession({ mode, targetQuestionId }: {mode: string; targetQuestionId: string | null}) {
-    const [activeSet] = useState(() => buildActiveSet(mode));
+function PracticeSession({
+    certId,
+    mode,
+    targetQuestionId,
+}: {
+    certId: CertificationId;
+    mode: string;
+    targetQuestionId: string | null;
+}) {
+    const [activeSet] = useState(() => buildActiveSet(mode, certId));
+
     const [answered, setAnswered] = useState(false);
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
     const [currentIndex, setCurrentIndex] = useState(() => {
@@ -105,7 +115,7 @@ function PracticeSession({ mode, targetQuestionId }: {mode: string; targetQuesti
         }
         return 0;
     });
-    const [stats, setStats] = useState(loadExamStats);
+    const [stats, setStats] = useState(() => readExamStats(undefined, certId));
     const [isFinished, setIsFinished] = useState(false);
     const [notice, setNotice] = useState<string | null>(null); // inline validation message
 
@@ -196,7 +206,7 @@ function PracticeSession({ mode, targetQuestionId }: {mode: string; targetQuesti
                     next.incorrectIds.push(q.id);
                 }
             });
-            localStorage.setItem('aws_exam_stats', JSON.stringify(next));
+            saveExamStats(next, undefined, certId);
             return next;
         });
         window.dispatchEvent(new Event('storage'));
@@ -209,7 +219,7 @@ function PracticeSession({ mode, targetQuestionId }: {mode: string; targetQuesti
             zIndex: 9999,
             origin: { y: 0.3 },
         });
-    }, [examResult, activeSet, examAnswers]);
+    }, [examResult, activeSet, examAnswers, certId]);
 
     const handleSelect = useCallback((id: string) => {
         if (answered && mode !== 'exam') return;
@@ -235,14 +245,15 @@ function PracticeSession({ mode, targetQuestionId }: {mode: string; targetQuesti
 
         const next = { ...stats, incorrectIds: [...stats.incorrectIds] };
         next.totalAppeared += 1;
+        const rewardId = certId === 'clf-c02' ? curQ.id : `${certId}:${curQ.id}`;
         if (isCorrect) {
             next.correct += 1;
             playSound('correct');
             if (mode === 'weakness') {
                 next.incorrectIds = next.incorrectIds.filter((id) => id !== curQ.id);
-                awardRetryCleared(curQ.id);
+                awardRetryCleared(rewardId);
             } else {
-                awardFirstTryCorrect(curQ.id);
+                awardFirstTryCorrect(rewardId);
             }
             emitBommaEvent(BOMMA_EVENTS.QUIZ_CORRECT, { questionId: curQ.id });
         } else {
@@ -251,15 +262,14 @@ function PracticeSession({ mode, targetQuestionId }: {mode: string; targetQuesti
             emitBommaEvent(BOMMA_EVENTS.QUIZ_INCORRECT, { questionId: curQ.id });
         }
         setStats(next);
-        localStorage.setItem('aws_exam_stats', JSON.stringify(next));
+        saveExamStats(next, undefined, certId);
         window.dispatchEvent(new Event('storage'));
         setAnswered(true);
-    }, [answered, mode, selectedIds, isMulti, answerArr.length, stats, isCorrect, curQ]);
+    }, [answered, mode, selectedIds, isMulti, answerArr.length, stats, isCorrect, curQ, certId]);
 
     const handleResetStats = () => {
         if (!window.confirm('Reset all simulator progress and statistics? This cannot be undone.')) return;
-        const fresh = { totalAppeared: 0, correct: 0, incorrectIds: [] };
-        localStorage.setItem('aws_exam_stats', JSON.stringify(fresh));
+        const fresh = resetExamStats(undefined, certId);
         setStats(fresh);
         window.dispatchEvent(new Event('storage'));
         setCurrentIndex(0);
@@ -369,8 +379,8 @@ function PracticeSession({ mode, targetQuestionId }: {mode: string; targetQuesti
                         the simulator. You have none recorded, so there is nothing to drill yet.
                     </p>
                     <div className="empty-state__actions">
-                        <Link to="/practice-questions" className="btn btn--primary">Run a standard set</Link>
-                        <Link to="/aws/clf-c02" className="btn btn--secondary">Return to dashboard</Link>
+                        <Link to={certRoute(certId, '/practice-questions')} className="btn btn--primary">Run a standard set</Link>
+                        <Link to={certRoute(certId, '')} className="btn btn--secondary">Return to dashboard</Link>
                     </div>
                 </div>
             </div>
@@ -414,8 +424,8 @@ function PracticeSession({ mode, targetQuestionId }: {mode: string; targetQuesti
                         </div>
 
                         <div className="practice-actions">
-                            <Link to="/aws/clf-c02" className="btn btn--primary">Return to dashboard</Link>
-                            <Link to="/practice-questions?mode=weakness" className="btn btn--secondary">
+                            <Link to={certRoute(certId, '')} className="btn btn--primary">Return to dashboard</Link>
+                            <Link to={certRoute(certId, '/practice-questions?mode=weakness')} className="btn btn--secondary">
                                 Review weaknesses
                             </Link>
                         </div>
@@ -454,8 +464,8 @@ function PracticeSession({ mode, targetQuestionId }: {mode: string; targetQuesti
                     </div>
 
                     <div className="practice-actions">
-                        <Link to="/aws/clf-c02" className="btn btn--primary">Return to dashboard</Link>
-                        <Link to="/practice-questions?mode=weakness" className="btn btn--secondary">
+                        <Link to={certRoute(certId, '')} className="btn btn--primary">Return to dashboard</Link>
+                        <Link to={certRoute(certId, '/practice-questions?mode=weakness')} className="btn btn--secondary">
                             Review weaknesses
                         </Link>
                     </div>

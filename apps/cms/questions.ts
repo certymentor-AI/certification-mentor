@@ -208,6 +208,21 @@ export const Questions: CollectionConfig = {
         const rewardPoints = data.rewardPoints ?? 0;
         if (!Number.isSafeInteger(rewardPoints) || rewardPoints < 0)
           throw new APIError('Use nonnegative whole points.', 400);
+        // AIF seed content can only enter as an unpublished draft.
+        if (req.context.importDraft === true && creating && !req.user) {
+          const author = { id: 'aif-import', name: 'aif-import', roles: ['author'] };
+          const next = transition(
+            author,
+            { id: code, stage: 'draft', revision: 0, published: null },
+            { action: 'save', revision: 0, question: question(data) },
+            domains,
+          );
+          return {
+            ...data, stage: next.stage, revision: next.revision, editor: next.editor,
+            changedBy: author.name, needsMappingReview, rewardPoints: 0,
+            live: null, liveRewardPoints: 0, lastAction: 'save', action: 'save',
+          };
+        }
         if (req.context.initialImport === true && creating && !req.user) {
           if (!domain?.topics.includes(data.topic))
             throw new APIError('Unknown topic.', 400);

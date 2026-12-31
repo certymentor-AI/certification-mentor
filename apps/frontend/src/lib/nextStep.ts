@@ -1,23 +1,10 @@
 import type { Progress, ProgressStorage } from './progress';
+import { DEFAULT_CERTIFICATION_ID } from './certifications';
 import { getDomains } from './curriculum';
 import { loadProgress } from './progress';
 
 /**
- * "What should I study next" — decided from facts only.
- *
- * Every value here comes from the persisted answer store (`aws_learning_v1`)
- * and the manifest's verified question counts. Nothing is estimated, no
- * mastery or readiness percentage is produced, and a topic that has never
- * been practised reports zero rather than an invented score.
- *
- * Priority order:
- *   1. retry      — questions answered incorrectly at least once still owe a
- *                   retry; clearing them is the highest-value next action.
- *   2. resume     — a topic with questions attempted but not exhausted.
- *   3. start      — the first unpractised topic with verified content.
- *   4. complete   — every verified question has been attempted.
- *
- * Pure and storage-injected so it can be unit tested without a DOM.
+ * "What should I study next" — decided from facts only, scoped per certification.
  */
 
 /** Per-topic real numbers for a domain topic, or zeros if never practised. */
@@ -35,13 +22,10 @@ export function topicProgress(progress: Progress | null, domainNumber: string | 
 }
 
 /**
- * Per-domain totals across the manifest's topics. `attempted` and `retryCount`
- * are counts of real answers; `verified` is the manifest's verified total for
- * the domain. The two are reported separately and never combined into a
- * percentage of "mastery".
+ * Per-domain totals across a certification manifest's topics.
  */
-export function domainProgress(progress: Progress) {
-    return getDomains().map((domain) => {
+export function domainProgress(progress: Progress, certId: string = DEFAULT_CERTIFICATION_ID) {
+    return getDomains(certId).map((domain) => {
         let attempted = 0;
         let retryCount = 0;
         let practisedTopics = 0;
@@ -70,15 +54,16 @@ export function domainProgress(progress: Progress) {
 }
 
 /**
- * The single next action to take, or null when there is genuinely nothing
- * left to do (every verified question attempted and no retries owed).
+ * The single next action to take for a certification, or null when no verified
+ * topic remains unpractised and no retries are owed.
  */
-export function suggestNextStep(storage?: ProgressStorage | null) {
-    const progress = loadProgress(storage);
+export function suggestNextStep(storage?: ProgressStorage | null, certId: string = DEFAULT_CERTIFICATION_ID) {
+    const progress = loadProgress(storage, certId);
+    const domains = getDomains(certId);
 
     // 1. Topics owing a retry — pick the one with the most outstanding.
     let retryChoice = null;
-    for (const domain of getDomains()) {
+    for (const domain of domains) {
         for (const topic of domain.topics) {
             const stats = topicProgress(progress, domain.number, topic.slug);
             if (stats.retryCount > 0
@@ -97,7 +82,7 @@ export function suggestNextStep(storage?: ProgressStorage | null) {
     }
 
     // 2. A topic partially practised — resume it before starting something new.
-    for (const domain of getDomains()) {
+    for (const domain of domains) {
         for (const topic of domain.topics) {
             if (topic.verifiedCount === 0) continue;
             const stats = topicProgress(progress, domain.number, topic.slug);
@@ -113,7 +98,7 @@ export function suggestNextStep(storage?: ProgressStorage | null) {
     }
 
     // 3. The first unpractised topic that has verified content.
-    for (const domain of getDomains()) {
+    for (const domain of domains) {
         for (const topic of domain.topics) {
             if (topic.verifiedCount === 0) continue;
             const stats = topicProgress(progress, domain.number, topic.slug);

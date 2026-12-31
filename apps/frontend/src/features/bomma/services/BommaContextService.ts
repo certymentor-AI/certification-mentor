@@ -1,5 +1,6 @@
 import type { BommaLearningContext } from '../types';
-import { getDomain, getTopic, TOTALS } from '../../../lib/curriculum';
+import { getCertificationConfig, resolveCertificationId } from '../../../lib/certifications';
+import { getDomain, getTopic, getTotals } from '../../../lib/curriculum';
 import { loadProgress } from '../../../lib/progress';
 import { suggestNextStep, topicProgress } from '../../../lib/nextStep';
 
@@ -7,17 +8,20 @@ import { suggestNextStep, topicProgress } from '../../../lib/nextStep';
  * Resolve the current route + local learning state into a structured BommaLearningContext.
  * Uses only authorized application data (curriculum manifest + local progress).
  * Never includes personal information or unrelated app data.
- *
- * @param {string} pathname
- * @param {object} [options]
- * @param {Storage} [options.storage]
- * @param {boolean} [options.isAssessmentActive]
- * @param {object} [options.activeQuestion]
- * @returns {import('../types/index').BommaLearningContext}
  */
-export function buildLearningContext(pathname = '/', options: { storage?: import('../../../lib/progress').ProgressStorage | null; isAssessmentActive?: boolean; activeQuestion?: { domain?: string } } = {}): BommaLearningContext {
+export function buildLearningContext(
+    pathname = '/',
+    options: {
+        storage?: import('../../../lib/progress').ProgressStorage | null;
+        isAssessmentActive?: boolean;
+        activeQuestion?: { domain?: string };
+    } = {},
+): BommaLearningContext {
+    const certId = resolveCertificationId(pathname);
+    const cert = getCertificationConfig(certId);
+    const totals = getTotals(certId);
     const storage = options.storage;
-    const progress = loadProgress(storage);
+    const progress = loadProgress(storage, certId);
 
     // Aggregate real attempted & correct counts across all topics
     let totalAttempted = 0;
@@ -27,14 +31,16 @@ export function buildLearningContext(pathname = '/', options: { storage?: import
         totalCorrect += topic.correctFirstAttempt || 0;
     }
 
-    const totalVerified = TOTALS.practiceEligible || 1;
-    const learningProgress = Math.min(100, Math.round((totalAttempted / totalVerified) * 100));
+    const totalVerified = totals.practiceEligible || 0;
+    const learningProgress = totalVerified > 0
+        ? Math.min(100, Math.round((totalAttempted / totalVerified) * 100))
+        : 0;
 
     const baseContext = {
         route: pathname,
         pageType: 'dashboard',
-        certificationId: 'aws-clf-c02',
-        certificationName: 'AWS Certified Cloud Practitioner (CLF-C02)',
+        certificationId: `aws-${cert.id}`,
+        certificationName: cert.fullName,
         learningProgress,
         quizPerformance: {
             attempted: totalAttempted,
@@ -44,16 +50,19 @@ export function buildLearningContext(pathname = '/', options: { storage?: import
         isModuleCompleted: false,
     };
 
+    // Strip `/aws/<certId>` prefix so both `/learn/...` and `/aws/aif-c01/learn/...` resolve identically.
+    const subPath = pathname.replace(/^\/aws\/(?:clf-c02|aif-c01)(?=\/|$)/i, '') || '/';
+
     // Match /learn/:domain/:topic
-    const lessonMatch = pathname.match(/^\/learn\/(\d+)\/([^/]+)/);
+    const lessonMatch = subPath.match(/^\/learn\/(\d+)\/([^/]+)/);
     if (lessonMatch) {
         const domainNum = Number(lessonMatch[1]);
         const topicSlug = lessonMatch[2];
-        const domain = getDomain(domainNum);
-        const topic = getTopic(domainNum, topicSlug);
+        const domain = getDomain(domainNum, certId);
+        const topic = getTopic(domainNum, topicSlug, certId);
         const stats = topicProgress(progress, domainNum, topicSlug);
         const isModuleCompleted = Boolean(
-            topic && topic.verifiedCount > 0 && stats.attempted >= topic.verifiedCount && stats.retryCount === 0
+            topic && topic.verifiedCount > 0 && stats.attempted >= topic.verifiedCount && stats.retryCount === 0,
         );
 
         return {
@@ -69,15 +78,15 @@ export function buildLearningContext(pathname = '/', options: { storage?: import
         };
     }
 
-    if (pathname.startsWith('/learn')) {
+    if (subPath.startsWith('/learn')) {
         return {
             ...baseContext,
             pageType: 'curriculum',
-            currentTopic: 'CLF-C02 Curriculum Overview',
+            currentTopic: `${cert.code} Curriculum Overview`,
         };
     }
 
-    if (pathname.startsWith('/practice-questions')) {
+    if (subPath.startsWith('/practice-questions')) {
         return {
             ...baseContext,
             pageType: 'quiz',
@@ -85,7 +94,7 @@ export function buildLearningContext(pathname = '/', options: { storage?: import
         };
     }
 
-    if (pathname.startsWith('/flashcards')) {
+    if (subPath.startsWith('/flashcards')) {
         return {
             ...baseContext,
             pageType: 'flashcards',
@@ -93,8 +102,8 @@ export function buildLearningContext(pathname = '/', options: { storage?: import
         };
     }
 
-    if (pathname.startsWith('/cheatsheets/')) {
-        const sheetId = pathname.replace('/cheatsheets/', '').replace(/\.html$/i, '');
+    if (subPath.startsWith('/cheatsheets/')) {
+        const sheetId = subPath.replace('/cheatsheets/', '').replace(/\.html$/i, '');
         return {
             ...baseContext,
             pageType: 'cheatsheet',
@@ -105,7 +114,7 @@ export function buildLearningContext(pathname = '/', options: { storage?: import
     }
 
     // Dashboard: enrich with next recommended step
-    const next = suggestNextStep(storage);
+    const next = suggestNextStep(storage, certId);
     return {
         ...baseContext,
         pageType: 'dashboard',
@@ -116,9 +125,6 @@ export function buildLearningContext(pathname = '/', options: { storage?: import
 /**
  * Format learning context into a safe, bounded reference block for the AI prompt.
  * Treats all fields as untrusted data.
- *
- * @param {import('../types/index').BommaLearningContext} ctx
- * @returns {string}
  */
 export function formatContextForPrompt(ctx: BommaLearningContext) {
     if (!ctx) return '';

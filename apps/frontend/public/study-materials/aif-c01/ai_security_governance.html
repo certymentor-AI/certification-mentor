@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Domain 5: Security, Compliance &amp; Governance (14%)</title>
+</head>
+<body>
+  <h1>Domain 5: Security, Compliance &amp; Governance for AI Solutions (14%)</h1>
+  <p>Domain 5 covers protecting AI models, prompts, and training datasets, securing network &amp; identity boundaries, and enforcing compliance and data governance.</p>
+
+  <div class="pillar">
+    <h2>AWS Services for Securing &amp; Governing AI</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>AWS Service</th>
+          <th>Purpose in AI Solutions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>AWS IAM</strong></td><td>Identity &amp; access management (users, groups, roles, least-privilege policies); separates Authentication vs. Authorization.</td></tr>
+        <tr><td><strong>AWS KMS</strong></td><td>Create, rotate, and manage customer-managed encryption keys for data at rest (S3, Bedrock custom models, SageMaker).</td></tr>
+        <tr><td><strong>AWS Secrets Manager</strong></td><td>Store and automatically rotate API keys and database credentials used by AI agents.</td></tr>
+        <tr><td><strong>AWS PrivateLink</strong></td><td>Private VPC-to-Bedrock/SageMaker connectivity over the AWS network without traversing the public internet.</td></tr>
+        <tr><td><strong>Amazon Macie</strong></td><td>ML-powered sensitive data (PII, financial, credentials) discovery in Amazon S3 buckets.</td></tr>
+        <tr><td><strong>AWS CloudTrail</strong></td><td>Records AWS API calls and account activity (who invoked Bedrock, when, from what IP) for auditing.</td></tr>
+        <tr><td><strong>Amazon CloudWatch</strong></td><td>Operational monitoring, metrics, logs, and alarms (latency, invocation errors, token usage).</td></tr>
+        <tr><td><strong>AWS Config</strong></td><td>Tracks resource configuration history and checks compliance rules (e.g., S3 encryption enabled).</td></tr>
+        <tr><td><strong>AWS Artifact &amp; Audit Manager</strong></td><td>Artifact provides AWS compliance reports (SOC, ISO, BAA); Audit Manager automates customer audit evidence collection.</td></tr>
+        <tr><td><strong>Amazon Inspector</strong></td><td>Automated vulnerability (CVE) scanning for EC2, ECR container images, and Lambda functions.</td></tr>
+        <tr><td><strong>AWS Trusted Advisor</strong></td><td>Proactive account best-practice recommendations across security, cost, fault tolerance, and service quotas.</td></tr>
+        <tr><td><strong>Bedrock AgentCore Identity &amp; Policy</strong></td><td>Enforces fine-grained identity and action boundaries for production AI agents.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pillar">
+    <h2>Key Security Concepts to Distinguish</h2>
+    <ul>
+      <li><strong>AWS Shared Responsibility Model:</strong> AWS secures infrastructure <em>OF</em> the cloud (physical GPU hardware, hypervisor, Bedrock managed platform); Customers secure workloads <em>IN</em> the cloud (IAM roles, S3 data protection, KMS keys, Guardrails, prompt validation).</li>
+      <li><strong>Encryption at rest vs. in transit:</strong> At rest = data stored on disk/S3/vector DBs encrypted via AWS KMS; In transit = data moving across networks protected via TLS/HTTPS.</li>
+      <li><strong>Authentication vs. Authorization:</strong> Authentication verifies <em>who</em> you are; Authorization defines <em>what</em> actions/resources you are permitted to access via IAM policies.</li>
+      <li><strong>Data privacy vs. Data security:</strong> Security protects data from unauthorized access/breaches; Privacy governs proper collection, consent, residency, retention, and non-disclosure of personal data. (Amazon Bedrock never uses customer prompts to train shared base models.)</li>
+      <li><strong>Source citation &amp; Data lineage:</strong> Documenting dataset origins, transformations, and RAG citations via data catalogs and SageMaker Model Cards.</li>
+    </ul>
+  </div>
+
+  <div class="pillar">
+    <h2>Governance Frameworks &amp; Data Strategies</h2>
+    <div class="exam-tip">
+      <h4>Generative AI Security Scoping Matrix &amp; Compliance</h4>
+      <p>The <strong>AWS Generative AI Security Scoping Matrix</strong> categorizes AI usage across 5 scopes (consumer apps, enterprise SaaS, pre-trained APIs, fine-tuned models, and self-trained models) to clarify security ownership. Combine this with <strong>data residency</strong> (Region pinning), <strong>retention/lifecycle rules</strong>, <strong>ISO/SOC</strong> compliance standards, and team training.</p>
+    </div>
+  </div>
+</body>
+</html>
