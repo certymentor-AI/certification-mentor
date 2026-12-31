@@ -1,0 +1,2333 @@
+{
+  "reportVersion": "1.0.0",
+  "generatedAt": "2026-12-31T08:10:25.794Z",
+  "generator": "scripts/question-data/aif-c01/aif-c01-bank.mjs",
+  "taxonomy": {
+    "basis": "Official AWS Certified AI Practitioner (AIF-C01) Exam Guide.",
+    "canonicalDomains": [
+      {
+        "name": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatements": [
+          {
+            "id": "1.1",
+            "statement": "Explain basic AI concepts and terminologies."
+          },
+          {
+            "id": "1.2",
+            "statement": "Identify practical use cases for AI."
+          },
+          {
+            "id": "1.3",
+            "statement": "Describe the AI/ML development lifecycle."
+          }
+        ]
+      },
+      {
+        "name": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatements": [
+          {
+            "id": "2.1",
+            "statement": "Explain the basic concepts of generative AI (GenAI)."
+          },
+          {
+            "id": "2.2",
+            "statement": "Understand the capabilities and limitations of GenAI for solving business problems."
+          },
+          {
+            "id": "2.3",
+            "statement": "Describe AWS infrastructure and technologies for building GenAI applications."
+          }
+        ]
+      },
+      {
+        "name": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatements": [
+          {
+            "id": "3.1",
+            "statement": "Describe design considerations for applications that use foundation models (FMs)."
+          },
+          {
+            "id": "3.2",
+            "statement": "Choose effective prompt engineering techniques."
+          },
+          {
+            "id": "3.3",
+            "statement": "Describe the training and fine-tuning process for FMs."
+          },
+          {
+            "id": "3.4",
+            "statement": "Describe methods to evaluate FM performance."
+          }
+        ]
+      },
+      {
+        "name": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatements": [
+          {
+            "id": "4.1",
+            "statement": "Explain the development of AI systems that are responsible."
+          },
+          {
+            "id": "4.2",
+            "statement": "Recognize the importance of transparent and explainable models."
+          }
+        ]
+      },
+      {
+        "name": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatements": [
+          {
+            "id": "5.1",
+            "statement": "Explain methods to secure AI systems."
+          },
+          {
+            "id": "5.2",
+            "statement": "Recognize governance and compliance regulations for AI systems."
+          }
+        ]
+      }
+    ]
+  },
+  "verificationSources": {
+    "officialExamGuide": {
+      "id": "aif-c01-exam-guide",
+      "title": "AWS Certified AI Practitioner (AIF-C01) Exam Guide",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
+      "kind": "exam-guide",
+      "domains": [
+        {
+          "number": 1,
+          "name": "Fundamentals of AI and ML",
+          "weightPercent": 20
+        },
+        {
+          "number": 2,
+          "name": "Fundamentals of Generative AI",
+          "weightPercent": 24
+        },
+        {
+          "number": 3,
+          "name": "Applications of Foundation Models",
+          "weightPercent": 28
+        },
+        {
+          "number": 4,
+          "name": "Guidelines for Responsible AI",
+          "weightPercent": 14
+        },
+        {
+          "number": 5,
+          "name": "Security, Compliance, and Governance for AI Solutions",
+          "weightPercent": 14
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "q1",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.1",
+      "topic": "AI & ML Concepts and Learning Types",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+          "excerpt": "Supervised learning algorithms learn from labeled training data to predict outcomes for new observations."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.1",
+      "topic": "AI & ML Concepts and Learning Types",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/machine-learning/latest/dg/types-of-ml-models.html",
+          "excerpt": "Regression models predict a numeric value, while classification models predict discrete class membership."
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.1",
+      "topic": "AI & ML Concepts and Learning Types",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/k-means.html",
+          "excerpt": "K-means is an unsupervised learning algorithm that finds discrete groupings within unlabeled data."
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.1",
+      "topic": "AI & ML Concepts and Learning Types",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/what-is/reinforcement-learning/",
+          "excerpt": "Reinforcement learning trains software to make decisions through trial and error using rewards and penalties."
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.1",
+      "topic": "AI & ML Concepts and Learning Types",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/machine-learning/latest/dg/model-fit-underfitting-vs-overfitting.html",
+          "excerpt": "Overfitting happens when a model learns noise and details in training data so closely that it hurts performance on new data."
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.1",
+      "topic": "AI & ML Concepts and Learning Types",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/what-is/deep-learning/",
+          "excerpt": "Deep learning is a method in artificial intelligence that teaches computers to process data using multilayer neural networks."
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.2",
+      "topic": "AWS Managed AI Services",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
+          "excerpt": "Amazon Rekognition makes it easy to add image and video analysis to applications using proven deep learning technology."
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.2",
+      "topic": "AWS Managed AI Services",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+          "excerpt": "Amazon Textract automatically extracts printed text, handwriting, layout elements, and data from scanned documents."
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.2",
+      "topic": "AWS Managed AI Services",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+          "excerpt": "Amazon Comprehend is a natural-language processing (NLP) service that uses machine learning to uncover valuable insights in text."
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.2",
+      "topic": "AWS Managed AI Services",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+          "excerpt": "Amazon Transcribe converts speech to text, whereas Amazon Polly turns text into lifelike speech."
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.2",
+      "topic": "AWS Managed AI Services",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
+          "excerpt": "Amazon Lex is a fully managed AI service with advanced natural language models to design, build, test, and deploy conversational interfaces."
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.2",
+      "topic": "AWS Managed AI Services",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/kendra/latest/dg/what-is-kendra.html",
+          "excerpt": "Amazon Kendra is an intelligent search service powered by machine learning that lets users search unstructured data using natural language."
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.3",
+      "topic": "AI/ML Development Lifecycle & MLOps",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+          "excerpt": "Amazon SageMaker is a fully managed service that brings together a broad set of tools to enable high-performance, low-cost machine learning."
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.3",
+      "topic": "AI/ML Development Lifecycle & MLOps",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/machine-learning/latest/dg/binary-model-insights.html",
+          "excerpt": "Recall measures a classification model's ability to identify all relevant positive instances."
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.3",
+      "topic": "AI/ML Development Lifecycle & MLOps",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html",
+          "excerpt": "Amazon SageMaker Model Monitor monitors the quality of machine learning models in production and alerts when deviations occur."
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.3",
+      "topic": "AI/ML Development Lifecycle & MLOps",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html",
+          "excerpt": "The ML lifecycle spans business goal identification, ML framing, data processing, model development, deployment, and monitoring."
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.3",
+      "topic": "AI/ML Development Lifecycle & MLOps",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/machine-learning/latest/dg/binary-model-insights.html",
+          "excerpt": "F1 score combines precision and recall and is useful when evaluating binary classifiers with imbalanced classes."
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.2",
+      "topic": "Practical AI Use Cases & Model Fit",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html",
+          "excerpt": "Use batch transform when you need to get inferences for an entire dataset offline and do not need a persistent endpoint."
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.2",
+      "topic": "Practical AI Use Cases & Model Fit",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/well-architected-machine-learning.html",
+          "excerpt": "Before choosing ML, evaluate whether a problem requires prediction or can be solved more reliably with deterministic rules."
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 1,
+        "label": "Domain 1: Fundamentals of AI and ML",
+        "weightPercent": 20,
+        "taskStatement": "1.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 1,
+      "taskStatement": "1.1",
+      "topic": "Practical AI Use Cases & Model Fit",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/what-is/structured-data/",
+          "excerpt": "Unstructured data such as images, audio, video, and free text does not conform to a predefined tabular data model."
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.1",
+      "topic": "Generative AI & LLM Fundamentals",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+          "excerpt": "Foundation models process text as tokens—units of text such as words or parts of words—and pricing is typically based on token counts."
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.1",
+      "topic": "Generative AI & LLM Fundamentals",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
+          "excerpt": "Embeddings are numerical representations of real-world objects that machine learning systems use to understand relationships and semantic similarity."
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.1",
+      "topic": "Generative AI & LLM Fundamentals",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/what-is/foundation-models/",
+          "excerpt": "Foundation models are large-scale machine learning models pre-trained on vast amounts of data that can be adapted for a wide range of tasks."
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.1",
+      "topic": "Generative AI & LLM Fundamentals",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/",
+          "excerpt": "A transformer model is a neural network that learns context and meaning by tracking relationships in sequential data through attention."
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.1",
+      "topic": "Generative AI & LLM Fundamentals",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/what-is/generative-ai/",
+          "excerpt": "Diffusion models create new data such as images by gradually adding and then learning to remove Gaussian noise."
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.2",
+      "topic": "Generative AI & LLM Fundamentals",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+          "excerpt": "Hallucinations occur when an FM generates content that is factually incorrect or ungrounded in source material."
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.1",
+      "topic": "Generative AI & LLM Fundamentals",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters.html",
+          "excerpt": "Models have a maximum context window that limits the combined length of input tokens and generated output tokens."
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.1",
+      "topic": "Generative AI & LLM Fundamentals",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/bedrock/nova/",
+          "excerpt": "Multimodal foundation models can understand and generate across multiple modalities including text, images, and video."
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.3",
+      "topic": "AWS GenAI Services & Infrastructure",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+          "excerpt": "Amazon Bedrock is a fully managed service that makes foundation models from leading AI startups and Amazon available via a unified API."
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.3",
+      "topic": "AWS GenAI Services & Infrastructure",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html",
+          "excerpt": "Amazon Q Developer is a generative AI-powered assistant for software development that helps write, test, debug, and transform code."
+        }
+      ]
+    },
+    {
+      "id": "q31",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.3",
+      "topic": "AWS GenAI Services & Infrastructure",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html",
+          "excerpt": "Amazon Q Business is a generative AI-powered assistant that answers questions, provides summaries, and generates content based on enterprise data."
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.3",
+      "topic": "AWS GenAI Services & Infrastructure",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
+          "excerpt": "Amazon SageMaker JumpStart provides access to publicly available and proprietary foundation models that can be customized and deployed."
+        }
+      ]
+    },
+    {
+      "id": "q33",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.3",
+      "topic": "AWS GenAI Services & Infrastructure",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/bedrock/partyrock/",
+          "excerpt": "PartyRock is a generative AI app-building playground powered by Amazon Bedrock that requires no coding."
+        }
+      ]
+    },
+    {
+      "id": "q34",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.3",
+      "topic": "AWS GenAI Services & Infrastructure",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/bedrock/",
+          "excerpt": "Amazon Bedrock lowers the barrier to building generative AI applications with serverless access to leading FMs."
+        }
+      ]
+    },
+    {
+      "id": "q35",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.3",
+      "topic": "AWS GenAI Services & Infrastructure",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/bedrock/agentcore/",
+          "excerpt": "Amazon Bedrock AgentCore enables deploying and operating secure, scalable AI agents in production."
+        }
+      ]
+    },
+    {
+      "id": "q36",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.1",
+      "topic": "Agentic AI & Multi-Agent Patterns",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html",
+          "excerpt": "Agents for Amazon Bedrock orchestrate multi-step tasks by reasoning, querying knowledge bases, and invoking APIs."
+        }
+      ]
+    },
+    {
+      "id": "q37",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.1",
+      "topic": "Agentic AI & Multi-Agent Patterns",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/what-is/model-context-protocol/",
+          "excerpt": "Model Context Protocol (MCP) is an open standard that streamlines how AI applications connect to external tools and data sources."
+        }
+      ]
+    },
+    {
+      "id": "q38",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.1",
+      "topic": "Agentic AI & Multi-Agent Patterns",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html",
+          "excerpt": "Multi-agent collaboration lets specialized agents work together under a supervisor agent to solve complex tasks."
+        }
+      ]
+    },
+    {
+      "id": "q39",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.1",
+      "topic": "Agentic AI & Multi-Agent Patterns",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-memory.html",
+          "excerpt": "Memory retention in Bedrock Agents preserves context and summaries across sessions without modifying model weights."
+        }
+      ]
+    },
+    {
+      "id": "q40",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.3",
+      "topic": "Agentic AI & Multi-Agent Patterns",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html",
+          "excerpt": "Agents for Amazon Bedrock execute multi-step tasks across company systems by invoking AWS Lambda functions via action groups."
+        }
+      ]
+    },
+    {
+      "id": "q41",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.3",
+      "topic": "GenAI Business Value & Token Pricing",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+          "excerpt": "On-Demand pricing charges per token processed, while Provisioned Throughput reserves dedicated model units for steady high throughput."
+        }
+      ]
+    },
+    {
+      "id": "q42",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.2",
+      "topic": "GenAI Business Value & Token Pricing",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html",
+          "excerpt": "Evaluate GenAI applications against measurable business metrics such as productivity gains, cost per interaction, and customer satisfaction."
+        }
+      ]
+    },
+    {
+      "id": "q43",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.3",
+      "topic": "GenAI Business Value & Token Pricing",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "excerpt": "Right-sizing models, managing token counts, and caching repeated prompt prefixes help optimize generative AI inference costs."
+        }
+      ]
+    },
+    {
+      "id": "q44",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 2,
+        "label": "Domain 2: Fundamentals of Generative AI",
+        "weightPercent": 24,
+        "taskStatement": "2.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 2,
+      "taskStatement": "2.2",
+      "topic": "GenAI Business Value & Token Pricing",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html",
+          "excerpt": "Selecting an FM requires balancing task performance, latency, cost, modalities, context window size, and regional availability."
+        }
+      ]
+    },
+    {
+      "id": "q45",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.1",
+      "topic": "Amazon Bedrock & RAG Architecture",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+          "excerpt": "Amazon Bedrock Knowledge Bases implements Retrieval-Augmented Generation (RAG) to ground FM responses in your private data sources."
+        }
+      ]
+    },
+    {
+      "id": "q46",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.1",
+      "topic": "Amazon Bedrock & RAG Architecture",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+          "excerpt": "At query time, the user prompt is converted into a vector embedding to retrieve semantically similar chunks from the vector store."
+        }
+      ]
+    },
+    {
+      "id": "q47",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.1",
+      "topic": "Amazon Bedrock & RAG Architecture",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "excerpt": "Amazon Bedrock Knowledge Bases supports vector stores including Amazon OpenSearch Serverless, Amazon Aurora, and Amazon RDS for PostgreSQL."
+        }
+      ]
+    },
+    {
+      "id": "q48",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.1",
+      "topic": "Amazon Bedrock & RAG Architecture",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html",
+          "excerpt": "Amazon Bedrock provides access to foundation models from Amazon, Anthropic, Cohere, Meta, Mistral AI, Stability AI, and AI21 Labs."
+        }
+      ]
+    },
+    {
+      "id": "q49",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.1",
+      "topic": "Amazon Bedrock & RAG Architecture",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html",
+          "excerpt": "Amazon Bedrock Prompt Management helps you create, evaluate, version, and share prompts across your generative AI applications."
+        }
+      ]
+    },
+    {
+      "id": "q50",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.1",
+      "topic": "Amazon Bedrock & RAG Architecture",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters.html",
+          "excerpt": "Lower temperature values produce more deterministic and focused outputs, while higher values produce more random and creative outputs."
+        }
+      ]
+    },
+    {
+      "id": "q51",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.1",
+      "topic": "Amazon Bedrock & RAG Architecture",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters.html",
+          "excerpt": "Response length and stop sequences allow applications to bound and terminate generated FM responses."
+        }
+      ]
+    },
+    {
+      "id": "q52",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.1",
+      "topic": "Amazon Bedrock & RAG Architecture",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "excerpt": "Prompt caching allows you to cache frequently used prompt prefixes to reduce latency and input token costs."
+        }
+      ]
+    },
+    {
+      "id": "q53",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.1",
+      "topic": "Amazon Bedrock & RAG Architecture",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-neptune.html",
+          "excerpt": "Amazon Neptune Analytics integrates with Amazon Bedrock Knowledge Bases to enable GraphRAG over connected data."
+        }
+      ]
+    },
+    {
+      "id": "q54",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.2",
+      "topic": "Prompt Engineering & Prompt Risks",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+          "excerpt": "Few-shot prompting includes a small number of examples inside the prompt to guide the model on desired output structure."
+        }
+      ]
+    },
+    {
+      "id": "q55",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.2",
+      "topic": "Prompt Engineering & Prompt Risks",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+          "excerpt": "Chain-of-thought prompting guides models to break complex reasoning tasks into intermediate steps."
+        }
+      ]
+    },
+    {
+      "id": "q56",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.2",
+      "topic": "Prompt Engineering & Prompt Risks",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-diffusion-1-0.html",
+          "excerpt": "Negative prompts let you specify concepts, objects, or styles that you want the image generation model to omit."
+        }
+      ]
+    },
+    {
+      "id": "q57",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.2",
+      "topic": "Prompt Engineering & Prompt Risks",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+          "excerpt": "Clear instructions, relevant context, output constraints, and iterative testing are core prompt engineering best practices."
+        }
+      ]
+    },
+    {
+      "id": "q58",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.2",
+      "topic": "Prompt Engineering & Prompt Risks",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+          "excerpt": "Prompt attacks such as prompt injection and jailbreaking attempt to subvert system instructions and safety controls."
+        }
+      ]
+    },
+    {
+      "id": "q59",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.2",
+      "topic": "Prompt Engineering & Prompt Risks",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html",
+          "excerpt": "Prompt templates define reusable structures with input variables that applications populate at runtime."
+        }
+      ]
+    },
+    {
+      "id": "q60",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.2",
+      "topic": "Prompt Engineering & Prompt Risks",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+          "excerpt": "Prompt attacks can arrive through untrusted user or retrieved inputs to alter intended model behavior."
+        }
+      ]
+    },
+    {
+      "id": "q61",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.3",
+      "topic": "FM Training, Fine-Tuning & Customization",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+          "excerpt": "Fine-tuning adapts a foundation model to specific tasks, styles, or domains using labeled training examples."
+        }
+      ]
+    },
+    {
+      "id": "q62",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.3",
+      "topic": "FM Training, Fine-Tuning & Customization",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models-continued-pretraining.html",
+          "excerpt": "Continued pre-training trains a base FM on your own unlabeled data to help it learn domain-specific knowledge."
+        }
+      ]
+    },
+    {
+      "id": "q63",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.3",
+      "topic": "FM Training, Fine-Tuning & Customization",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html",
+          "excerpt": "Amazon Bedrock Model Distillation transfers knowledge from a large teacher model to a smaller, faster, more cost-efficient student model."
+        }
+      ]
+    },
+    {
+      "id": "q64",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.3",
+      "topic": "FM Training, Fine-Tuning & Customization",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/",
+          "excerpt": "RLHF incorporates human feedback into the training loop to align model outputs with human preferences and safety."
+        }
+      ]
+    },
+    {
+      "id": "q65",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.3",
+      "topic": "FM Training, Fine-Tuning & Customization",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html",
+          "excerpt": "Follow an incremental customization approach starting with prompt engineering, then RAG, and only using fine-tuning when needed."
+        }
+      ]
+    },
+    {
+      "id": "q66",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.3",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.3",
+      "topic": "FM Training, Fine-Tuning & Customization",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "excerpt": "Prepare high-quality, representative, and well-governed datasets formatted as prompt-completion pairs before customizing an FM."
+        }
+      ]
+    },
+    {
+      "id": "q67",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.4",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.4",
+      "topic": "FM Evaluation & Inference Optimization",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html",
+          "excerpt": "Automated text evaluation metrics include ROUGE for summarization, BLEU for translation, and semantic similarity scores like BERTScore."
+        }
+      ]
+    },
+    {
+      "id": "q68",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.4",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.4",
+      "topic": "FM Evaluation & Inference Optimization",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation.html",
+          "excerpt": "Amazon Bedrock Model Evaluation lets you evaluate, compare, and select FMs using automatic metrics, LLM-as-a-judge, or human evaluators."
+        }
+      ]
+    },
+    {
+      "id": "q69",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.4",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.4",
+      "topic": "FM Evaluation & Inference Optimization",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-type-human.html",
+          "excerpt": "Human-based model evaluation assesses subjective qualities like helpfulness, tone, and factual accuracy."
+        }
+      ]
+    },
+    {
+      "id": "q70",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.4",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.4",
+      "topic": "FM Evaluation & Inference Optimization",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-rag.html",
+          "excerpt": "RAG evaluation measures both retrieval performance and generation faithfulness to retrieved context."
+        }
+      ]
+    },
+    {
+      "id": "q71",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.1",
+      "topic": "FM Evaluation & Inference Optimization",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html",
+          "excerpt": "Amazon Bedrock supports streaming responses for low-latency interactive apps and batch inference for large offline datasets."
+        }
+      ]
+    },
+    {
+      "id": "q72",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 3,
+        "label": "Domain 3: Applications of Foundation Models",
+        "weightPercent": 28,
+        "taskStatement": "3.4",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 3,
+      "taskStatement": "3.4",
+      "topic": "FM Evaluation & Inference Optimization",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html",
+          "excerpt": "Align FM evaluation with business outcomes including task completion rate, user satisfaction, and cost per interaction."
+        }
+      ]
+    },
+    {
+      "id": "q73",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.1",
+      "topic": "Responsible AI Principles & Bias Mitigation",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/ai/responsible-ai/",
+          "excerpt": "AWS promotes Responsible AI across dimensions including fairness, explainability, privacy and security, safety, robustness, and transparency."
+        }
+      ]
+    },
+    {
+      "id": "q74",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.1",
+      "topic": "Responsible AI Principles & Bias Mitigation",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-fairness-and-explainability.html",
+          "excerpt": "Bias can originate in training data when historical decisions or underrepresented groups skew model predictions."
+        }
+      ]
+    },
+    {
+      "id": "q75",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.1",
+      "topic": "Responsible AI Principles & Bias Mitigation",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+          "excerpt": "Amazon Bedrock Guardrails evaluates user inputs and FM responses against content filters, denied topics, sensitive information filters, and contextual grounding checks."
+        }
+      ]
+    },
+    {
+      "id": "q76",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.1",
+      "topic": "Responsible AI Principles & Bias Mitigation",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+          "excerpt": "Contextual grounding checks in Amazon Bedrock Guardrails detect hallucinations by verifying responses against source information."
+        }
+      ]
+    },
+    {
+      "id": "q77",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.1",
+      "topic": "Responsible AI Principles & Bias Mitigation",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation.html",
+          "excerpt": "Amazon Rekognition Content Moderation detects inappropriate, unwanted, or offensive content in images and videos."
+        }
+      ]
+    },
+    {
+      "id": "q78",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.1",
+      "topic": "Responsible AI Principles & Bias Mitigation",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html",
+          "excerpt": "Generative AI deployments must manage legal and trust risks including intellectual property concerns, bias, and hallucinations."
+        }
+      ]
+    },
+    {
+      "id": "q79",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.1",
+      "topic": "Responsible AI Principles & Bias Mitigation",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/sustainability-pillar.html",
+          "excerpt": "Right-sizing models and reusing pre-trained foundation models minimizes compute energy consumption."
+        }
+      ]
+    },
+    {
+      "id": "q80",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.1",
+      "topic": "Responsible AI Principles & Bias Mitigation",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-post-training-bias.html",
+          "excerpt": "Subgroup bias metrics measure disparities in model predictions and accuracy across sensitive demographic groups."
+        }
+      ]
+    },
+    {
+      "id": "q81",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.2",
+      "topic": "Transparent & Explainable AI",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-fairness-and-explainability.html",
+          "excerpt": "Amazon SageMaker Clarify helps detect potential bias in training data and models and explains how models make predictions."
+        }
+      ]
+    },
+    {
+      "id": "q82",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.2",
+      "topic": "Transparent & Explainable AI",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+          "excerpt": "Amazon SageMaker Model Cards document critical details about ML models including intended uses, risk ratings, and evaluation metrics."
+        }
+      ]
+    },
+    {
+      "id": "q83",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.2",
+      "topic": "Transparent & Explainable AI",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html",
+          "excerpt": "Amazon Augmented AI (Amazon A2I) makes it easy to build workflows required for human review of ML predictions."
+        }
+      ]
+    },
+    {
+      "id": "q84",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.2",
+      "topic": "Transparent & Explainable AI",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html",
+          "excerpt": "Model explainability helps stakeholders understand why predictions are made, balancing predictive performance against interpretability."
+        }
+      ]
+    },
+    {
+      "id": "q85",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.2",
+      "topic": "Transparent & Explainable AI",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/ai/responsible-ai/",
+          "excerpt": "Human-centered design for explainable AI includes clear AI disclosures, source transparency, and user-feedback mechanisms."
+        }
+      ]
+    },
+    {
+      "id": "q86",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 4,
+        "label": "Domain 4: Guidelines for Responsible AI",
+        "weightPercent": 14,
+        "taskStatement": "4.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 4,
+      "taskStatement": "4.2",
+      "topic": "Transparent & Explainable AI",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models.html",
+          "excerpt": "Evaluating open-weight models includes reviewing model cards, training disclosures, and licensing terms."
+        }
+      ]
+    },
+    {
+      "id": "q87",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.1",
+      "topic": "Securing AI Systems & Data Privacy",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+          "excerpt": "AWS manages security of the cloud, while customers remain responsible for security in the cloud including IAM, data protection, and configurations."
+        }
+      ]
+    },
+    {
+      "id": "q88",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.1",
+      "topic": "Securing AI Systems & Data Privacy",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_service-with-iam.html",
+          "excerpt": "Follow IAM least privilege by granting workloads temporary credentials through roles scoped to required Bedrock models and resources."
+        }
+      ]
+    },
+    {
+      "id": "q89",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.1",
+      "topic": "Securing AI Systems & Data Privacy",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/encryption-kms.html",
+          "excerpt": "Amazon Bedrock integrates with AWS KMS so you can encrypt custom models, knowledge bases, and training jobs with customer-managed keys."
+        }
+      ]
+    },
+    {
+      "id": "q90",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.1",
+      "topic": "Securing AI Systems & Data Privacy",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/using-vpc-endpoints.html",
+          "excerpt": "You can use AWS PrivateLink to establish private connectivity between your VPC and Amazon Bedrock without exposing traffic to the public internet."
+        }
+      ]
+    },
+    {
+      "id": "q91",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.1",
+      "topic": "Securing AI Systems & Data Privacy",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+          "excerpt": "Amazon Macie is a data security service that uses machine learning and pattern matching to discover and protect sensitive data in Amazon S3."
+        }
+      ]
+    },
+    {
+      "id": "q92",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.1",
+      "topic": "Securing AI Systems & Data Privacy",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+          "excerpt": "Amazon Bedrock does not use your prompts and continuations to train any AWS models or distribute them to third parties."
+        }
+      ]
+    },
+    {
+      "id": "q93",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.1",
+      "topic": "Securing AI Systems & Data Privacy",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking.html",
+          "excerpt": "Data lineage and source citation record the origin and transformation history of datasets and model artifacts for governance and verification."
+        }
+      ]
+    },
+    {
+      "id": "q94",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.1",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.1",
+      "topic": "Securing AI Systems & Data Privacy",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+          "excerpt": "AWS Secrets Manager helps you protect access to applications, services, and IT resources without hardcoded credentials."
+        }
+      ]
+    },
+    {
+      "id": "q95",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.2",
+      "topic": "AI Governance, Auditing & Compliance",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+          "excerpt": "AWS CloudTrail monitors and records account activity across your AWS infrastructure, giving you control over storage, analysis, and remediation actions."
+        }
+      ]
+    },
+    {
+      "id": "q96",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.2",
+      "topic": "AI Governance, Auditing & Compliance",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+          "excerpt": "AWS Config provides a detailed view of the configuration of AWS resources and evaluates configurations against desired compliance rules."
+        }
+      ]
+    },
+    {
+      "id": "q97",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.2",
+      "topic": "AI Governance, Auditing & Compliance",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+          "excerpt": "AWS Artifact provides on-demand access to AWS security and compliance reports and select online agreements."
+        }
+      ]
+    },
+    {
+      "id": "q98",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.2",
+      "topic": "AI Governance, Auditing & Compliance",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+          "excerpt": "Amazon Inspector continually scans AWS workloads for software vulnerabilities and unintended network exposure."
+        }
+      ]
+    },
+    {
+      "id": "q99",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.2",
+      "topic": "AI Governance, Auditing & Compliance",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+          "excerpt": "Manage data residency and retention by selecting compliant AWS Regions and enforcing lifecycle policies."
+        }
+      ]
+    },
+    {
+      "id": "q100",
+      "status": "needs-review",
+      "reason": "awaiting-independent-review",
+      "officialDomain": {
+        "number": 5,
+        "label": "Domain 5: Security, Compliance, and Governance for AI Solutions",
+        "weightPercent": 14,
+        "taskStatement": "5.2",
+        "method": "aif-c01-curriculum-map"
+      },
+      "domain": 5,
+      "taskStatement": "5.2",
+      "topic": "AI Governance, Auditing & Compliance",
+      "evidence": [
+        {
+          "usedAsVerification": false,
+          "sourceUrl": "https://docs.aws.amazon.com/prescriptive-guidance/latest/generative-ai-security-scoping-matrix/welcome.html",
+          "excerpt": "The Generative AI Security Scoping Matrix breaks generative AI workloads into five scopes to guide governance, risk, and security controls."
+        }
+      ]
+    }
+  ]
+}

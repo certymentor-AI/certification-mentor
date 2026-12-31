@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Domain 4: Guidelines for Responsible AI (14%)</title>
+</head>
+<body>
+  <h1>Domain 4: Guidelines for Responsible AI (14%)</h1>
+  <p>Domain 4 validates your ability to design and govern AI systems that are fair, safe, transparent, explainable, environmentally sustainable, and human-centered.</p>
+
+  <div class="pillar">
+    <h2>Core Responsible AI Principles</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Concept</th>
+          <th>Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Bias</strong></td><td>Unfair or systematic skewed patterns in data or model outcomes across groups.</td></tr>
+        <tr><td><strong>Fairness</strong></td><td>Treating different demographic groups equitably without disparate harm.</td></tr>
+        <tr><td><strong>Explainability</strong></td><td>Explaining <em>why</em> a model produced a specific prediction (feature attributions).</td></tr>
+        <tr><td><strong>Transparency</strong></td><td>Making AI usage, data origins, capabilities, and limitations understandable to stakeholders.</td></tr>
+        <tr><td><strong>Accountability</strong></td><td>Clear organizational ownership and human responsibility for AI outcomes.</td></tr>
+        <tr><td><strong>Human-in-the-loop</strong></td><td>Human review of low-confidence or high-stakes AI decisions.</td></tr>
+        <tr><td><strong>Guardrails</strong></td><td>Configurable input/output controls that reduce unsafe, toxic, or ungrounded outputs.</td></tr>
+        <tr><td><strong>Veracity &amp; Robustness</strong></td><td>Maintaining factual accuracy and reliable behavior even under unexpected inputs.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pillar">
+    <h2>AWS Services for Responsible &amp; Explainable AI</h2>
+    <ul>
+      <li><strong>Amazon Bedrock Guardrails:</strong> Content filters, denied topics, word filters, PII redaction, prompt attack defense, and contextual grounding checks to cut hallucinations.</li>
+      <li><strong>Amazon SageMaker Clarify:</strong> Pre-training &amp; post-training bias detection (including subgroup analysis) and SHAP-based explainability.</li>
+      <li><strong>Amazon SageMaker Model Cards:</strong> Standardized documentation of model purpose, training data, evaluation metrics, risk ratings, and limitations.</li>
+      <li><strong>Amazon SageMaker Model Monitor:</strong> Alerts on data drift, feature attribution drift, and bias drift in production.</li>
+      <li><strong>Amazon Augmented AI (Amazon A2I):</strong> Human-in-the-loop review workflows for low-confidence predictions (integrates with Textract, Rekognition, and custom models).</li>
+      <li><strong>Amazon Comprehend &amp; Rekognition:</strong> Text toxicity detection (Comprehend) and unsafe image/video content moderation (Rekognition).</li>
+    </ul>
+  </div>
+
+  <div class="pillar">
+    <h2>Datasets, Legal Risks, Sustainability &amp; Transparency Tradeoffs</h2>
+    <ul>
+      <li><strong>Dataset characteristics:</strong> Curated, diverse, inclusive, balanced datasets; audit label quality and run subgroup evaluations (overall accuracy can hide group disparities).</li>
+      <li><strong>GenAI legal risks:</strong> Intellectual property (IP) infringement claims, biased outputs, loss of customer trust, end-user harm, hallucinations, and open-source licensing compliance.</li>
+      <li><strong>Environmental sustainability:</strong> Choose the smallest model that meets accuracy targets and reuse pre-trained FMs instead of unnecessary pre-training.</li>
+      <li><strong>Interpretability vs. Performance tradeoff:</strong> Simple models (linear/decision trees) are inherently transparent; complex neural/FM models may score higher on unstructured tasks but require Model Cards, Clarify, and citations for explainability.</li>
+      <li><strong>Human-centered design:</strong> Disclose AI interaction, show source citations, surface confidence/uncertainty, and provide user feedback controls.</li>
+    </ul>
+  </div>
+</body>
+</html>

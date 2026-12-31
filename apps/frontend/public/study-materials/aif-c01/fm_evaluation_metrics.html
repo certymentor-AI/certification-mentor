@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Model Evaluation Metrics &amp; Optimization</title>
+</head>
+<body>
+  <h1>Model Evaluation Metrics &amp; Optimization</h1>
+  <p>AIF-C01 tests both traditional ML evaluation metrics (Domain 1) and Foundation Model / RAG evaluation techniques (Domain 3).</p>
+
+  <div class="pillar">
+    <h2>Foundation Model Text Evaluation Metrics (Domain 3.4)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric / Method</th>
+          <th>Primary Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ROUGE</strong> (Recall-Oriented Understudy for Gisting Evaluation)</td>
+          <td>Compares word/n-gram overlap against reference summaries; standard for <span class="highlight">text summarization</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>BLEU</strong> (Bilingual Evaluation Understudy)</td>
+          <td>Compares precision of n-gram overlap against references; standard for <span class="highlight">machine translation</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>BERTScore</strong></td>
+          <td>Uses contextual embeddings to measure <span class="highlight">semantic similarity</span> even when exact words differ.</td>
+        </tr>
+        <tr>
+          <td><strong>LLM-as-a-Judge</strong></td>
+          <td>Uses a strong evaluator LLM inside Amazon Bedrock Model Evaluation to score helpfulness, accuracy, and style at scale.</td>
+        </tr>
+        <tr>
+          <td><strong>Human-in-the-Loop Evaluation</strong></td>
+          <td>Human reviewers judge nuance, tone, domain accuracy, and safety edge cases.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pillar">
+    <h2>Traditional ML Classification &amp; Regression Metrics (Domain 1.3)</h2>
+    <ul>
+      <li><strong>Accuracy:</strong> Overall fraction of correct predictions (can mislead on imbalanced datasets).</li>
+      <li><strong>Precision:</strong> Out of predicted positives, how many are truly positive (prioritize when <em>false positives</em> are costly).</li>
+      <li><strong>Recall:</strong> Out of actual positives, how many were caught (prioritize when <em>false negatives</em> are dangerous, e.g., disease screening).</li>
+      <li><strong>F1 Score:</strong> Harmonic mean of Precision and Recall (ideal for imbalanced classification).</li>
+      <li><strong>AUC-ROC:</strong> Threshold-independent measure of how well a binary classifier separates classes.</li>
+      <li><strong>MAE / MSE / RMSE / R&sup2;:</strong> Evaluation metrics for continuous numeric regression models.</li>
+    </ul>
+  </div>
+
+  <div class="pillar">
+    <h2>Evaluating RAG, Agents &amp; Business Alignment</h2>
+    <div class="connection">
+      <div class="connection-card">
+        <h4>RAG &amp; Agent Quality</h4>
+        <ul>
+          <li><strong>Retrieval Relevance:</strong> Did vector search retrieve the right chunks?</li>
+          <li><strong>Faithfulness / Groundedness:</strong> Did the LLM stick to retrieved context?</li>
+          <li><strong>Answer Relevance:</strong> Did it actually answer the user's question?</li>
+        </ul>
+      </div>
+      <div class="connection-card">
+        <h4>Business Alignment &amp; Optimization</h4>
+        <ul>
+          <li><strong>Business KPIs:</strong> Task completion rate, user satisfaction (CSAT), cost per interaction, ROI.</li>
+          <li><strong>Latency &amp; Cost Levers:</strong> Streaming responses, prompt caching, right-sized models (or distillation), and batch inference for offline bulk workloads.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

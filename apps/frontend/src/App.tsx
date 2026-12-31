@@ -1,11 +1,13 @@
-import type { Domain, Topic, PracticeQuestion } from './lib/curriculum';
+import type { Domain, Topic } from './lib/curriculum';
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 import ThemeToggle from './components/ThemeToggle';
 import EconomyBadge from './components/EconomyBadge';
 import RewardModal from './components/RewardModal';
 import RewardToast from './components/RewardToast';
-import { cheatSheets, getDomains, getPracticeQuestions } from './lib/curriculum';
+import { certRoute, listCertifications, resolveCertificationId } from './lib/certifications';
+import { getCheatSheets, getDomains, getPracticeQuestions } from './lib/curriculum';
+import { getSimulatorQuestions } from './lib/questionEligibility';
 import { loadBommaPreferences, saveBommaPreferences } from './features/bomma/state/BommaStore';
 
 const Dashboard = lazy(() => import('./views/Dashboard'));
@@ -16,15 +18,10 @@ const Learn = lazy(() => import('./views/Learn'));
 const TopicLesson = lazy(() => import('./views/TopicLesson'));
 const BommaCompanion = lazy(() => import('./features/bomma/components/BommaCompanion'));
 
-const NAV_ITEMS = [
-    { to: '/aws/clf-c02', label: 'Dashboard', end: true },
-    { to: '/learn', label: 'Curriculum' },
-    { to: '/flashcards', label: 'Flashcards' },
-    { to: '/practice-questions', label: 'Exam Simulator' },
-    // In-page anchor on the dashboard rather than a route, so it renders as a
-    // plain link and never carries a route's active state.
-    { to: '/aws/clf-c02#cheatsheets', label: 'Cheat sheets', anchor: true },
-];
+interface SearchQuestionItem {
+    id: string;
+    text: string;
+}
 
 function BommaRestoreButton() {
     const [hidden, setHidden] = useState(() => loadBommaPreferences().hidden);
@@ -109,28 +106,44 @@ function Navbar({ onOpenRewards }: { onOpenRewards: () => void }) {
         };
     }, [searchOpen]);
 
+    const activeCertId = resolveCertificationId(location.pathname);
+    const allCerts = listCertifications();
+    const activeCert = allCerts.find((c) => c.id === activeCertId) ?? allCerts[0];
+    const navItems = [
+        { to: certRoute(activeCert.id, ''), label: 'Dashboard', end: true },
+        { to: certRoute(activeCert.id, '/learn'), label: 'Curriculum' },
+        { to: certRoute(activeCert.id, '/flashcards'), label: 'Flashcards' },
+        { to: certRoute(activeCert.id, '/practice-questions'), label: 'Exam Simulator' },
+        { to: certRoute(activeCert.id, '#cheatsheets'), label: 'Cheat sheets', anchor: true },
+    ];
+
     const query = searchQuery.trim().toLowerCase();
     const hasQuery = query.length >= 2;
+    const activeCheatSheets = getCheatSheets(activeCert.id);
+    const verifiedPool = getPracticeQuestions(activeCert.id);
+    const searchableQuestions = verifiedPool.length > 0 ? verifiedPool : getSimulatorQuestions(activeCert.id);
     const results: {
         topics: { domain: Domain; topic: Topic }[];
-        cheats: typeof cheatSheets;
-        questions: PracticeQuestion[];
+        cheats: typeof activeCheatSheets;
+        questions: SearchQuestionItem[];
     } = { topics: [], cheats: [], questions: [] };
 
     if (hasQuery) {
-        // Verified curriculum topics first — that is the supported study path.
-        for (const domain of getDomains()) {
+        for (const domain of getDomains(activeCert.id)) {
             for (const topic of domain.topics) {
-                if (topic.name.toLowerCase().includes(query) && topic.verifiedCount > 0) {
+                if (
+                    topic.name.toLowerCase().includes(query)
+                    && (topic.verifiedCount > 0 || (topic.materials?.cheatsheets?.length ?? 0) > 0)
+                ) {
                     results.topics.push({ domain, topic });
                 }
             }
         }
         results.topics = results.topics.slice(0, 4);
-        results.cheats = cheatSheets
+        results.cheats = activeCheatSheets
             .filter((c) => c.title.toLowerCase().includes(query) || c.desc.toLowerCase().includes(query))
             .slice(0, 3);
-        results.questions = getPracticeQuestions()
+        results.questions = searchableQuestions
             .filter((ex) => ex.text.toLowerCase().includes(query))
             .slice(0, 4);
     }
@@ -150,7 +163,7 @@ function Navbar({ onOpenRewards }: { onOpenRewards: () => void }) {
             <div className="nav__inner">
                 <Link to="/" className="nav__brand" aria-label="Certification Mentor home" title="Certification Mentor home">
                     <i className="fa-brands fa-aws" aria-hidden="true"></i>
-                    <span className="nav__brand-name">CLF-C02</span>
+                    <span className="nav__brand-name">{activeCert.code}</span>
                     <span className="sub">Study Workspace</span>
                 </Link>
 
@@ -194,7 +207,7 @@ function Navbar({ onOpenRewards }: { onOpenRewards: () => void }) {
                                     {results.topics.map(({ domain, topic }) => (
                                         <Link
                                             key={`${domain.number}:${topic.slug}`}
-                                            to={`/learn/${domain.number}/${topic.slug}`}
+                                            to={certRoute(activeCert.id, `/learn/${domain.number}/${topic.slug}`)}
                                             className="search-item"
                                             onClick={closeSearch}
                                         >
@@ -214,7 +227,7 @@ function Navbar({ onOpenRewards }: { onOpenRewards: () => void }) {
                                     {results.cheats.map((c) => (
                                         <Link
                                             key={c.id}
-                                            to={`/cheatsheets/${c.id}`}
+                                            to={certRoute(activeCert.id, `/cheatsheets/${c.id}`)}
                                             className="search-item"
                                             onClick={closeSearch}
                                         >
@@ -229,7 +242,7 @@ function Navbar({ onOpenRewards }: { onOpenRewards: () => void }) {
                                     {results.questions.map((q) => (
                                         <Link
                                             key={q.id}
-                                            to={`/practice-questions?mode=standard&q=${q.id}`}
+                                            to={`${certRoute(activeCert.id, '/practice-questions')}?mode=standard&q=${q.id}`}
                                             className="search-item"
                                             onClick={closeSearch}
                                         >
@@ -249,7 +262,7 @@ function Navbar({ onOpenRewards }: { onOpenRewards: () => void }) {
                     </div>
 
                     <div className="nav__links">
-                        {NAV_ITEMS.map((item) => (item.anchor ? (
+                        {navItems.map((item) => (item.anchor ? (
                             <Link
                                 key={item.label}
                                 to={item.to}
@@ -270,6 +283,14 @@ function Navbar({ onOpenRewards }: { onOpenRewards: () => void }) {
                     </div>
 
                     <div className="nav__tools">
+                        <Link
+                            to="/certifications"
+                            className="nav__link"
+                            style={{ fontSize: 'var(--fs-xs)', whiteSpace: 'nowrap' }}
+                            title="Switch certification"
+                        >
+                            Switch exam
+                        </Link>
                         <BommaRestoreButton />
                         <EconomyBadge onClick={onOpenRewards} />
                         <ThemeToggle />
@@ -281,13 +302,16 @@ function Navbar({ onOpenRewards }: { onOpenRewards: () => void }) {
 }
 
 function Footer() {
+    const location = useLocation();
+    const certId = resolveCertificationId(location.pathname);
+    const certCode = certId === 'aif-c01' ? 'AIF-C01' : 'CLF-C02';
     return (
         <footer className="footer">
             <div className="footer__inner">
-                <p>&copy; 2026 AWS CLF-C02 Study Workspace. Not affiliated with Amazon Web Services.</p>
+                <p>&copy; 2026 AWS {certCode} Study Workspace. Not affiliated with Amazon Web Services.</p>
                 <div className="footer__links">
-                    <Link to="/learn">Curriculum</Link>
-                    <Link to="/flashcards">Flashcards</Link>
+                    <Link to={certRoute(certId, '/learn')}>Curriculum</Link>
+                    <Link to={certRoute(certId, '/flashcards')}>Flashcards</Link>
                 </div>
             </div>
         </footer>
@@ -316,6 +340,12 @@ function App() {
                 <Suspense fallback={<PageFallback />}>
                     <Routes>
                         <Route path="/aws/clf-c02" element={<Dashboard />} />
+                        <Route path="/aws/:certSlug" element={<Dashboard />} />
+                        <Route path="/aws/:certSlug/learn" element={<Learn />} />
+                        <Route path="/aws/:certSlug/learn/:domain/:topic" element={<TopicLesson />} />
+                        <Route path="/aws/:certSlug/practice-questions" element={<PracticeQuestions />} />
+                        <Route path="/aws/:certSlug/flashcards" element={<Flashcards />} />
+                        <Route path="/aws/:certSlug/cheatsheets/:id" element={<CheatsheetViewer />} />
                         <Route path="/learn" element={<Learn />} />
                         <Route path="/learn/:domain/:topic" element={<TopicLesson />} />
                         <Route path="/practice-questions" element={<PracticeQuestions />} />

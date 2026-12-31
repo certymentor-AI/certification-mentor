@@ -1,13 +1,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
+import { resolveCertConfig } from './certConfig.mjs';
 
-const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
-const projectDirectory = path.resolve(scriptDirectory, '../..');
-const inputPath = path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.normalized.json');
-const reviewPath = path.join(scriptDirectory, 'question-review-report.json');
-const outputPath = path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'questions.enriched.json');
-const reportPath = path.join(scriptDirectory, 'enrichment-report.json');
+const cert = resolveCertConfig(process.argv.slice(2));
+const inputPath = path.join(cert.dataDir, 'questions.normalized.json');
+const reviewPath = cert.reviewReportPath;
+const outputPath = path.join(cert.dataDir, 'questions.enriched.json');
+const reportPath = cert.enrichmentReportPath;
 
 const difficultyValues = new Set(['easy', 'medium', 'hard']);
 const blockedCategories = new Set(['ANSWER_CORRUPTED_NEEDS_REVIEW']);
@@ -92,12 +92,16 @@ function sameJson(left, right) {
     return JSON.stringify(left) === JSON.stringify(right);
 }
 
-const [questions, review] = await Promise.all([
+const [questions, review, sourceModule] = await Promise.all([
     fs.readFile(inputPath, 'utf8').then(JSON.parse),
-    fs.readFile(reviewPath, 'utf8').then(JSON.parse),
+    fs.readFile(reviewPath, 'utf8').then(JSON.parse).catch(() => ({ items: [] })),
+    cert.id === 'clf-c02' ? Promise.resolve(null) : import(pathToFileURL(cert.sourcePath)).catch(() => null),
 ]);
 
-const reviewById = new Map(review.items.map((item) => [item.id, item]));
+const sourceMetaById = new Map((sourceModule?.QUESTIONS ?? []).map((item) => [item.id, item]));
+const domainNamesByNumber = new Map((sourceModule?.DOMAINS ?? []).map((d) => [d.number, d.name]));
+
+const reviewById = new Map((review?.items ?? []).map((item) => [item.id, item]));
 const enrichedQuestions = questions.map((question) => {
     const reviewItem = reviewById.get(question.id);
     const isBlocked = reviewItem && blockedCategories.has(reviewItem.category);
@@ -109,6 +113,22 @@ const enrichedQuestions = questions.map((question) => {
                 status: 'blocked',
                 issues: [...new Set([...(question.quality?.issues ?? []), 'answer_corrupted_needs_review'])],
             },
+        };
+    }
+
+    const richSource = sourceMetaById.get(question.id);
+    if (richSource) {
+        return {
+            ...question,
+            domain: domainNamesByNumber.get(richSource.domain) ?? `Domain ${richSource.domain}`,
+            topic: richSource.topic,
+            concept: richSource.concept,
+            difficulty: richSource.difficulty,
+            explanation: richSource.explanation,
+            examTip: richSource.examTip,
+            commonTrap: richSource.commonTrap,
+            tags: [richSource.topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')],
+            quality: { status: 'ai-enriched', issues: [] },
         };
     }
 
@@ -135,7 +155,9 @@ const domainCounts = {};
 const topicCounts = {};
 const difficultyCounts = {};
 
-if (enrichedQuestions.length !== 495) errors.push(`expected_495_questions:${enrichedQuestions.length}`);
+if (cert.expectedCount && enrichedQuestions.length !== cert.expectedCount) {
+    errors.push(`expected_${cert.expectedCount}_questions:${enrichedQuestions.length}`);
+}
 if (enrichedQuestions.length !== questions.length) errors.push('record_count_changed');
 
 for (const question of enrichedQuestions) {
@@ -187,11 +209,11 @@ console.log('Question enrichment complete.');
 console.log(`Total processed: ${report.totalQuestions}`);
 console.log(`Enriched: ${report.enriched}`);
 console.log(`Blocked: ${report.blocked}`);
-console.log(`Errors: ${report.errors}`);
+console.log(`Errors: ${errors.length}`);
 console.log(`Domain distribution: ${JSON.stringify(report.domains)}`);
 console.log(`Topic distribution: ${JSON.stringify(report.topics)}`);
 console.log(`Difficulty distribution: ${JSON.stringify(report.difficulty)}`);
 console.log(`Blocked IDs: ${JSON.stringify(report.blockedQuestionIds)}`);
-console.log(`Validation result: ${report.errors === 0 ? 'PASS' : 'FAIL'}`);
+console.log(`Validation result: ${errors.length === 0 ? 'PASS' : 'FAIL'}`);
 
 if (errors.length > 0) process.exitCode = 1;

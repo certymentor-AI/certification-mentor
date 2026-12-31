@@ -1,30 +1,30 @@
 import { useMemo } from 'react';
-import domainById from '../data/aws/clf-c02/question-domains.json';
+import { DEFAULT_CERTIFICATION_ID, getCertificationConfig, type CertificationId } from '../lib/certifications';
 import { getDomains } from '../lib/curriculum';
 
 /**
- * Missed questions grouped by official CLF-C02 domain.
- *
- * The exam simulator stores only the ids a learner got wrong. Each id is
- * mapped to its official domain through `question-domains.json`, which is
- * generated straight from the factual verification report's task-statement
- * assignment — so every bar is a count of real misses, not an estimate.
- *
- * This replaces an earlier "domain mastery" radar that invented a percentage
- * (100 − ratio × 100 × 3, bucketed by keyword matching). No mastery score is
- * shown here: the chart reports how many questions were missed, and nothing
- * about the questions that were never attempted.
+ * Missed questions grouped by official certification domain.
+ * Counts only — no mastery score is inferred.
  */
-export default function MissedByDomain({ incorrectIds = [] }) {
+export default function MissedByDomain({
+    incorrectIds = [],
+    certId = DEFAULT_CERTIFICATION_ID,
+}: {
+    incorrectIds?: string[];
+    certId?: CertificationId | string;
+}) {
+    const cert = getCertificationConfig(certId);
+    const domainById = cert.domainsById;
+
     const rows = useMemo(() => {
-        const counts = new Map();
+        const counts = new Map<number, number>();
         for (const id of incorrectIds) {
             const number = domainById[id];
             if (number == null) continue;
             counts.set(number, (counts.get(number) ?? 0) + 1);
         }
 
-        const domains = getDomains();
+        const domains = getDomains(cert.id);
         const max = Math.max(1, ...counts.values());
 
         return domains
@@ -36,7 +36,7 @@ export default function MissedByDomain({ incorrectIds = [] }) {
             }))
             .sort((a, b) => b.count - a.count || a.number - b.number)
             .map((row) => ({ ...row, ratio: row.count / max }));
-    }, [incorrectIds]);
+    }, [incorrectIds, domainById, cert.id]);
 
     const total = rows.reduce((sum, row) => sum + row.count, 0);
     const unmapped = incorrectIds.length - total;

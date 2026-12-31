@@ -1,13 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolveCertConfig } from './certConfig.mjs';
 
-const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
-const projectDirectory = path.resolve(scriptDirectory, '../..');
+const cert = resolveCertConfig(process.argv.slice(2));
 
 const paths = {
-    verificationReport: path.join(scriptDirectory, 'factual-verification-report.json'),
-    output: path.join(projectDirectory, 'apps', 'frontend', 'src', 'data', 'aws', 'clf-c02', 'question-domains.json'),
+    verificationReport: cert.verificationReportPath,
+    output: path.join(cert.dataDir, 'question-domains.json'),
 };
 
 /**

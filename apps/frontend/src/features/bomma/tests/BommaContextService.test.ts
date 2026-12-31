@@ -47,4 +47,20 @@ describe('BommaContextService', () => {
         const block = formatContextForPrompt(ctx);
         expect(block).toContain('NEVER reveal direct answer letters');
     });
+
+    it('resolves certification-scoped AIF-C01 routes and isolated progress cleanly', () => {
+        const storage = createMemoryStorage({
+            'certmentor:clf-c02:progress:v1': JSON.stringify({
+                version: 1,
+                topics: {
+                    '1:aws-cloud-concepts': { attempts: 3, correctFirstAttempt: 3, answeredIds: ['q1', 'q2', 'q3'], retryIds: [] },
+                },
+            }),
+        });
+        const aifDash = buildLearningContext('/aws/aif-c01', { storage });
+        expect(aifDash.certificationId).toBe('aws-aif-c01');
+        expect(aifDash.quizPerformance).toEqual({ attempted: 0, correct: 0 });
+        expect(buildLearningContext('/aws/aif-c01/learn', { storage }).pageType).toBe('curriculum');
+        expect(buildLearningContext('/aws/aif-c01/practice-questions', { storage }).pageType).toBe('quiz');
+    });
 });

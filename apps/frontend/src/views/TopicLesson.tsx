@@ -6,7 +6,14 @@ import DiagramHA from '../components/DiagramHA';
 import DiagramDecoupled from '../components/DiagramDecoupled';
 import DiagramAnalytics from '../components/DiagramAnalytics';
 import DiagramContainers from '../components/DiagramContainers';
+import DiagramMLTaxonomy from '../components/DiagramMLTaxonomy';
+import DiagramGenAILifecycle from '../components/DiagramGenAILifecycle';
+import DiagramRAG from '../components/DiagramRAG';
+import DiagramBedrock from '../components/DiagramBedrock';
+import DiagramAISecurity from '../components/DiagramAISecurity';
+import { certRoute } from '../lib/certifications';
 import { getCheatSheet, getDomain, getTopic, getTopicQuestions } from '../lib/curriculum';
+import { useCertification } from '../lib/useCertification';
 import { evaluateAnswer, isMultiAnswer, formatAnswer } from '../lib/answers';
 import { emitBommaEvent } from '../features/bomma/engine/EventRegistry';
 import { BOMMA_EVENTS } from '../features/bomma/types';
@@ -16,8 +23,7 @@ import { describeSource } from '../lib/sources';
 import '../components/VPCDiagram.css';
 import './Learn.css';
 
-// Existing interactive diagram components, keyed by the manifest's material
-// reference. Nothing new is drawn here; the gallery diagrams are reused.
+// Interactive diagram components across certifications, keyed by manifest material reference.
 const DIAGRAMS = {
     vpc: { component: VPCDiagram, label: 'VPC baseline diagram' },
     ha: { component: DiagramHA, label: 'Highly available 3-tier diagram' },
@@ -25,28 +31,27 @@ const DIAGRAMS = {
     decoupled: { component: DiagramDecoupled, label: 'Decoupled (SQS) diagram' },
     containers: { component: DiagramContainers, label: 'Microservices diagram' },
     analytics: { component: DiagramAnalytics, label: 'Data lake pipeline diagram' },
+    'ml-taxonomy': { component: DiagramMLTaxonomy, label: 'ML taxonomy diagram' },
+    lifecycle: { component: DiagramGenAILifecycle, label: 'AI/ML & GenAI lifecycle diagram' },
+    rag: { component: DiagramRAG, label: 'RAG & vector database pipeline' },
+    bedrock: { component: DiagramBedrock, label: 'Amazon Bedrock architecture' },
+    'ai-security': { component: DiagramAISecurity, label: 'Responsible AI & security diagram' },
 };
 
 export default function TopicLesson() {
-    const { domain: domainParam, topic: topicSlug = "" } = useParams();
+    const cert = useCertification();
+    const { domain: domainParam, topic: topicSlug = '' } = useParams();
     const domainNumber = Number(domainParam);
-    const domain = getDomain(domainNumber);
-    const topic = getTopic(domainNumber, topicSlug ?? "");
-    const questions = useMemo(() => getTopicQuestions(topic), [topic]);
+    const domain = getDomain(domainNumber, cert.id);
+    const topic = getTopic(domainNumber, topicSlug ?? '', cert.id);
+    const questions = useMemo(() => getTopicQuestions(topic, cert.id), [topic, cert.id]);
 
-    // Stats are derived from the persisted store. `statsVersion` is bumped after
-    // every graded answer or reset to re-read localStorage; including the route
-    // params in the deps means back/forward navigation recomputes correctly
-    // without an effect.
     const [statsVersion, setStatsVersion] = useState(0);
     const stats = useMemo(() => {
-        void statsVersion; // re-read the persisted store when progress changes
-        return topicStats(domainNumber, topicSlug);
-    }, [domainNumber, topicSlug, statsVersion]);
+        void statsVersion;
+        return topicStats(domainNumber, topicSlug, undefined, cert.id);
+    }, [domainNumber, topicSlug, statsVersion, cert.id]);
 
-    // Session queue: questions still owed a retry first, then the rest. Built
-    // once per session (keyed by sessionKey) so grading an answer re-reads
-    // progress without reordering questions under the learner.
     const [sessionKey, setSessionKey] = useState(0);
     const queue = useMemo(() => {
         const retryIds = new Set(stats.retryIds);
@@ -64,15 +69,12 @@ export default function TopicLesson() {
         }
     }, [topic?.name]);
     const [selected, setSelected] = useState<string[]>([]);
-    const [graded, setGraded] = useState<{ isCorrect: boolean } | null>(null); // null | { isCorrect }
-    const [sessionSeen, setSessionSeen] = useState<string[]>([]); // ids graded this session
+    const [graded, setGraded] = useState<{ isCorrect: boolean } | null>(null);
+    const [sessionSeen, setSessionSeen] = useState<string[]>([]);
     const [sessionCorrect, setSessionCorrect] = useState<string[]>([]);
     const [diagramOpen, setDiagramOpen] = useState(false);
 
-    // React Router reuses this component instance when only the route params
-    // change, so reset the session state when navigating between topics
-    // (React's adjust-state-during-render pattern, as in CheatsheetViewer).
-    const routeKey = `${domainNumber}:${topicSlug}`;
+    const routeKey = `${cert.id}:${domainNumber}:${topicSlug}`;
     const [activeRoute, setActiveRoute] = useState(routeKey);
     if (activeRoute !== routeKey) {
         setActiveRoute(routeKey);
@@ -103,22 +105,23 @@ export default function TopicLesson() {
         if (!current || selected.length === 0 || graded) return;
         const isCorrect = evaluateAnswer(current, selected);
         const wasInRetry = (stats.retryIds || []).includes(current.id);
-        recordAnswer({ domain: domainNumber, slug: topicSlug, questionId: current.id }, isCorrect);
+        recordAnswer({ domain: domainNumber, slug: topicSlug, questionId: current.id }, isCorrect, undefined, cert.id);
         setStatsVersion((v) => v + 1);
         setGraded({ isCorrect });
         setSessionSeen((prev) => (prev.includes(current.id) ? prev : [...prev, current.id]));
+        const rewardId = cert.id === 'clf-c02' ? current.id : `${cert.id}:${current.id}`;
         if (isCorrect) {
             setSessionCorrect((prev) => (prev.includes(current.id) ? prev : [...prev, current.id]));
             if (wasInRetry) {
-                awardRetryCleared(current.id);
+                awardRetryCleared(rewardId);
             } else {
-                awardFirstTryCorrect(current.id);
+                awardFirstTryCorrect(rewardId);
             }
             emitBommaEvent(BOMMA_EVENTS.QUIZ_CORRECT, { topicName: topic?.name });
         } else {
             emitBommaEvent(BOMMA_EVENTS.QUIZ_INCORRECT, { topicName: topic?.name });
         }
-    }, [current, selected, graded, domainNumber, topicSlug, stats.retryIds, topic?.name]);
+    }, [current, selected, graded, domainNumber, topicSlug, stats.retryIds, topic?.name, cert.id]);
 
     const retryCurrent = useCallback(() => {
         setSelected([]);
@@ -173,27 +176,27 @@ export default function TopicLesson() {
     if (!domain || !topic) {
         return (
             <div className="topic-page page">
-                <p className="breadcrumb"><Link to="/learn">CLF-C02 Curriculum</Link></p>
+                <p className="breadcrumb"><Link to={certRoute(cert.id, '/learn')}>{cert.code} Curriculum</Link></p>
                 <h1>Topic not found</h1>
                 <p className="learn-sub">
                     No verified topic matches this address. Practice content only exists for
                     fact-checked questions, so some topic combinations have no page.
                 </p>
-                <p><Link to="/learn" className="btn btn--secondary">Back to curriculum</Link></p>
+                <p><Link to={certRoute(cert.id, '/learn')} className="btn btn--secondary">Back to curriculum</Link></p>
             </div>
         );
     }
 
     const handleResetTopic = () => {
         if (!window.confirm(`Reset recorded practice for "${topic.name}"?`)) return;
-        resetTopic(domainNumber, topicSlug);
+        resetTopic(domainNumber, topicSlug, undefined, cert.id);
         setStatsVersion((v) => v + 1);
         restartSession();
     };
 
     const handleClearRetries = () => {
         if (!window.confirm(`Clear pending retries for "${topic.name}"? Recorded attempts will be preserved.`)) return;
-        clearTopicRetries(domainNumber, topicSlug);
+        clearTopicRetries(domainNumber, topicSlug, undefined, cert.id);
         setStatsVersion((v) => v + 1);
     };
 
@@ -218,9 +221,9 @@ export default function TopicLesson() {
     return (
         <div className="topic-page page">
             <p className="breadcrumb">
-                <Link to="/learn">CLF-C02 Curriculum</Link>
+                <Link to={certRoute(cert.id, '/learn')}>{cert.code} Curriculum</Link>
                 <i className="fa-solid fa-angle-right" aria-hidden="true"></i>
-                <Link to={`/learn#domain-${domain.number}`}>{domain.name}</Link>
+                <Link to={`${certRoute(cert.id, '/learn')}#domain-${domain.number}`}>{domain.name}</Link>
                 <i className="fa-solid fa-angle-right" aria-hidden="true"></i>
                 <span aria-current="page">{topic.name}</span>
             </p>
@@ -246,9 +249,9 @@ export default function TopicLesson() {
                 {materials.cheatsheets.length > 0 && (
                     <div className="material-links">
                         {materials.cheatsheets.map((sheet) => (
-                            <Link key={sheet} to={`/cheatsheets/${sheet}`}>
+                            <Link key={sheet} to={certRoute(cert.id, `/cheatsheets/${sheet}`)}>
                                 <i className="fa-solid fa-file-lines" aria-hidden="true"></i>
-                                {getCheatSheet(sheet)?.title ?? sheet}
+                                {getCheatSheet(sheet, cert.id)?.title ?? sheet}
                             </Link>
                         ))}
                     </div>
@@ -317,8 +320,9 @@ export default function TopicLesson() {
                             nothing to answer — and nothing is invented to fill the gap.
                         </p>
                         <div className="empty-state__actions">
-                            <Link to="/learn" className="btn btn--primary">Back to curriculum</Link>
-                            <Link to="/flashcards" className="btn btn--secondary">Review flashcards</Link>
+                            <Link to={certRoute(cert.id, '/learn')} className="btn btn--primary">Back to curriculum</Link>
+                            <Link to={certRoute(cert.id, '/practice-questions')} className="btn btn--secondary">Open wider-pool simulator</Link>
+                            <Link to={certRoute(cert.id, '/flashcards')} className="btn btn--ghost">Review flashcards</Link>
                         </div>
                     </div>
                 ) : (

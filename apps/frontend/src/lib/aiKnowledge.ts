@@ -9,7 +9,8 @@
  * Never fabricates verification statuses, question answers, or citations.
  */
 
-import { loadProgress } from './progress';
+import { DEFAULT_CERTIFICATION_ID, getCertificationConfig, type CertificationId } from './certifications';
+import { loadProgress, readExamStats } from './progress';
 
 // Known service comparison references grounded in official documentation
 export const COMPARISONS = {
@@ -78,23 +79,46 @@ export const COMPARISONS = {
             'EC2 charges per second while the instance is running; Lambda charges based on execution count and duration (compute time).',
         ],
     },
+    'rag-vs-fine-tuning': {
+        title: 'RAG vs. Fine-Tuning vs. Prompt Engineering',
+        services: ['Amazon Bedrock Knowledge Bases', 'Amazon Bedrock Fine-Tuning'],
+        docUrls: [
+            'https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html',
+            'https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html',
+        ],
+        keyDifferences: [
+            'Prompt engineering guides a foundation model using instructions or examples at inference time without changing weights.',
+            'RAG (Retrieval-Augmented Generation) retrieves up-to-date or private documents from a vector store at query time to ground responses.',
+            'Fine-tuning updates model weights using labeled domain examples to change style, tone, or task behavior.',
+        ],
+    },
+    'bedrock-vs-sagemaker': {
+        title: 'Amazon Bedrock vs. Amazon SageMaker AI',
+        services: ['Amazon Bedrock', 'Amazon SageMaker AI'],
+        docUrls: [
+            'https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html',
+            'https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html',
+        ],
+        keyDifferences: [
+            'Amazon Bedrock is serverless and provides API access to pre-trained foundation models plus Knowledge Bases, Guardrails, and Agents.',
+            'Amazon SageMaker AI is an end-to-end platform to build, train, tune, and deploy custom ML models and manage training infrastructure.',
+            'Choose Bedrock for fast GenAI application building; choose SageMaker AI when you need custom model architectures or full ML lifecycle control.',
+        ],
+    },
 };
 
 /**
  * Format prompt context for explaining a specific practice question.
- *
- * @param {object} params
- * @param {object} params.question
- * @param {string[]} params.selectedAnswers
- * @param {boolean} params.isCorrect
- * @returns {string}
  */
-export function buildQuestionExplanationPrompt({ question, selectedAnswers = [], isCorrect }: {
+export function buildQuestionExplanationPrompt({ question, selectedAnswers = [], isCorrect, certId = DEFAULT_CERTIFICATION_ID }: {
     question?: { id?: string; text?: string; options?: { id: string; text: string }[]; answer?: string | string[]; explanation?: string | { summary?: string; whyCorrect?: string }; examTip?: string; commonTrap?: string; citation?: { url?: string; title?: string } } | null;
-    selectedAnswers?: string[]; isCorrect?: boolean;
+    selectedAnswers?: string[];
+    isCorrect?: boolean;
+    certId?: CertificationId | string;
 }) {
     if (!question) return '';
 
+    const cert = getCertificationConfig(certId);
     const optionsText = (question.options || [])
         .map((o) => `[Option ${o.id}] ${o.text}`)
         .join('\n');
@@ -121,9 +145,9 @@ Common Trap: ${question.commonTrap || 'N/A'}
 
     const citationText = question.citation?.url
         ? `Verified against official documentation: ${question.citation.url}`
-        : 'Status: Practice question (drawing from standard CLF-C02 curriculum bank)';
+        : `Status: Practice question (drawing from ${cert.code} question bank)`;
 
-    return `Please explain this AWS CLF-C02 question for the learner:
+    return `Please explain this AWS ${cert.code} question for the learner:
 
 Question (${question.id}):
 ${question.text}
@@ -149,11 +173,13 @@ Instructions for your explanation:
 /**
  * Build personalized revision summary from real persisted learner activity.
  * Does not fabricate missing history.
- *
- * @returns {{ hasActivity: boolean, summaryText: string, promptText: string }}
  */
-export function getPersonalizedRevisionContext(storage: import('./progress').ProgressStorage | null = (typeof localStorage !== 'undefined' ? localStorage : null)) {
-    const progress = loadProgress(storage);
+export function getPersonalizedRevisionContext(
+    storage: import('./progress').ProgressStorage | null = (typeof localStorage !== 'undefined' ? localStorage : null),
+    certId: string = DEFAULT_CERTIFICATION_ID,
+) {
+    const cert = getCertificationConfig(certId);
+    const progress = loadProgress(storage, cert.id);
     const topics = progress?.topics || {};
 
     const retryTopics = [];
@@ -174,20 +200,8 @@ export function getPersonalizedRevisionContext(storage: import('./progress').Pro
         }
     }
 
-    let simulatorMisses = [];
-    if (storage) {
-        try {
-            const rawSim = storage.getItem('aws_exam_stats');
-            if (rawSim) {
-                const parsed = JSON.parse(rawSim);
-                if (Array.isArray(parsed.incorrectIds)) {
-                    simulatorMisses = parsed.incorrectIds;
-                }
-            }
-        } catch {
-            // Ignore JSON error
-        }
-    }
+    const simulatorStats = readExamStats(storage, cert.id);
+    const simulatorMisses = simulatorStats.incorrectIds;
 
     if (totalAttempts === 0 && simulatorMisses.length === 0) {
         return {
@@ -214,7 +228,7 @@ export function getPersonalizedRevisionContext(storage: import('./progress').Pro
 - Questions owed a retry in curriculum: ${totalRetriesOwed}
 - ${details.join('\n- ')}
 
-Based solely on these recorded statistics, what concepts should I prioritize revising for the AWS CLF-C02 exam? Provide a focused study plan.`;
+Based solely on these recorded statistics, what concepts should I prioritize revising for the AWS ${cert.code} exam? Provide a focused study plan.`;
 
     return {
         hasActivity: true,

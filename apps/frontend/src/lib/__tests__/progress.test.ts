@@ -1,8 +1,10 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
-    STORAGE_KEY, PROGRESS_VERSION,
+    STORAGE_KEY, LEGACY_EXAM_STATS_KEY, PROGRESS_VERSION,
+    getProgressKey, getExamStatsKey,
     loadProgress, saveProgress, recordAnswer, topicStats,
     resetTopic, resetAllProgress, overallSummary,
+    readExamStats, saveExamStats,
 } from '../progress';
 
 /** Minimal in-memory localStorage stand-in. */
@@ -60,10 +62,38 @@ describe('progress persistence', () => {
         });
     });
 
-    it('round-trips through the real storage key', () => {
+    it('round-trips through the scoped certification storage key', () => {
         recordAnswer(LOCATION, false, storage);
-        expect(storage.getItem(STORAGE_KEY)).toContain('"version":1');
+        expect(storage.getItem(getProgressKey('clf-c02'))).toContain('"version":1');
         expect(loadProgress(storage).topics['2:identity-and-access-management'].retryIds).toEqual(['q7']);
+    });
+
+    it('migrates legacy CLF-C02 progress and exam stats safely without colliding with AIF-C01', () => {
+        const legacy = {
+            version: PROGRESS_VERSION,
+            topics: { '1:aws-cloud-concepts': { attempts: 2, correctFirstAttempt: 2, answeredIds: ['q1', 'q2'], retryIds: [] } },
+        };
+        storage.setItem(STORAGE_KEY, JSON.stringify(legacy));
+        storage.setItem(LEGACY_EXAM_STATS_KEY, JSON.stringify({ totalAppeared: 5, correct: 4, incorrectIds: ['q9'] }));
+
+        const clfLoaded = loadProgress(storage, 'clf-c02');
+        expect(clfLoaded.topics['1:aws-cloud-concepts'].correctFirstAttempt).toBe(2);
+        expect(storage.getItem(getProgressKey('clf-c02'))).toContain('"correctFirstAttempt":2');
+
+        // AIF-C01 stays completely isolated from migrated CLF-C02 progress
+        expect(loadProgress(storage, 'aif-c01')).toEqual({ version: PROGRESS_VERSION, topics: {} });
+
+        recordAnswer({ domain: 3, slug: 'amazon-bedrock', questionId: 'q41' }, true, storage, 'aif-c01');
+        expect(storage.getItem(getProgressKey('aif-c01'))).toContain('q41');
+        expect(loadProgress(storage, 'clf-c02').topics['3:amazon-bedrock']).toBeUndefined();
+
+        const clfStats = readExamStats(storage, 'clf-c02');
+        expect(clfStats).toEqual({ totalAppeared: 5, correct: 4, incorrectIds: ['q9'] });
+        expect(storage.getItem(getExamStatsKey('clf-c02'))).toContain('"totalAppeared":5');
+        expect(readExamStats(storage, 'aif-c01')).toEqual({ totalAppeared: 0, correct: 0, incorrectIds: [] });
+
+        saveExamStats({ totalAppeared: 3, correct: 3, incorrectIds: [] }, storage, 'aif-c01');
+        expect(readExamStats(storage, 'clf-c02').incorrectIds).toEqual(['q9']);
     });
 
     it('counts first attempts only: retrying a correct answer does not inflate it', () => {
